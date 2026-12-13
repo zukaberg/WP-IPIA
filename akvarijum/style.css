@@ -1,0 +1,540 @@
+/* ====== Opste ====== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: linear-gradient(180deg, #0f2740 0%, #12395c 50%, #0d2236 100%);
+  color: #e8f3fb;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  margin: 8px 0 10px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* ====== Navigacija izmedju vjezbi ====== */
+.nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 12px;
+}
+.nav a {
+  color: #bfe3ff;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 14px;
+  transition: background 0.2s;
+}
+.nav a:hover { background: rgba(255, 255, 255, 0.2); }
+.nav a.active { background: #1ea7e1; color: #fff; }
+
+/* ====== Alatna traka ====== */
+.toolbar {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1d3448;
+  padding: 10px 14px;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  justify-content: center;
+  align-items: center;
+  width: min(1500px, 96vw);
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tool-group + .tool-group {
+  border-left: 1px solid #d5e2ec;
+  padding-left: 14px;
+}
+
+.toolbar label { font-size: 14px; }
+
+.toolbar select {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #b9cfdf;
+  font-size: 13px;
+  background: #fff;
+}
+
+input[type="color"] {
+  width: 38px;
+  height: 30px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+button {
+  background: #1e88c7;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+button:hover { background: #156a9c; }
+button:active { transform: scale(0.96); }
+button.danger { background: #e74c3c; }
+button.danger:hover { background: #c0392b; }
+button.toggle { background: #6b8396; }
+button.toggle:hover { background: #55697a; }
+button.toggle.on { background: #16a085; }
+button.toggle.on:hover { background: #12866f; }
+
+/* ====== Raspored ====== */
+.layout {
+  display: grid;
+  grid-template-columns: 220px 1fr 260px;
+  gap: 14px;
+  width: min(1500px, 96vw);
+  margin-top: 14px;
+  align-items: start;
+}
+
+/* ====== Paleta ====== */
+.palette, .card {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1d3448;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+.palette {
+  padding: 10px;
+  max-height: 640px;
+  display: flex;
+  flex-direction: column;
+}
+.tabs { display: flex; gap: 4px; }
+.tab {
+  flex: 1;
+  background: #e3eef6;
+  color: #1d3448;
+  font-size: 13px;
+  padding: 8px 4px;
+}
+.tab:hover { background: #cfe2f0; }
+.tab.active { background: #1e88c7; color: #fff; }
+
+.hint { font-size: 12px; color: #5a7184; margin: 8px 2px; }
+
+.tab-panel { overflow-y: auto; padding-right: 2px; }
+.zone-title {
+  font-size: 12px;
+  font-weight: bold;
+  color: #1e88c7;
+  margin: 10px 2px 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pal-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  margin-bottom: 4px;
+  border-radius: 10px;
+  background: #f2f7fb;
+  cursor: grab;
+  user-select: none;
+  border: 2px solid transparent;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.pal-item:hover { background: #e2f0fa; border-color: #9fd0ef; transform: translateX(2px); }
+.pal-item:active { cursor: grabbing; }
+.pal-item img { width: 46px; height: 34px; object-fit: contain; pointer-events: none; }
+.pal-item span { font-size: 13px; }
+.pal-item small { display: block; color: #7a8f9f; font-size: 11px; }
+
+/* ====== Akvarijum ====== */
+.tank-wrap { display: flex; flex-direction: column; align-items: stretch; }
+
+#tank {
+  position: relative;
+  height: 600px;
+  border-radius: 10px 10px 4px 4px;
+  overflow: hidden;
+  border: 6px solid #2b3a47;
+  box-shadow: 0 0 0 2px #5c7487 inset, 0 10px 30px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(180deg, #4fc0ee 0%, #1593c9 45%, #0b5f8a 100%);
+  user-select: none;
+  touch-action: none;
+}
+#tank.drop-over { box-shadow: 0 0 0 4px #ffd54a inset, 0 10px 30px rgba(0, 0, 0, 0.5); }
+
+.tank-stand {
+  height: 22px;
+  margin: 0 -8px;
+  background: linear-gradient(180deg, #3a2a1c, #1f150d);
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+}
+
+.back-wall {
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%;
+  height: 75%;
+  pointer-events: none;
+}
+
+.sand {
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%;
+  height: 16%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+#items, #fx {
+  position: absolute;
+  inset: 0;
+}
+#fx { pointer-events: none; z-index: 900; }
+
+/* Svjetlosni zraci kroz vodu */
+.light-rays {
+  position: absolute;
+  inset: -20% -10% 0 -10%;
+  background: repeating-linear-gradient(100deg,
+    rgba(255, 255, 255, 0.0) 0px, rgba(255, 255, 255, 0.0) 60px,
+    rgba(255, 255, 255, 0.10) 90px, rgba(255, 255, 255, 0.0) 130px);
+  animation: rays 12s ease-in-out infinite alternate;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+@keyframes rays {
+  from { transform: translateX(-40px) skewX(-4deg); opacity: 0.7; }
+  to   { transform: translateX(40px) skewX(4deg); opacity: 1; }
+}
+
+/* Povrsina vode – svijetla linija koja se lagano talasa */
+.surface {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  border-top: 2px solid rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+  z-index: 940;
+}
+
+/* Zone stanista */
+.zones { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s; }
+#tank.show-zones .zones { opacity: 1; }
+.zone {
+  position: absolute;
+  left: 0; right: 0;
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.25);
+}
+.zone span {
+  position: absolute;
+  left: 8px; top: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(0, 0, 0, 0.18);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+.z-top { top: 0; height: 30%; }
+.z-mid { top: 30%; height: 34%; }
+.z-bot { top: 64%; height: 22%; border-bottom: none; }
+
+/* Mutna voda i noc */
+.murk {
+  position: absolute; inset: 0;
+  background: rgb(96, 112, 40);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 950;
+  transition: opacity 1s;
+}
+.night-layer {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10, 16, 60, 0.55), rgba(2, 4, 20, 0.78));
+  opacity: 0;
+  pointer-events: none;
+  z-index: 960;
+  transition: opacity 1.2s;
+}
+#tank.night .night-layer { opacity: 1; }
+#tank.night .light-rays { opacity: 0.15; }
+#tank.night .item[data-type="neonka"] img { filter: drop-shadow(0 0 6px #20e4ff) drop-shadow(0 0 10px #20e4ff); }
+#tank.night .item[data-type="neonka"] { z-index: 970 !important; }
+
+.glass {
+  position: absolute; inset: 0;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0.06) 100%);
+  pointer-events: none;
+  z-index: 980;
+}
+
+/* ====== Elementi u akvarijumu ====== */
+.item {
+  position: absolute;
+  cursor: grab;
+  touch-action: none;
+}
+.item.dragging { cursor: grabbing; z-index: 999 !important; }
+.item.dragging img { filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45)); }
+.item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.item .flip { transform-origin: 50% 50%; }
+.item.selected { outline: 2px dashed rgba(255, 255, 255, 0.85); outline-offset: 4px; border-radius: 6px; }
+
+/* Lagano njihanje biljaka */
+.item.sway img { transform-origin: 50% 100%; animation: sway 4s ease-in-out infinite; }
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+/* Mahanje repom (lagano sabijanje tijela) */
+.item.fish img { animation: wiggle 0.9s ease-in-out infinite; transform-origin: 70% 50%; }
+@keyframes wiggle {
+  0%, 100% { transform: scaleX(1) skewY(0deg); }
+  50% { transform: scaleX(0.96) skewY(1.5deg); }
+}
+#tank.paused .item img, #tank.paused .light-rays { animation-play-state: paused; }
+
+/* Dugme za brisanje (X) – kao na Vision Board */
+.item .del {
+  position: absolute;
+  top: -12px; right: -12px;
+  width: 24px; height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  background: #e74c3c;
+  color: #fff;
+  font-size: 13px;
+  line-height: 24px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 5;
+}
+.item:hover .del, .item.selected .del { opacity: 1; }
+
+.name-tag {
+  position: absolute;
+  left: 50%; top: -20px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: bold;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 1px 7px;
+  border-radius: 10px;
+  display: none;
+  pointer-events: none;
+}
+#tank.show-names .fish .name-tag { display: block; }
+
+/* Glad – mali indikator iznad gladne ribe */
+.hungry-icon {
+  position: absolute;
+  right: -6px; top: -6px;
+  font-size: 14px;
+  display: none;
+  pointer-events: none;
+}
+.item.hungry .hungry-icon { display: block; animation: bob 1s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-4px); } }
+
+#tank.exporting .hungry-icon { display: none !important; }
+
+/* ====== Efekti: mjehurici, hrana, srca ====== */
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset -2px -2px 3px rgba(255, 255, 255, 0.4);
+}
+.food {
+  position: absolute;
+  width: 7px; height: 5px;
+  border-radius: 2px;
+  background: #c8641e;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+.pop {
+  position: absolute;
+  font-size: 16px;
+  animation: popUp 0.9s ease-out forwards;
+}
+@keyframes popUp {
+  from { transform: translateY(0) scale(0.6); opacity: 1; }
+  to { transform: translateY(-30px) scale(1.2); opacity: 0; }
+}
+
+/* ====== Kanta za smece ====== */
+.trash {
+  position: absolute;
+  right: 12px; top: 12px;
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+  border: 2px dashed rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  z-index: 990;
+  opacity: 0.55;
+  transition: transform 0.2s, background 0.2s, opacity 0.2s;
+}
+.trash.active { opacity: 1; }
+.trash.hot { background: rgba(231, 76, 60, 0.85); transform: scale(1.25); border-color: #fff; }
+
+.empty-msg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  z-index: 990;
+  padding: 20px;
+}
+
+/* ====== Desni panel ====== */
+.side { display: flex; flex-direction: column; gap: 14px; }
+.card { padding: 12px 14px; }
+.card h3 { margin: 0 0 10px; font-size: 16px; }
+
+.health { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-weight: bold; }
+.health span:first-child { font-size: 30px; }
+
+.meter { display: grid; grid-template-columns: 74px 1fr 38px; align-items: center; gap: 6px; margin: 6px 0; font-size: 13px; }
+.bar { height: 10px; background: #e2ebf2; border-radius: 6px; overflow: hidden; }
+.bar div { height: 100%; width: 0; border-radius: 6px; transition: width 0.5s, background 0.5s; background: #2ecc71; }
+.meter span { text-align: right; font-size: 12px; color: #5a7184; }
+
+.counts { list-style: none; padding: 0; margin: 10px 0 0; font-size: 13px; line-height: 1.7; }
+.warning { color: #c0392b; font-size: 13px; font-weight: bold; margin: 8px 0 0; min-height: 1em; }
+.muted { color: #7a8f9f; font-size: 13px; }
+
+.sel-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.sel-head img { width: 70px; height: 56px; object-fit: contain; background: #e6f3fb; border-radius: 10px; padding: 4px; }
+.badge { display: inline-block; margin-top: 4px; font-size: 12px; background: #1e88c7; color: #fff; padding: 2px 8px; border-radius: 10px; }
+#selNameRow { display: flex; gap: 6px; align-items: center; font-size: 13px; }
+#selNameRow input { flex: 1; padding: 6px 8px; border-radius: 6px; border: 1px solid #b9cfdf; }
+.fact { font-size: 13px; color: #44596a; font-style: italic; }
+.sel-buttons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 8px; }
+.sel-buttons button { padding: 6px 0; font-size: 14px; background: #e3eef6; }
+.sel-buttons button:hover { background: #cfe2f0; }
+.sel-buttons button.danger { background: #fbe0dd; }
+.sel-buttons button.danger:hover { background: #f5bdb7; }
+
+/* ====== Modal (preuzeto sa Kanban stranice) ====== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+.modal-content {
+  background: #ffffff;
+  color: #1d3448;
+  width: 320px;
+  margin: 12% auto;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  animation: modalIn 0.2s ease-out;
+}
+.modal-content.wide { width: min(560px, 92vw); margin-top: 6%; text-align: left; }
+@keyframes modalIn { from { transform: translateY(-20px); opacity: 0; } }
+.modal-content h3 { margin-top: 0; }
+.modal-content input[type="email"] {
+  width: 90%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+.modal-content .check { display: block; margin-top: 10px; font-size: 13px; }
+.modal-buttons { margin-top: 20px; text-align: center; }
+.modal-buttons button { padding: 8px 15px; margin: 0 10px; }
+.error { color: #e74c3c; font-size: 13px; min-height: 1em; margin: 8px 0 0; }
+.help-list { font-size: 14px; line-height: 1.6; padding-left: 18px; }
+kbd { background: #eef3f7; border: 1px solid #c5d3de; border-radius: 4px; padding: 0 5px; font-size: 12px; }
+
+/* ====== Obavjestenja ====== */
+#toasts {
+  position: fixed;
+  left: 50%; bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  z-index: 2000;
+  pointer-events: none;
+}
+.toast {
+  background: rgba(15, 39, 64, 0.95);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  animation: toastIn 0.25s ease-out;
+  transition: opacity 0.4s;
+}
+@keyframes toastIn { from { transform: translateY(14px); opacity: 0; } }
+
+footer {
+  margin: 18px 0 14px;
+  font-size: 13px;
+  color: #9fbad0;
+}
+
+/* ====== Responzivno ====== */
+@media (max-width: 1150px) {
+  .layout { grid-template-columns: 1fr; }
+  .palette { max-height: none; }
+  .tab-panel { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tab-panel[hidden] { display: none; }
+  .zone-title { width: 100%; }
+  .side { flex-direction: row; flex-wrap: wrap; }
+  .side .card { flex: 1 1 260px; }
+  #tank { height: 480px; }
+}
+@media (max-width: 600px) {
+  #tank { height: 400px; }
+  .tool-group + .tool-group { border-left: none; padding-left: 0; }
+}
