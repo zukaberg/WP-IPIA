@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bingo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div id="contentToConvert">
+    <main class="bingo-page">
+        <h1>BINGO</h1>
+
+        <p class="subtitle" id="bingo-description">
+            Pronađi nekoga ko...
+        </p>
+
+        <table class="bingo-table" aria-labelledby="bingo-description">
+            <tbody>
+            <tr>
+                <td>Putovao je van zemlje.</td>
+                <td>Letio je avionom.</td>
+                <td>Ima više od troje braće i sestara.</td>
+                <td>Ima pet ili više kućnih ljubimaca.</td>
+                <td>Voli jesti kisele krastavce.</td>
+            </tr>
+
+            <tr>
+                <td>Igra košarku.</td>
+                <td>Voli Disney-eve crtane filmove.</td>
+                <td>Voli crtati.</td>
+                <td>Voli HTML.</td>
+                <td>Zna roniti.</td>
+            </tr>
+
+            <tr>
+                <td>Omiljena boja je narandžasta.</td>
+                <td>Ne voli plažu.</td>
+                <td class="free-space">SLOBODAN<br>PROSTOR</td>
+                <td>Dobar je u matematici.</td>
+                <td>Nema kućne ljubimce.</td>
+            </tr>
+
+            <tr>
+                <td>Ne voli čokoladu.</td>
+                <td>Boji se pauka.</td>
+                <td>Voli peći kolačiće.</td>
+                <td>Svira instrument.</td>
+                <td>Alergičan je na mačke ili pse.</td>
+            </tr>
+
+            <tr>
+                <td>Slavi rođendan u oktobru.</td>
+                <td>Voli jesti sir.</td>
+                <td>Igra online igre.</td>
+                <td>Ne voli pizzu.</td>
+                <td>Voli pjevati.</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <section class="rules" aria-label="Pravila igre">
+            <p>Skupi 5 potpisa zaredom – BINGO!</p>
+            <p>
+                Svaka osoba može staviti inicijale na vaš papir samo dva puta.
+            </p>
+        </section>
+</div>
+        <div class="actions">
+            <button class="print-button" type="button" onclick="generatePDF()">
+                Štampaj / Sačuvaj kao PDF
+            </button>
+        </div>
+    </main>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.14.0/html2pdf.bundle.min.js"></script>
+<script>
+    function generatePDF() {
+        const element = document.getElementById('contentToConvert');
+
+        const options = {
+            margin: 1,
+            filename: 'Bingo.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2 },
+            jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' },
+        };
+
+
+        html2pdf()
+            .set(options)
+            .from(element)
+            .save();
+    }
+</script>
+</body>
+</html>

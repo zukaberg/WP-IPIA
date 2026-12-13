@@ -1,0 +1,175 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    background: #eeeeee;
+    color: #222222;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.bingo-page {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 45px;
+    background: #ffffff;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    margin: 0 0 35px;
+    padding-left: 12px;
+    text-align: center;
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 12px;
+}
+
+.subtitle {
+    margin: 0 0 30px;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.bingo-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border: 3px solid #444444;
+}
+
+.bingo-table td {
+    height: 135px;
+    padding: 12px 8px;
+    border: 2px solid #555555;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 18px;
+    line-height: 1.4;
+    font-weight: 700;
+    overflow-wrap: break-word;
+}
+
+.bingo-table .free-space {
+    background: #f2f2f2;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.rules {
+    margin-top: 30px;
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 700;
+}
+
+.rules p {
+    margin: 0 0 14px;
+}
+
+.actions {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.print-button {
+    padding: 13px 24px;
+    border: none;
+    border-radius: 6px;
+    background: #555555;
+    color: #ffffff;
+    font: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.print-button:hover {
+    background: #333333;
+}
+
+.print-button:focus-visible {
+    outline: 3px solid #2274cc;
+    outline-offset: 4px;
+}
+
+/* Prikaz na mobitelima */
+@media (max-width: 600px) {
+    body {
+        padding: 15px 8px;
+    }
+
+    .bingo-page {
+        padding: 24px 12px;
+    }
+
+    h1 {
+        margin-bottom: 25px;
+        padding-left: 8px;
+        font-size: 32px;
+        letter-spacing: 8px;
+    }
+
+    .subtitle {
+        margin-bottom: 20px;
+        font-size: 19px;
+    }
+
+    .bingo-table td {
+        height: 105px;
+        padding: 6px 3px;
+        font-size: 12px;
+    }
+
+    .bingo-table .free-space {
+        font-size: 13px;
+    }
+
+    .rules {
+        font-size: 16px;
+    }
+}
+
+/* Postavke papira */
+@page {
+    size: A4 portrait;
+    margin: 15mm;
+}
+
+/* Prikaz pri štampanju */
+@media print {
+    body {
+        padding: 0;
+        background: #ffffff;
+    }
+
+    .bingo-page {
+        max-width: none;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .bingo-table td {
+        height: 32mm;
+        font-size: 16px;
+    }
+
+    .bingo-table .free-space {
+        font-size: 18px;
+    }
+
+    .bingo-table tr {
+        break-inside: avoid;
+    }
+
+    .actions {
+        display: none;
+    }
+
+    .rules {
+        break-inside: avoid;
+    }
+}
