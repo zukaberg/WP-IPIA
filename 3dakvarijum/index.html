@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Akvarijum</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Mala biblioteka za PDF (dozvoljeno). 3D prikaz i PNG su vlastiti kod na <canvas>. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="../whiteboard/index.html">🖊️ Whiteboard</a>
+    <a href="../visionboard/index.html">📌 Vision Board</a>
+    <a href="../kanban/index1.html">🗂️ Kanban</a>
+    <a href="index.html" class="active">🐠 Akvarijum</a>
+  </nav>
+
+  <h1>🐠 3D Akvarijum</h1>
+
+  <!-- ====== Alatna traka ====== -->
+  <div class="toolbar">
+    <div class="tool-group">
+      <label for="shapeSel">Oblik:</label>
+      <select id="shapeSel"></select>
+      <select id="sizeSel" title="Veličina akvarijuma">
+        <option value="mali">Mali</option>
+        <option value="srednji" selected>Srednji</option>
+        <option value="veliki">Veliki</option>
+      </select>
+      <select id="roomSel" title="Soba u kojoj stoji akvarijum"></select>
+    </div>
+
+    <div class="tool-group">
+      <label for="waterColor">Voda:</label>
+      <input type="color" id="waterColor" value="#1593c9">
+      <select id="waterPreset" title="Gotove boje vode">
+        <option value="">— Gotove boje —</option>
+        <option value="#1593c9">Tropsko more</option>
+        <option value="#2e8b6e">Rijeka (slatka voda)</option>
+        <option value="#19b3b1">Laguna</option>
+        <option value="#0b3d78">Duboki okean</option>
+        <option value="#5b3f9e">Ljubičasti san</option>
+        <option value="#6b7d3a">Močvara</option>
+      </select>
+    </div>
+
+    <div class="tool-group lamp-group">
+      <label for="lampSel">💡 LED lampa:</label>
+      <select id="lampSel"></select>
+      <input type="range" id="lampBright" min="10" max="100" value="85" title="Jačina svjetla">
+      <span id="lampVal" class="small-val">85%</span>
+    </div>
+
+    <div class="tool-group">
+      <button id="zonesBtn" class="toggle on" title="Ribe plivaju u svojoj zoni staništa">🧭 Zone: uklj.</button>
+      <button id="namesBtn" class="toggle" title="Prikaži imena riba">🏷️ Imena</button>
+      <button id="fightBtn" class="toggle on" title="Agresivne ribe se tuku (borci, hirurzi, skalara)">⚔️ Borbe: uklj.</button>
+      <button id="pauseBtn" class="toggle" title="Pauziraj animaciju">⏸️ Pauza</button>
+    </div>
+
+    <div class="tool-group">
+      <button id="feedBtn" title="Baci pahuljice (ili dupli klik na vodu)">🍤 Nahrani</button>
+      <button id="cleanBtn" title="Zamijeni vodu">🧽 Očisti vodu</button>
+      <button id="randomBtn" title="Složi nasumičan akvarijum">🎲 Iznenadi me</button>
+    </div>
+
+    <div class="tool-group">
+      <button id="saveBtn" title="Snimi u pretraživač (localStorage)">💾 Snimi</button>
+      <button id="pngBtn">🖼️ Snimi kao PNG</button>
+      <button id="pdfBtn">📄 Snimi kao PDF</button>
+      <button id="mailBtn">✉️ Pošalji mailom</button>
+      <button id="clearBtn" class="danger">🗑️ Isprazni</button>
+      <button id="helpBtn" title="Pomoć">❓</button>
+    </div>
+  </div>
+
+  <main class="layout">
+
+    <!-- ====== Paleta: ribe, biljke i dekoracije ====== -->
+    <aside class="palette">
+      <div class="tabs">
+        <button class="tab active" data-tab="fishTab">🐟 Ribe</button>
+        <button class="tab" data-tab="decorTab">🌿 Biljke i dekor</button>
+      </div>
+      <p class="hint">Povuci u akvarijum ili klikni za dodavanje.</p>
+      <div id="fishTab" class="tab-panel"></div>
+      <div id="decorTab" class="tab-panel" hidden></div>
+    </aside>
+
+    <!-- ====== 3D scena ====== -->
+    <section class="stage-wrap">
+      <div id="stage">
+        <canvas id="scene"></canvas>
+        <div class="stage-hint">🖱️ Povuci prazan dio = okreni kameru · točkić = zoom · dupli klik na vodu = hrana</div>
+        <div id="trash" class="trash" title="Prevuci ovdje za brisanje">🗑️</div>
+        <div class="cam-controls">
+          <button data-cam="left" title="Okreni lijevo">⟲</button>
+          <button data-cam="right" title="Okreni desno">⟳</button>
+          <button data-cam="up" title="Pogled odozgo">⤒</button>
+          <button data-cam="down" title="Pogled sprijeda">⤓</button>
+          <button data-cam="in" title="Približi">＋</button>
+          <button data-cam="out" title="Udalji">－</button>
+          <button data-cam="auto" id="autoBtn" title="Automatsko okretanje">🎥</button>
+          <button data-cam="reset" title="Vrati pogled">⌖</button>
+        </div>
+        <div id="emptyMsg" class="empty-msg">Akvarijum je prazan – povuci ribe i biljke iz palete 🐠</div>
+        <div id="netBadge" class="net-badge" hidden>🥅 Mreža: klikni na ribu koju želiš izvaditi (Esc = odustani)</div>
+      </div>
+    </section>
+
+    <!-- ====== Polica, statistika i odabrani element ====== -->
+    <aside class="side">
+      <div class="card shelf-card">
+        <h3>🧺 Polica sa hranom i priborom</h3>
+        <div class="shelf">
+          <div class="shelf-row" id="shelfTop"></div>
+          <div class="plank"></div>
+          <div class="shelf-row" id="shelfBottom"></div>
+          <div class="plank"></div>
+        </div>
+        <p class="hint">Klikni na teglu ili je prevuci na mjesto u akvarijumu.</p>
+      </div>
+
+      <div class="card">
+        <h3>📊 Stanje akvarijuma</h3>
+        <div class="health"><span id="healthFace">😊</span><span id="healthText">Sve je u redu</span></div>
+        <div class="meter"><label>💨 Kiseonik</label><div class="bar"><div id="oxyBar"></div></div><span id="oxyVal">0%</span></div>
+        <div class="meter"><label>💧 Čistoća</label><div class="bar"><div id="cleanBar"></div></div><span id="cleanVal">0%</span></div>
+        <div class="meter"><label>🍤 Sitost</label><div class="bar"><div id="foodBar"></div></div><span id="foodVal">0%</span></div>
+        <ul class="counts">
+          <li>🫙 <b id="tankInfo"></b></li>
+          <li>Ribe ukupno: <b id="cntFish">0</b> / <span id="cntMax">0</span></li>
+          <li>⬆ Površina: <b id="cntTop">0</b> &nbsp; ↔ Sredina: <b id="cntMid">0</b> &nbsp; ⬇ Dno: <b id="cntBot">0</b></li>
+          <li>Biljke: <b id="cntPlants">0</b> &nbsp; Dekor: <b id="cntDecor">0</b> &nbsp; 💀 Uginule: <b id="cntDead">0</b></li>
+        </ul>
+        <p id="warning" class="warning"></p>
+        <button id="removeDeadBtn" class="danger small" hidden>💀 Ukloni uginule ribe</button>
+      </div>
+
+      <div class="card" id="selCard">
+        <h3>🔍 Odabrani element</h3>
+        <div id="selEmpty" class="muted">Klikni na ribu ili dekoraciju u akvarijumu.</div>
+        <div id="selBody" hidden>
+          <div class="sel-head">
+            <img id="selImg" alt="">
+            <div>
+              <b id="selType"></b>
+              <div id="selZone" class="badge"></div>
+            </div>
+          </div>
+          <div id="selNameRow">
+            <label for="selName">Ime:</label>
+            <input type="text" id="selName" maxlength="16">
+          </div>
+          <p id="selStatus" class="status"></p>
+          <p id="selFact" class="fact"></p>
+          <div id="selHealthRow" class="meter"><label>Zdravlje</label><div class="bar"><div id="selHealth"></div></div><span id="selHealthVal"></span></div>
+          <div id="selHungerRow" class="meter"><label>Glad</label><div class="bar"><div id="selHunger"></div></div><span id="selHungerVal"></span></div>
+          <div class="sel-buttons">
+            <button data-act="flip" title="Okreni">↔️</button>
+            <button data-act="bigger" title="Povećaj">➕</button>
+            <button data-act="smaller" title="Smanji">➖</button>
+            <button data-act="follow" id="followBtn" title="Kamera prati ribu">🎥</button>
+            <button data-act="delete" class="danger" title="Ukloni">🗑️</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ====== Modal: Pošalji mailom (preuzeto sa Kanban stranice) ====== -->
+  <div id="mailModal" class="modal">
+    <div class="modal-content">
+      <h3>✉️ Pošalji mailom</h3>
+      <input type="email" id="mailInput" placeholder="primalac@email.com" />
+      <label class="check"><input type="checkbox" id="mailAttach" checked> Preuzmi i PDF da ga priložim</label>
+      <p id="mailError" class="error"></p>
+      <div class="modal-buttons">
+        <button id="mailSend">Pošalji</button>
+        <button id="mailCancel">Poništi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== Modal: Isprazni akvarijum ====== -->
+  <div id="clearModal" class="modal">
+    <div class="modal-content">
+      <h3>Isprazniti akvarijum?</h3>
+      <p>Sve ribe, biljke i dekoracije bit će uklonjene.</p>
+      <div class="modal-buttons">
+        <button id="clearYes" class="danger">Isprazni</button>
+        <button id="clearNo">Poništi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== Modal: Pomoć ====== -->
+  <div id="helpModal" class="modal">
+    <div class="modal-content wide">
+      <h3>❓ Kako se koristi 3D akvarijum</h3>
+      <ul class="help-list">
+        <li><b>Kamera:</b> povuci mišem prazan dio scene da okreneš akvarijum, točkić miša približava i udaljava. Dugmad ⟲ ⟳ ⤒ ⤓ ＋ － rade isto, 🎥 okreće kameru sama, ⌖ vraća pogled. Na tastaturi: strelice.</li>
+        <li><b>Oblik i veličina:</b> pravougaoni, kocka, panoramski, valjak, šestougaoni ili kugla, u tri veličine. Zapremina u litrima određuje koliko riba akvarijum podnosi.</li>
+        <li><b>Dodavanje:</b> povuci ribu ili dekor iz palete u akvarijum, ili samo klikni na njega.</li>
+        <li><b>Premještanje:</b> uhvati ribu i pomjeri je (ostaje na istoj dubini). Dekor se pomjera po pijesku.</li>
+        <li><b>Brisanje:</b> crveno ✕ kod odabranog elementa, prevlačenje na 🗑️, taster <kbd>Delete</kbd> ili 🥅 mreža sa police.</li>
+        <li><b>LED lampa:</b> bijela, topla, plava (mjesečina), ljubičasta (biljke daju više kiseonika), RGB disko, automatski dan/noć ili ugašena. Klizač mijenja jačinu.</li>
+        <li><b>Polica:</b> pahuljice plutaju pa tonu, granule tonu brže, tablete padaju na dno (za somove), crvići su poslastica koja i liječi. Kondicioner čisti vodu, lijek liječi ribe, a mreža vadi ribu. Prazna tegla se klikom dopuni.</li>
+        <li><b>Zone staništa:</b> površina, sredina i dno. Kad su zone uključene, ribe se vraćaju u svoju zonu.</li>
+        <li><b>Uginuće:</b> gladna riba, riba bez kiseonika ili u prljavoj vodi slabi i ugine 💀 (X na očima, pluta naopako).</li>
+        <li><b>Borbe:</b> dva borca se tuku, borac grize peraje gupija, plavi hirurzi brane teritoriju, a skalara lovi neonke.</li>
+        <li><b>Tasteri:</b> <kbd>Delete</kbd> briše, <kbd>Esc</kbd> poništava, <kbd>F</kbd> okreće, strelice okreću kameru.</li>
+      </ul>
+      <div class="modal-buttons">
+        <button id="helpClose">Zatvori</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+
+  <footer>
+    <p>Web programiranje 2025 © Internacionalna poslovno-informaciona akademija Tuzla</p>
+  </footer>
+
+  <script src="grafike.js"></script>
+  <script src="engine3d.js"></script>
+  <script src="javascript.js"></script>
+</body>
+</html>
