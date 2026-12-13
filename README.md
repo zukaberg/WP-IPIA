@@ -1,6 +1,6 @@
 # IPI Akademija – web stranica sa Student Fun Zone
 
-Web programiranje 2025/2026 – Internacionalna poslovno-informaciona akademija Tuzla
+Web programiranje 2026/2027 – Internacionalna poslovno-informaciona akademija Tuzla
 
 Vlastita verzija stranice IPI Akademije, napravljena samo u **HTML-u, CSS-u i JavaScriptu** (bez frameworka).
 Za izvoz u PNG/PDF korištene su dvije male dozvoljene biblioteke: **jsPDF** i **html2canvas**.
