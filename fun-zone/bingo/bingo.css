@@ -1,0 +1,464 @@
+/* ======================================================================
+   IT BINGO – stil (iste boje i dugmad kao ostatak stranice)
+   ====================================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px 24px 10px;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    background-image: radial-gradient(circle at 0% 0%, #dfe9f5 0, transparent 40%),
+                      radial-gradient(circle at 100% 100%, #e6eef0 0, transparent 40%);
+    color: var(--text);
+    text-align: center;
+    min-height: 100vh;
+}
+
+h1 {
+    margin: 18px 0 6px;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+h1::after {
+    content: "Izvlači pojmove iz svijeta informatike i popuni red, kolonu ili dijagonalu";
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--muted);
+}
+
+/* ====== Alatna traka ====== */
+.toolbar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 14px 0 18px;
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+}
+
+.stats {
+    display: flex;
+    gap: 16px;
+    margin-left: 10px;
+    padding-left: 16px;
+    border-left: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.stats b {
+    color: var(--text);
+}
+
+button {
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s, border-color 0.2s, color 0.2s;
+}
+
+button:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#drawBtn {
+    background: var(--success);
+}
+
+#drawBtn:hover {
+    background: #1f8f4f;
+    box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
+}
+
+button.secondary {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+button.secondary:hover {
+    background: #f4f7fb;
+    border-color: var(--primary);
+    color: var(--primary-dark);
+    box-shadow: none;
+}
+
+button.secondary.on {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+/* ====== Raspored ====== */
+.layout {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 620px);
+    justify-content: center;
+    gap: 20px;
+    text-align: left;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    padding: 18px;
+}
+
+.panel h2,
+.panel h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+}
+
+.panel h3 {
+    margin-top: 18px;
+}
+
+/* ====== Kugla sa izvučenim pojmom ====== */
+.ball {
+    width: 190px;
+    height: 190px;
+    margin: 6px auto 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #ffffff 0, #d6ecfa 18%, var(--primary) 60%, var(--primary-dark) 100%);
+    box-shadow: inset -10px -14px 24px rgba(0, 0, 0, 0.18), var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.ball span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    padding: 8px;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.ball.roll {
+    animation: roll 0.6s ease-out;
+}
+
+@keyframes roll {
+    0%   { transform: rotate(-200deg) scale(0.6); }
+    70%  { transform: rotate(10deg) scale(1.05); }
+    100% { transform: rotate(0) scale(1); }
+}
+
+.hint {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    margin: 0;
+}
+
+.history {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 40px;
+}
+
+.history span {
+    padding: 4px 10px;
+    border-radius: 14px;
+    background: #eef4fa;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.history span:first-child {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+/* ====== Kartica ====== */
+.card-head,
+.card {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.card-head span {
+    padding: 8px 0;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 800;
+    color: white;
+    background: var(--navy);
+    border-radius: 8px;
+}
+
+.card {
+    margin-top: 8px;
+}
+
+.cell {
+    position: relative;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #f7f9fc;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.2;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s, border-color 0.2s, transform 0.1s;
+}
+
+.cell:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* Pojam je izvučen, ali još nije označen – blaga oznaka */
+.cell.available {
+    border-color: #9fd0ef;
+    background: #eaf5fd;
+}
+
+/* Označeno polje – žeton */
+.cell.marked {
+    background: #fff8e1;
+    border-color: var(--warning);
+}
+
+.cell.marked::after {
+    content: "";
+    position: absolute;
+    width: 62%;
+    height: 62%;
+    border-radius: 50%;
+    background: rgba(243, 156, 18, 0.35);
+    border: 3px solid var(--warning);
+    animation: stamp 0.25s ease-out;
+}
+
+@keyframes stamp {
+    from { transform: scale(1.8); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+.cell.free {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: white;
+    cursor: default;
+}
+
+.cell.free::after {
+    display: none;
+}
+
+/* Pobjednička linija */
+.cell.win {
+    background: #e8f8ef;
+    border-color: var(--success);
+}
+
+.cell.win::after {
+    background: rgba(39, 174, 96, 0.35);
+    border-color: var(--success);
+}
+
+.cell.shake {
+    animation: shake 0.35s;
+    border-color: var(--danger);
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.message {
+    margin: 14px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+    text-align: center;
+    min-height: 1.4em;
+}
+
+.message.error {
+    color: var(--danger);
+}
+
+/* ====== Modal (isti kao na ostalim stranicama) ====== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.modal-content {
+    background: var(--surface);
+    width: 360px;
+    max-width: 90vw;
+    margin: 10% auto;
+    padding: 24px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    animation: modalIn 0.25s ease-out;
+}
+
+@keyframes modalIn {
+    from { transform: translateY(-16px) scale(0.95); opacity: 0; }
+    to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.trophy {
+    display: inline-flex;
+    padding: 16px;
+    border-radius: 50%;
+    background: #fff4dc;
+    color: var(--warning);
+}
+
+.trophy .ico {
+    width: 44px;
+    height: 44px;
+}
+
+/* Besplatno polje u sredini kartice */
+.cell.free {
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cell.free .ico {
+    width: 22px;
+    height: 22px;
+    color: #f1c40f;
+}
+
+.modal-content h3 {
+    margin: 4px 0;
+    font-size: 28px;
+    color: var(--success);
+}
+
+.modal-content p {
+    color: var(--muted);
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.modal-buttons button:last-child {
+    background: var(--surface);
+    color: var(--muted);
+    border-color: var(--border);
+}
+
+/* ====== Konfete ====== */
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1100;
+}
+
+.confetti {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 16px;
+    border-radius: 2px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); }
+}
+
+footer {
+    margin-top: 30px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ====== Manji ekrani ====== */
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: none;
+    }
+
+    .cell {
+        font-size: 11px;
+    }
+}

@@ -1,0 +1,501 @@
+/* ======================================================================
+   KANBAN PLOČA – stil
+   Isti HTML i JavaScript kao prije; promijenjen je samo izgled (CSS).
+   ====================================================================== */
+
+/* ====== Boje i osnovne vrijednosti (CSS varijable) ====== */
+:root {
+    --bg: #eef2f7;
+    --surface: #ffffff;
+    --text: #1f2d3d;
+    --muted: #6b7c93;
+    --border: #e3e8ef;
+    --primary: #3498db;
+    --primary-dark: #217dbb;
+    --danger: #e74c3c;
+    --danger-dark: #c0392b;
+    --todo: #f39c12;
+    --progress: #3498db;
+    --done: #27ae60;
+    --radius: 12px;
+    --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08);
+    --shadow-md: 0 6px 18px rgba(16, 24, 40, 0.10);
+    --shadow-lg: 0 18px 40px rgba(16, 24, 40, 0.22);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    background-image: radial-gradient(circle at 0% 0%, #dfe9f5 0, transparent 40%),
+                      radial-gradient(circle at 100% 100%, #e6eef0 0, transparent 40%);
+    color: var(--text);
+    margin: 0;
+    padding: 20px 24px 10px;
+    text-align: center;
+    min-height: 100vh;
+}
+
+/* ====== Naslov ====== */
+h1 {
+    margin: 22px 0 6px;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text);
+}
+
+h1::after {
+    content: "Prevuci zadatke između kolona kako napreduješ";
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--muted);
+}
+
+/* ====== Dugmad ====== */
+.buttons {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 14px 0 6px;
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+}
+
+button {
+    padding: 10px 18px;
+    margin: 0;
+    border: 1px solid transparent;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s, border-color 0.2s;
+}
+
+button:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* Glavno dugme: dodaj zadatak */
+#addTaskBtn {
+    background: var(--done);
+}
+
+#addTaskBtn::before {
+    content: "+ ";
+    font-weight: 700;
+}
+
+#addTaskBtn:hover {
+    background: #1f8f4f;
+    box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
+}
+
+/* Sporedna dugmad: snimanje i slanje */
+#saveBoardBtn,
+#pdfBoardBtn,
+#mailBoardBtn {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+#saveBoardBtn:hover,
+#pdfBoardBtn:hover,
+#mailBoardBtn:hover {
+    background: #f4f7fb;
+    border-color: var(--primary);
+    color: var(--primary-dark);
+    box-shadow: none;
+}
+
+/* Opasno dugme: očisti ploču */
+#clearBoardBtn {
+    background: var(--surface);
+    color: var(--danger);
+    border-color: #f5c6c0;
+}
+
+#clearBoardBtn:hover {
+    background: var(--danger);
+    color: white;
+    border-color: var(--danger);
+    box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+}
+
+/* ====== Ploča i kolone ====== */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 24px auto 0;
+    text-align: left;
+}
+
+.column {
+    position: relative;
+    background: #f7f9fc;
+    width: auto;
+    padding: 0 14px 14px;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+}
+
+.column[data-status="todo"]     { border-top-color: var(--todo); }
+.column[data-status="progress"] { border-top-color: var(--progress); }
+.column[data-status="done"]     { border-top-color: var(--done); }
+
+.column h2 {
+    margin: 0 -14px 4px;
+    padding: 14px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Obojena tačka ispred naslova kolone */
+.column h2::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    vertical-align: 1px;
+}
+
+.column[data-status="todo"] h2::before     { background: var(--todo); }
+.column[data-status="progress"] h2::before { background: var(--progress); }
+.column[data-status="done"] h2::before     { background: var(--done); }
+
+/* ====== Lista zadataka ====== */
+.taskList {
+    min-height: 320px;
+    padding: 6px 2px 2px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    /* brojač zadataka u koloni – samo CSS */
+    counter-reset: tasks;
+}
+
+/* Broj zadataka u gornjem desnom uglu kolone */
+.taskList::after {
+    content: counter(tasks);
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    min-width: 26px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background: #e8edf3;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Prazna kolona uvijek pokazuje 0 (Chrome ponekad zadrži stari broj nakon brisanja) */
+.taskList:empty::after {
+    content: "0";
+}
+
+/* Poruka u praznoj koloni */
+.taskList:empty::before {
+    content: "Nema zadataka – prevuci zadatak ovdje";
+    display: block;
+    margin-top: 10px;
+    padding: 28px 12px;
+    border: 2px dashed #d5dde8;
+    border-radius: 10px;
+    color: #9aa8ba;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ====== Kartica zadatka ====== */
+.task {
+    counter-increment: tasks;
+    position: relative;
+    background: var(--surface);
+    padding: 12px 14px 12px 16px;
+    margin: 10px 0;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    cursor: grab;
+    user-select: none;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text);
+    word-wrap: break-word;
+    transition: box-shadow 0.2s, transform 0.15s, border-color 0.2s;
+}
+
+.task:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.task:active {
+    cursor: grabbing;
+}
+
+/* Boja kartice prati kolonu */
+.column[data-status="todo"] .task     { border-left-color: var(--todo); }
+.column[data-status="progress"] .task { border-left-color: var(--progress); }
+.column[data-status="done"] .task     { border-left-color: var(--done); color: var(--muted); }
+
+/* Gotovi zadaci dobiju kvačicu (nacrtanu samo CSS-om) */
+.column[data-status="done"] .task {
+    padding-left: 42px;
+}
+
+.column[data-status="done"] .task::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    margin-top: -9px;
+    border-radius: 50%;
+    background: var(--done);
+}
+
+.column[data-status="done"] .task::after {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    width: 5px;
+    height: 9px;
+    margin-top: -6px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Zadatak koji se trenutno prevlači */
+.dragging {
+    opacity: 0.6;
+    transform: rotate(2deg) scale(1.03);
+    box-shadow: var(--shadow-lg);
+    border-style: dashed;
+}
+
+/* ====== Modal (pozadina) ====== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.55);
+}
+
+/* ====== Modal (prozor) ====== */
+.modal-content {
+    background: var(--surface);
+    width: 360px;
+    max-width: 90vw;
+    margin: 12% auto;
+    padding: 24px;
+    border-radius: 14px;
+    text-align: left;
+    box-shadow: var(--shadow-lg);
+    animation: modalIn 0.2s ease-out;
+}
+
+@keyframes modalIn {
+    from { transform: translateY(-16px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+.modal-content h3 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    color: var(--text);
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 11px 12px;
+    margin-top: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccd5e0;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.modal-content input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+/* ====== Dugmad u modalu ====== */
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.modal-buttons button {
+    padding: 9px 16px;
+    margin: 0;
+    border: 1px solid transparent;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.modal-buttons button:hover {
+    background: var(--primary-dark);
+}
+
+/* Dugme "Poništi" je uvijek drugo – sporedno, sivo */
+.modal-buttons button:last-child {
+    background: var(--surface);
+    color: var(--muted);
+    border-color: var(--border);
+}
+
+.modal-buttons button:last-child:hover {
+    background: #f4f7fb;
+    color: var(--text);
+    box-shadow: none;
+}
+
+#clearModal .modal-content p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#clearModal .modal-buttons button:first-child {
+    background: var(--danger) !important;
+}
+
+#clearModal .modal-buttons button:first-child:hover {
+    background: var(--danger-dark) !important;
+}
+
+/* ====== Navigacija između vježbi ====== */
+.nav {
+    display: inline-flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    padding: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 20px;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav a:hover {
+    background: #f0f4f9;
+    color: var(--text);
+}
+
+.nav a.active {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* ====== Modal za mail ====== */
+.modal-content .check {
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.modal-content input[type="checkbox"] {
+    width: auto;
+    margin: 0 8px 0 0;
+    padding: 0;
+    accent-color: var(--primary);
+}
+
+.error {
+    color: var(--danger);
+    font-size: 13px;
+    min-height: 1em;
+    margin: 8px 0 0;
+}
+
+/* ====== Podnožje ====== */
+footer {
+    margin-top: 36px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* ====== Manji ekrani: kolone jedna ispod druge ====== */
+@media (max-width: 900px) {
+    .board {
+        grid-template-columns: 1fr;
+    }
+
+    .taskList {
+        min-height: 140px;
+    }
+
+    .buttons {
+        display: flex;
+    }
+}

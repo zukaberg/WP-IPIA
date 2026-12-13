@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Zajednička tema IPI Akademije i uključivanje u okvir stranice -->
+  <link rel="stylesheet" href="../zajednicko/tema.css">
+  <script src="../zajednicko/embed.js" data-route="kviz" data-home="../../index.html"></script>
+  <script src="../../js/ikone.js"></script>
+  <title>Web kviz</title>
+  <link rel="stylesheet" href="kviz.css">
+</head>
+<body>
+  <h1><i data-i="bulb"></i>Web kviz</h1>
+
+  <!-- ====== Ekran 1: izbor kategorije ====== -->
+  <section id="startScreen" class="screen">
+    <h2>Izaberi oblast</h2>
+    <div id="categories" class="categories"></div>
+    <label class="check">
+      <input type="checkbox" id="timerToggle" checked>
+      <i data-i="timer"></i> Vrijeme za odgovor: 20 sekundi po pitanju
+    </label>
+  </section>
+
+  <!-- ====== Ekran 2: pitanje ====== -->
+  <section id="quizScreen" class="screen" hidden>
+    <div class="quiz-top">
+      <span id="qCategory" class="badge"></span>
+      <span id="qCounter" class="counter"></span>
+      <span id="qTimer" class="timer">20</span>
+    </div>
+    <div class="progress"><div id="qProgress"></div></div>
+    <h2 id="qText" class="question"></h2>
+    <div id="answers" class="answers"></div>
+    <div id="feedback" class="feedback" hidden></div>
+    <div class="quiz-actions">
+      <button id="quitBtn" class="secondary"><i data-i="x"></i> Prekini</button>
+      <button id="nextBtn" hidden>Dalje</button>
+    </div>
+  </section>
+
+  <!-- ====== Ekran 3: rezultat ====== -->
+  <section id="resultScreen" class="screen" hidden>
+    <div id="resultEmoji" class="result-emoji"></div>
+    <h2 id="resultTitle"></h2>
+    <div class="score-ring"><span id="resultScore"></span></div>
+    <p id="resultText" class="muted"></p>
+    <div class="quiz-actions center">
+      <button id="againBtn"><i data-i="repeat"></i> Igraj ponovo</button>
+      <button id="menuBtn" class="secondary"><i data-i="list"></i> Druga oblast</button>
+    </div>
+    <h3>Pregled odgovora</h3>
+    <ol id="review" class="review"></ol>
+  </section>
+
+  <footer>
+    <p>Web programiranje 2025 © Internacionalna poslovno-informaciona akademija Tuzla</p>
+  </footer>
+
+  <script src="kviz.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+/* ======================================================================
+   ZAJEDNIČKA TEMA – iste boje i font kao stranica IPI Akademije (css/stil.css)
+   Uključuje se u sve stranice "Student Fun Zone".
+   ====================================================================== */
+
+:root {
+    --bg: #eef2f7;
+    --surface: #ffffff;
+    --text: #1f2d3d;
+    --muted: #6b7c93;
+    --border: #e3e8ef;
+    --primary: #3498db;
+    --primary-dark: #217dbb;
+    --navy: #0f2740;
+    --danger: #e74c3c;
+    --danger-dark: #c0392b;
+    --success: #27ae60;
+    --warning: #f39c12;
+    --radius: 12px;
+    --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08);
+    --shadow-md: 0 6px 18px rgba(16, 24, 40, 0.10);
+    --shadow-lg: 0 18px 40px rgba(16, 24, 40, 0.22);
+}
+
+/* Unutar okvira: bez vlastitog podnožja, manje praznog prostora na vrhu */
+.embedded footer {
+    display: none !important;
+}
+
+.embedded body {
+    padding-top: 6px !important;
+    min-height: 0 !important;
+}
+
+.embedded h1 {
+    margin-top: 10px !important;
+}
+
+/* Tanka, diskretna traka za skrolanje unutar okvira */
+.embedded ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.embedded ::-webkit-scrollbar-thumb {
+    background: #c5d0dd;
+    border-radius: 10px;
+    border: 2px solid var(--bg);
+}
+
+.embedded ::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* SVG ikone (../../js/ikone.js) – iste kao na stranici IPI Akademije */
+.ico {
+    width: 1.15em;
+    height: 1.15em;
+    flex: 0 0 auto;
+    vertical-align: -0.2em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+button .ico {
+    margin-right: 4px;
+}
+
+h1 .ico {
+    width: 1em;
+    height: 1em;
+    margin-right: 6px;
+    vertical-align: -0.12em;
+    color: var(--primary);
+    stroke-width: 2.2;
+}

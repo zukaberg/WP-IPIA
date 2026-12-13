@@ -10,15 +10,33 @@ function svgUrl(svg) {
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 
+// width i height su obavezni da bi se SVG mogao iscrtati na <canvas> (izvoz u PNG/PDF)
 function svg(viewBox, inner) {
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + viewBox + '">' + inner + "</svg>";
+  const vb = viewBox.split(" ");
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + viewBox + '" width="' + vb[2] + '" height="' + vb[3] + '">' + inner + "</svg>";
 }
 
 // Oko ribe (bjeonjaca, zjenica, odsjaj)
 function eye(x, y, r) {
-  return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fff"/>' +
+  return '<g data-eye="' + x + "," + y + "," + r + '">' + '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fff"/>' +
          '<circle cx="' + (x + r * 0.2) + '" cy="' + y + '" r="' + r * 0.6 + '" fill="#111"/>' +
-         '<circle cx="' + (x + r * 0.45) + '" cy="' + (y - r * 0.35) + '" r="' + r * 0.22 + '" fill="#fff"/>';
+         '<circle cx="' + (x + r * 0.45) + '" cy="' + (y - r * 0.35) + '" r="' + r * 0.22 + '" fill="#fff"/></g>';
+}
+
+// Uginula riba: oci postaju X, a boje blijede
+function deadSvg(s) {
+  s = s.replace(/<g data-eye="([^"]+)">[\s\S]*?<\/g>/g, (m, p) => {
+    let [x, y, r] = p.split(",").map(Number);
+    r = r * 1.25;                       // malo vece oko da se X dobro vidi
+    const d = r * 0.7;
+    return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fff"/>' +
+      '<path d="M' + (x - d) + " " + (y - d) + " L" + (x + d) + " " + (y + d) + " M" + (x + d) + " " + (y - d) + " L" + (x - d) + " " + (y + d) +
+      '" stroke="#111" stroke-width="' + r * 0.45 + '" stroke-linecap="round"/>';
+  });
+  const open = s.indexOf(">") + 1;
+  return s.slice(0, open) +
+    '<defs><filter id="dead"><feColorMatrix type="saturate" values="0.3"/></filter></defs><g filter="url(#dead)">' +
+    s.slice(open, s.lastIndexOf("</svg>")) + "</g></svg>";
 }
 
 // ======================= RIBE =======================
@@ -235,46 +253,51 @@ const SVG_AERATOR = svg("0 0 70 50",
   '<g fill="#3e4954"><circle cx="20" cy="36" r="1.6"/><circle cx="30" cy="40" r="1.6"/><circle cx="44" cy="36" r="1.6"/><circle cx="52" cy="40" r="1.6"/></g>'
 );
 
-// ======================= POZADINA I PIJESAK =======================
+// ======================= POLICA: HRANA I PRIBOR =======================
 
-// Generator pseudo-slucajnih brojeva (isti crtez pijeska svaki put)
-function seeded(seed) {
-  return function () {
-    seed = (seed * 9301 + 49297) % 233280;
-    return seed / 233280;
-  };
+// Tegla sa hranom – sadrzaj se crta razlicito za svaku vrstu hrane
+function jarSvg(lidColor, contents) {
+  return svg("0 0 60 80",
+    '<rect x="6" y="16" width="48" height="60" rx="10" fill="#e8f4fb" fill-opacity=".55" stroke="#9fb8c8" stroke-width="2"/>' +
+    '<rect x="9" y="30" width="42" height="43" rx="8" fill="' + contents.base + '"/>' + contents.pattern +
+    '<rect x="12" y="38" width="36" height="17" rx="3" fill="#fff" fill-opacity=".9"/>' +
+    '<path d="M18 46.5 Q26 40 34 46.5 Q26 53 18 46.5 Z M34 46.5 L41 42 L41 51 Z" fill="' + lidColor + '"/>' +
+    '<rect x="10" y="4" width="40" height="13" rx="3" fill="' + lidColor + '"/>' +
+    '<rect x="10" y="12" width="40" height="3" fill="#000" fill-opacity=".2"/>' +
+    '<path d="M12 22 Q10 50 14 70" stroke="#fff" stroke-width="3" stroke-opacity=".6" fill="none" stroke-linecap="round"/>'
+  );
 }
 
-function sandSvg() {
-  const rnd = seeded(7);
-  let pebbles = "";
-  const colors = ["#c9a66b", "#b08d57", "#e8d3a2", "#a3896a", "#d9c08f", "#8f7a60"];
-  for (let i = 0; i < 140; i++) {
-    const x = rnd() * 1000, y = 40 + rnd() * 80, r = 1.5 + rnd() * 4.5;
-    pebbles += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="' + r.toFixed(1) + '" ry="' + (r * 0.7).toFixed(1) +
-               '" fill="' + colors[Math.floor(rnd() * colors.length)] + '"/>';
-  }
-  return svg("0 0 1000 120",
-    '<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1dca8"/><stop offset="1" stop-color="#c8a76c"/></linearGradient></defs>' +
-    '<path d="M0 30 Q80 10 170 26 T360 22 T560 30 T760 18 T1000 28 V120 H0 Z" fill="url(#s)"/>' +
-    '<path d="M0 30 Q80 10 170 26 T360 22 T560 30 T760 18 T1000 28" stroke="#fff3cf" stroke-width="3" fill="none" opacity=".7"/>' +
-    pebbles
-  ).replace("<svg ", '<svg preserveAspectRatio="none" ');
-}
+const JAR_FLAKES = jarSvg("#e67e22", { base: "#f6c27a", pattern:
+  '<g><path d="M14 62 l5 -3 l3 4 Z" fill="#e74c3c"/><path d="M27 66 l6 -2 l1 5 Z" fill="#27ae60"/><path d="M40 61 l5 2 l-3 4 Z" fill="#c0392b"/>' +
+  '<path d="M20 69 l4 -4 l3 3 Z" fill="#f39c12"/><path d="M33 34 l5 1 l-2 4 Z" fill="#27ae60"/><path d="M15 33 l4 2 l-4 3 Z" fill="#e74c3c"/></g>' });
+const JAR_PELLETS = jarSvg("#8e5a2b", { base: "#c8a06a", pattern:
+  '<g fill="#7a4a1e"><circle cx="15" cy="63" r="3"/><circle cx="23" cy="68" r="3"/><circle cx="31" cy="63" r="3"/><circle cx="39" cy="68" r="3"/>' +
+  '<circle cx="45" cy="62" r="3"/><circle cx="18" cy="34" r="3"/><circle cx="42" cy="34" r="3"/><circle cx="30" cy="33" r="2.5"/></g>' });
+const JAR_TABLETS = jarSvg("#16a085", { base: "#b8e0c8", pattern:
+  '<g fill="#2e8b57" stroke="#1d6b42" stroke-width="1"><ellipse cx="17" cy="64" rx="6" ry="3.5"/><ellipse cx="32" cy="67" rx="6" ry="3.5"/>' +
+  '<ellipse cx="44" cy="63" rx="6" ry="3.5"/><ellipse cx="22" cy="34" rx="6" ry="3.5"/><ellipse cx="40" cy="34" rx="6" ry="3.5"/></g>' });
+const JAR_WORMS = jarSvg("#c0392b", { base: "#f5c6c6", pattern:
+  '<g stroke="#b0182a" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M13 64 q4 -5 8 0 t8 0"/><path d="M28 69 q4 -5 8 0 t8 0"/>' +
+  '<path d="M16 35 q4 -4 8 0 t8 0"/><path d="M34 33 q3 4 6 0 t6 0"/></g>' });
 
-function backWallSvg(kind) {
-  if (kind === "hills") {
-    return svg("0 0 1000 400",
-      '<path d="M0 260 Q150 180 300 240 T600 220 T1000 200 V400 H0 Z" fill="#000" opacity=".16"/>' +
-      '<path d="M0 320 Q200 260 420 300 T1000 280 V400 H0 Z" fill="#000" opacity=".18"/>'
-    ).replace("<svg ", '<svg preserveAspectRatio="none" ');
-  }
-  return svg("0 0 1000 400",
-    '<path d="M0 400 V210 L60 160 L110 190 L170 120 L230 170 L260 150 L300 220 L300 400 Z" fill="#000" opacity=".18"/>' +
-    '<path d="M640 400 V230 L700 170 L740 190 L800 110 L860 150 L900 130 L950 180 L1000 160 V400 Z" fill="#000" opacity=".18"/>' +
-    '<path d="M0 400 V300 Q250 250 500 290 T1000 280 V400 Z" fill="#000" opacity=".12"/>'
-  ).replace("<svg ", '<svg preserveAspectRatio="none" ');
-}
+const BOTTLE_CONDITIONER = svg("0 0 60 80",
+  '<rect x="22" y="2" width="16" height="10" rx="2" fill="#1f5fd6"/>' +
+  '<path d="M20 12 H40 L46 24 V72 Q46 78 40 78 H20 Q14 78 14 72 V24 Z" fill="#5dade2" stroke="#2874a6" stroke-width="2"/>' +
+  '<rect x="18" y="36" width="24" height="24" rx="3" fill="#fff" fill-opacity=".92"/>' +
+  '<path d="M30 40 Q36 48 36 52 A6 6 0 0 1 24 52 Q24 48 30 40 Z" fill="#2e86de"/>' +
+  '<path d="M19 26 Q17 50 19 70" stroke="#fff" stroke-width="3" stroke-opacity=".5" fill="none" stroke-linecap="round"/>');
+
+const BOTTLE_MEDICINE = svg("0 0 60 80",
+  '<rect x="20" y="6" width="20" height="10" rx="2" fill="#fff" stroke="#bbb"/>' +
+  '<path d="M18 16 H42 V72 Q42 78 36 78 H24 Q18 78 18 72 Z" fill="#a0522d" stroke="#6e3517" stroke-width="2"/>' +
+  '<rect x="21" y="34" width="18" height="22" rx="2" fill="#fff"/>' +
+  '<path d="M27 38 H33 V42 H37 V48 H33 V52 H27 V48 H23 V42 H27 Z" fill="#e74c3c"/>');
+
+const NET_TOOL = svg("0 0 60 80",
+  '<path d="M30 44 L30 78" stroke="#8b5a2b" stroke-width="5" stroke-linecap="round"/>' +
+  '<ellipse cx="30" cy="24" rx="22" ry="20" fill="#eaf6ff" fill-opacity=".35" stroke="#2c3e50" stroke-width="3"/>' +
+  '<g stroke="#2c3e50" stroke-width="1" stroke-opacity=".6"><path d="M12 14 L48 34 M10 24 L46 42 M16 8 L50 26 M12 34 L44 12 M10 26 L40 6 M18 40 L50 20"/></g>');
 
 // ======================= KATALOG =======================
 // zone: "povrsina" | "sredina" | "dno"
@@ -283,13 +306,13 @@ function backWallSvg(kind) {
 const FISH = {
   gupi:      { name: "Gupi",          zone: "povrsina", w: 68, speed: 70, svg: SVG_GUPI,
                fact: "Mala živahna riba šarenog repa. Voli se zadržavati blizu površine vode." },
-  borac:     { name: "Borac (Betta)", zone: "povrsina", w: 94, speed: 40, svg: SVG_BORAC,
+  borac:     { name: "Borac (beta)", zone: "povrsina", w: 94, speed: 40, svg: SVG_BORAC,
                fact: "Diše i zrak sa površine pomoću posebnog organa. Mužjaci imaju raskošne peraje." },
   sjekirica: { name: "Sjekirica",     zone: "povrsina", w: 68, speed: 65, svg: SVG_SJEKIRICA,
                fact: "Ravna leđa i duboki trbuh pomažu joj da lovi insekte tik ispod površine." },
-  klaun:     { name: "Klaun riba",    zone: "sredina",  w: 101, speed: 50, svg: SVG_KLAUN,
-               fact: "Živi u simbiozi sa morskom sasom i prepoznatljiva je po bijelim prugama." },
-  kirurg:    { name: "Plavi kirurg",  zone: "sredina",  w: 109, speed: 60, svg: SVG_KIRURG,
+  klaun:     { name: "Riba klaun",    zone: "sredina",  w: 101, speed: 50, svg: SVG_KLAUN,
+               fact: "Živi u simbiozi sa morskom anemonom i prepoznatljiva je po bijelim prugama." },
+  kirurg:    { name: "Plavi hirurg",  zone: "sredina",  w: 109, speed: 60, svg: SVG_KIRURG,
                fact: "Kraj repa ima oštru 'skalpel' bodlju, po kojoj je i dobila ime." },
   zlatna:    { name: "Zlatna ribica", zone: "sredina",  w: 99, speed: 42, svg: SVG_ZLATNA,
                fact: "Jedna od prvih pripitomljenih riba – u Kini se uzgaja više od hiljadu godina." },
@@ -297,13 +320,13 @@ const FISH = {
                fact: "Njena plava pruga svijetli u mraku. Najbolje se osjeća u jatu." },
   skalara:   { name: "Skalara",       zone: "sredina",  w: 96, speed: 35, svg: SVG_SKALARA,
                fact: "Visoko i pljosnato tijelo omogućava joj da se provlači između biljaka." },
-  som:       { name: "Som (Koridoras)", zone: "dno",    w: 81, speed: 38, svg: SVG_SOM,
+  som:       { name: "Som koridoras", zone: "dno",    w: 81, speed: 38, svg: SVG_SOM,
                fact: "Brkovima pretražuje pijesak i pojede ostatke hrane – pravi čistač dna." },
   ancistrus: { name: "Ancistrus",     zone: "dno",      w: 99, speed: 22, svg: SVG_ANCISTRUS,
                fact: "Usta joj rade kao vakuum – lijepi se za kamenje i struže alge." }
 };
 
-// cat: "biljka" (daje kisik) | "dekor"
+// cat: "biljka" (daje kiseonik) | "dekor"
 const DECOR = {
   trava:    { name: "Morska trava",      cat: "biljka", w: 90,  oxygen: 7,  sway: true,  svg: SVG_TRAVA },
   kelp:     { name: "Alga kelp",         cat: "biljka", w: 70,  oxygen: 9,  sway: true,  svg: SVG_KELP, back: true },
@@ -313,12 +336,24 @@ const DECOR = {
   skoljka:  { name: "Školjka",           cat: "dekor",  w: 56,  oxygen: 0,  sway: false, svg: SVG_SKOLJKA },
   zvijezda: { name: "Morska zvijezda",   cat: "dekor",  w: 56,  oxygen: 0,  sway: false, svg: SVG_ZVIJEZDA },
   dvorac:   { name: "Dvorac",            cat: "dekor",  w: 130, oxygen: 0,  sway: false, svg: SVG_DVORAC },
-  skrinja:  { name: "Škrinja s blagom",  cat: "dekor",  w: 96,  oxygen: 2,  sway: false, svg: skrinjaSvg(false), svgOpen: skrinjaSvg(true) },
+  skrinja:  { name: "Sanduk s blagom",  cat: "dekor",  w: 96,  oxygen: 2,  sway: false, svg: skrinjaSvg(false), svgOpen: skrinjaSvg(true) },
   aerator:  { name: "Aerator (mjehurići)", cat: "dekor", w: 60, oxygen: 18, sway: false, svg: SVG_AERATOR }
 };
 
-const ZONE_NAMES = { povrsina: "⬆ Površina", sredina: "↔ Sredina", dno: "⬇ Dno" };
+const ZONE_NAMES = { povrsina: "Površina", sredina: "Sredina", dno: "Dno" };
+const ZONE_ICONS = { povrsina: "arrow-up", sredina: "arrows-h", dno: "arrow-down" };
 
-const FISH_NAMES = ["Bubi", "Mrvica", "Plavko", "Zlatko", "Lola", "Mjehurić", "Šiljo", "Peki", "Tufna",
-  "Brzi", "Sjenka", "Kiki", "Đuro", "Mira", "Pipi", "Žuća", "Zvjezdan", "Bistra", "Koko", "Valko",
-  "Biser", "Luna", "Dino", "Ćiro", "Neli", "Riki", "Sunce", "Tama", "Hopsi", "Leptir"];
+// Imena prikladna ribicama
+const FISH_NAMES = ["Mjehurić", "Peraja", "Ljuskica", "Biser", "Kapljica", "Talas", "Valić", "Plavko",
+  "Zlatko", "Zlatica", "Šarko", "Šarica", "Repić", "Ronko", "Brzić", "Sedefka", "Koralka", "Školjkica",
+  "Pjenko", "Bistrica", "Srebrenko", "Iskrica", "Plivko", "Sjajko", "Tufnica", "Lepeza", "Brko",
+  "Struja", "Vodenko", "Perlica", "Sardinko", "Bonaca", "Lagunica", "Grgo Mjehurić"];
+
+// Ko koga napada (kao u pravom akvarijumu):
+// borci se tuku medjusobno i grickaju peraje gupija, plavi hirurzi brane teritoriju,
+// a skalara lovi neonke.
+const AGGRESSION = {
+  borac:   ["borac", "gupi"],
+  kirurg:  ["kirurg"],
+  skalara: ["neonka"]
+};

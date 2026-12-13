@@ -1,0 +1,435 @@
+/* ======================================================================
+   WEB KVIZ – stil (iste boje i dugmad kao ostatak stranice)
+   ====================================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px 24px 10px;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    background-image: radial-gradient(circle at 0% 0%, #dfe9f5 0, transparent 40%),
+                      radial-gradient(circle at 100% 100%, #e6eef0 0, transparent 40%);
+    color: var(--text);
+    text-align: center;
+    min-height: 100vh;
+}
+
+h1 {
+    margin: 18px 0 6px;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+h1::after {
+    content: "Provjeri koliko znaš o HTML-u, CSS-u i JavaScriptu";
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--muted);
+}
+
+/* ====== Ekrani (kartica u sredini) ====== */
+.screen {
+    max-width: 760px;
+    margin: 20px auto 0;
+    padding: 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    animation: appear 0.25s ease-out;
+}
+
+@keyframes appear {
+    from { transform: translateY(10px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+.screen h2 {
+    margin: 0 0 18px;
+    font-size: 22px;
+}
+
+.screen h3 {
+    margin: 28px 0 10px;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+    text-align: left;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* ====== Kategorije ====== */
+.categories {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.category {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: #f7f9fc;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.category:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.category .icon {
+    flex: 0 0 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 15px;
+}
+
+.category b {
+    display: block;
+    font-size: 16px;
+}
+
+.category small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.check input {
+    accent-color: var(--primary);
+    width: 16px;
+    height: 16px;
+}
+
+/* ====== Pitanje ====== */
+.quiz-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.badge {
+    padding: 4px 12px;
+    border-radius: 14px;
+    background: var(--primary);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.counter {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.timer {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 3px solid var(--success);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--success);
+    transition: border-color 0.3s, color 0.3s;
+}
+
+.timer.low {
+    border-color: var(--danger);
+    color: var(--danger);
+    animation: pulse 1s infinite;
+}
+
+.timer.off {
+    visibility: hidden;
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.1); }
+}
+
+.progress {
+    height: 8px;
+    margin: 14px 0 22px;
+    background: #e8edf3;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.progress div {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--primary), var(--success));
+    border-radius: 8px;
+    transition: width 0.4s ease;
+}
+
+.question {
+    font-size: 21px !important;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.question code,
+.feedback code,
+.review code,
+.answer code {
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: #eef3f8;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.92em;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.answer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.1s;
+}
+
+.answer:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #f4f9fd;
+}
+
+.answer .letter {
+    flex: 0 0 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #eef3f8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: var(--muted);
+}
+
+.answer.correct {
+    border-color: var(--success);
+    background: #e8f8ef;
+}
+
+.answer.correct .letter {
+    background: var(--success);
+    color: white;
+}
+
+.answer.wrong {
+    border-color: var(--danger);
+    background: #fdecea;
+}
+
+.answer.wrong .letter {
+    background: var(--danger);
+    color: white;
+}
+
+.answer:disabled {
+    cursor: default;
+}
+
+.feedback {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #f4f7fb;
+    border-left: 4px solid var(--primary);
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.feedback.good {
+    border-left-color: var(--success);
+}
+
+.feedback.bad {
+    border-left-color: var(--danger);
+}
+
+.quiz-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.quiz-actions.center {
+    justify-content: center;
+}
+
+/* ====== Dugmad ====== */
+button {
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s, border-color 0.2s, color 0.2s;
+}
+
+button:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button.secondary {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+button.secondary:hover {
+    background: #f4f7fb;
+    border-color: var(--primary);
+    color: var(--primary-dark);
+    box-shadow: none;
+}
+
+/* ====== Rezultat ====== */
+.result-emoji {
+    display: inline-flex;
+    padding: 16px;
+    border-radius: 50%;
+    background: #eaf4fc;
+    color: var(--primary-dark);
+}
+
+.result-emoji .ico {
+    width: 44px;
+    height: 44px;
+}
+
+.feedback .ico {
+    width: 18px;
+    height: 18px;
+}
+
+.feedback.good .ico { color: var(--success); }
+.feedback.bad .ico { color: var(--danger); }
+
+.score-ring {
+    width: 150px;
+    height: 150px;
+    margin: 10px auto;
+    border-radius: 50%;
+    background: conic-gradient(var(--success) calc(var(--p) * 1%), #e8edf3 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.score-ring span {
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.review {
+    margin: 0;
+    padding-left: 22px;
+    text-align: left;
+}
+
+.review li {
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.review .ok {
+    color: var(--success);
+    font-weight: 600;
+}
+
+.review .no {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+footer {
+    margin-top: 30px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ====== Manji ekrani ====== */
+@media (max-width: 700px) {
+    .categories,
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .screen {
+        padding: 18px;
+    }
+}

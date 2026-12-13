@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IPI Akademija Tuzla – Internacionalna poslovno-informaciona akademija. Studijski programi, upis, novosti i Student Fun Zone.">
+  <title>IPI Akademija Tuzla</title>
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+
+  <!-- ====================== GORNJA TRAKA ====================== -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><i data-i="map-pin"></i> Kulina bana br. 2, 75000 Tuzla</span>
+      <span class="topbar-right">
+        <a href="tel:+38735258454"><i data-i="phone"></i> +387 35 258 454</a>
+        <a href="mailto:info@ipi-akademija.ba"><i data-i="mail"></i> info@ipi-akademija.ba</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- ====================== ZAGLAVLJE I MENI ====================== -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#/pocetna" class="brand" aria-label="IPI Akademija – početna">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#0f2740"/>
+          <rect x="8" y="34" width="32" height="4" rx="2" fill="#3498db"/>
+          <text x="24" y="29" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" fill="#fff">IPI</text>
+        </svg>
+        <span class="brand-text"><b>IPI Akademija</b><small>Internacionalna poslovno-informaciona akademija Tuzla</small></span>
+      </a>
+
+      <button class="burger" id="burger" aria-label="Otvori meni" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="menu" id="menu" aria-label="Glavni meni">
+        <ul>
+          <li><a href="#/pocetna" data-nav="pocetna">Početna</a></li>
+
+          <li class="has-sub">
+            <a href="#/o-nama" data-nav="o-nama">O nama <i class="caret"></i></a>
+            <ul class="sub">
+              <li><a href="#/o-nama/vizija"><i data-i="target"></i> Vizija i misija</a></li>
+              <li><a href="#/o-nama/zasto"><i data-i="star"></i> Zašto IPI</a></li>
+              <li><a href="#/o-nama/kvalitet"><i data-i="award"></i> Kvalitet i saradnja</a></li>
+            </ul>
+          </li>
+
+          <li class="has-sub">
+            <a href="#/studij" data-nav="studij">Studijski programi <i class="caret"></i></a>
+            <ul class="sub">
+              <li class="sub-title">Trogodišnji · 180 ECTS</li>
+              <li><a href="#/studij/it"><i data-i="monitor"></i> Informacione tehnologije</a></li>
+              <li><a href="#/studij/tk"><i data-i="megaphone"></i> Tržišne komunikacije</a></li>
+              <li><a href="#/studij/spim"><i data-i="chart"></i> Savremeno poslovanje i informatički menadžment</a></li>
+              <li class="sub-title">Četverogodišnji · 240 ECTS</li>
+              <li><a href="#/studij/ir"><i data-i="cpu"></i> Informatika i računarstvo</a></li>
+              <li class="sub-sep"></li>
+              <li><a href="#/upis" data-nav="upis"><i data-i="edit"></i> Upis</a></li>
+            </ul>
+          </li>
+
+          <li><a href="#/novosti" data-nav="novosti">Novosti</a></li>
+
+          <li class="has-sub fun">
+            <a href="#/fun-zone" data-nav="fun-zone"><i data-i="gamepad"></i> Student Fun Zone <i class="caret"></i></a>
+            <ul class="sub">
+              <li class="sub-title">Igre</li>
+              <li><a href="#/fun-zone/bingo"><i data-i="grid"></i> IT Bingo</a></li>
+              <li><a href="#/fun-zone/kviz"><i data-i="bulb"></i> Web kviz</a></li>
+              <li class="sub-title">Vježbe</li>
+              <li><a href="#/fun-zone/whiteboard"><i data-i="pen"></i> Whiteboard</a></li>
+              <li><a href="#/fun-zone/visionboard"><i data-i="pin"></i> Vision Board</a></li>
+              <li><a href="#/fun-zone/kanban"><i data-i="columns"></i> Kanban ploča</a></li>
+              <li><a href="#/fun-zone/akvarijum"><i data-i="fish"></i> 3D Akvarijum</a></li>
+            </ul>
+          </li>
+
+          <li><a href="#/kontakt" data-nav="kontakt">Kontakt</a></li>
+          <li class="menu-cta"><a href="#/upis" class="btn btn-small">Upiši se</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ====================== POČETNA ====================== -->
+    <section class="page" data-page="pocetna" data-title="Početna">
+      <div class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <span class="eyebrow">Internacionalna poslovno-informaciona akademija Tuzla</span>
+            <h1>Odluči se za kvalitet – biraj studij po mjeri poslodavca!</h1>
+            <p>Trogodišnji studij od 180 ECTS iz informacionih tehnologija, tržišnih komunikacija i savremenog poslovanja, te četverogodišnji studij Informatike i računarstva od 240 ECTS. Praktična nastava i obavezna stručna praksa pripremaju te za posao od prvog dana.</p>
+            <div class="hero-buttons">
+              <a href="#/studij" class="btn">Pogledaj programe</a>
+              <a href="#/fun-zone" class="btn btn-ghost"><i data-i="gamepad"></i> Student Fun Zone</a>
+            </div>
+          </div>
+
+          <!-- Ilustracija: prozor sa kodom (samo HTML i CSS) -->
+          <div class="hero-art" aria-hidden="true">
+            <div class="window">
+              <div class="window-bar"><i></i><i></i><i></i><span>student.js</span></div>
+              <pre><code><span class="k">const</span> student = {
+  ime: <span class="s">"Ti"</span>,
+  studij: <span class="s">"IPI Akademija"</span>,
+  ects: <span class="n">180</span>,
+  praksa: <span class="k">true</span>
+};
+student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</span></code></pre>
+            </div>
+            <div class="float-badge b1"><i data-i="cap"></i> Bolonjski sistem</div>
+            <div class="float-badge b2"><i data-i="briefcase"></i> Stručna praksa</div>
+            <div class="float-badge b3"><i data-i="monitor"></i> Praktična nastava</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brojke -->
+      <div class="container">
+        <div class="stats">
+          <div class="stat"><b data-count="4">0</b><span>studijska programa</span></div>
+          <div class="stat"><b data-count="180">0</b><span>ECTS – trogodišnji studij</span></div>
+          <div class="stat"><b data-count="240">0</b><span>ECTS – četverogodišnji studij</span></div>
+          <div class="stat"><b data-count="6">0</b><span>aplikacija u Student Fun Zone</span></div>
+        </div>
+      </div>
+
+      <!-- Programi -->
+      <div class="container block">
+        <div class="block-head">
+          <div>
+            <span class="eyebrow">Studij</span>
+            <h2>Studijski programi</h2>
+          </div>
+          <a href="#/studij" class="link-more">Svi detalji <i data-i="arrow-right"></i></a>
+        </div>
+        <div class="grid grid-4" id="homePrograms"></div>
+      </div>
+
+      <!-- Zašto IPI -->
+      <div class="band">
+        <div class="container block">
+          <div class="block-head center">
+            <div>
+              <span class="eyebrow">Zašto IPI</span>
+              <h2>Studij koji vodi do posla</h2>
+            </div>
+          </div>
+          <div class="grid grid-3" id="homeFeatures"></div>
+        </div>
+      </div>
+
+      <!-- Novosti -->
+      <div class="container block">
+        <div class="block-head">
+          <div>
+            <span class="eyebrow">Aktuelno</span>
+            <h2>Najnovije vijesti</h2>
+          </div>
+          <a href="#/novosti" class="link-more">Sve novosti <i data-i="arrow-right"></i></a>
+        </div>
+        <div class="grid grid-3" id="homeNews"></div>
+      </div>
+
+      <!-- Fun Zone traka -->
+      <div class="container block">
+        <div class="fun-banner">
+          <div>
+            <span class="eyebrow light">Student Fun Zone</span>
+            <h2>Uči kroz igru</h2>
+            <p>Bingo, kviz, whiteboard, vision board, kanban ploča i 3D akvarijum – sve na jednom mjestu, direktno u stranici.</p>
+            <a href="#/fun-zone" class="btn btn-light">Otvori Fun Zone</a>
+          </div>
+          <div class="fun-icons" id="funIcons"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== O NAMA ====================== -->
+    <section class="page" data-page="o-nama" data-title="O nama">
+      <div class="page-head">
+        <div class="container">
+          <span class="crumbs"><a href="#/pocetna">Početna</a> / O nama</span>
+          <h1>O nama</h1>
+          <p>Internacionalna poslovno-informaciona akademija Tuzla – visokoškolska ustanova usmjerena na informatiku, komunikacije i poslovanje.</p>
+        </div>
+      </div>
+
+      <div class="container block" id="o-nama-vizija">
+        <div class="grid grid-2">
+          <div class="card big">
+            <div class="card-icon"><i data-i="target"></i></div>
+            <h3>Vizija</h3>
+            <p>Biti prepoznatljiva akademija čiji studenti završavaju studij spremni za stvarne zadatke – sa znanjem koje traže poslodavci u oblasti informacionih tehnologija, komunikacija i poslovanja.</p>
+          </div>
+          <div class="card big">
+            <div class="card-icon"><i data-i="compass"></i></div>
+            <h3>Misija</h3>
+            <p>Kroz praktičnu nastavu, obaveznu stručnu praksu i savremene studijske programe po Bolonjskom sistemu pripremamo studente za karijeru i cjeloživotno učenje.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="band" id="o-nama-zasto">
+        <div class="container block">
+          <div class="block-head center">
+            <div>
+              <span class="eyebrow">Zašto IPI</span>
+              <h2>Šta dobijaš studiranjem kod nas</h2>
+            </div>
+          </div>
+          <div class="grid grid-3" id="aboutFeatures"></div>
+        </div>
+      </div>
+
+      <div class="container block" id="o-nama-kvalitet">
+        <div class="block-head">
+          <div>
+            <span class="eyebrow">Kvalitet i saradnja</span>
+            <h2>Korisni linkovi</h2>
+          </div>
+        </div>
+        <div class="grid grid-3">
+          <a class="card link-card" href="https://hea.gov.ba" target="_blank" rel="noopener">
+            <div class="card-icon"><i data-i="landmark"></i></div>
+            <h3>Agencija za razvoj visokog obrazovanja i osiguranje kvaliteta</h3>
+            <p>hea.gov.ba</p>
+          </a>
+          <a class="card link-card" href="https://ehea.info" target="_blank" rel="noopener">
+            <div class="card-icon"><i data-i="globe"></i></div>
+            <h3>Evropski prostor visokog obrazovanja (Bolonjski proces)</h3>
+            <p>ehea.info</p>
+          </a>
+          <a class="card link-card" href="https://cip.gov.ba" target="_blank" rel="noopener">
+            <div class="card-icon"><i data-i="file"></i></div>
+            <h3>Centar za informisanje i priznavanje dokumenata</h3>
+            <p>cip.gov.ba</p>
+          </a>
+          <a class="card link-card" href="https://www.ebsco.com" target="_blank" rel="noopener">
+            <div class="card-icon"><i data-i="book"></i></div>
+            <h3>EBSCO</h3>
+            <p>Baza naučnih i stručnih radova</p>
+          </a>
+          <a class="card link-card" href="https://www.ceeol.com" target="_blank" rel="noopener">
+            <div class="card-icon"><i data-i="book-open"></i></div>
+            <h3>CEEOL</h3>
+            <p>Online biblioteka radova iz srednje i istočne Evrope</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== STUDIJSKI PROGRAMI ====================== -->
+    <section class="page" data-page="studij" data-title="Studijski programi">
+      <div class="page-head">
+        <div class="container">
+          <span class="crumbs"><a href="#/pocetna">Početna</a> / Studijski programi</span>
+          <h1>Studijski programi</h1>
+          <p>Trogodišnji (180 ECTS) i četverogodišnji (240 ECTS) studij po Bolonjskom sistemu.</p>
+        </div>
+      </div>
+      <div class="container block">
+        <div class="filters" id="programFilters">
+          <button class="chip active" data-filter="sve">Svi programi</button>
+          <button class="chip" data-filter="3">Trogodišnji</button>
+          <button class="chip" data-filter="4">Četverogodišnji</button>
+        </div>
+        <div class="programs" id="programList"></div>
+      </div>
+    </section>
+
+    <!-- ====================== UPIS ====================== -->
+    <section class="page" data-page="upis" data-title="Upis">
+      <div class="page-head">
+        <div class="container">
+          <span class="crumbs"><a href="#/pocetna">Početna</a> / <a href="#/studij">Studijski programi</a> / Upis</span>
+          <h1>Upis</h1>
+          <p>Četiri koraka do indeksa IPI Akademije.</p>
+        </div>
+      </div>
+      <div class="container block">
+        <ol class="steps">
+          <li><b>Izaberi program</b><span>Pogledaj studijske programe i odluči se za trogodišnji ili četverogodišnji studij.</span></li>
+          <li><b>Raspitaj se</b><span>Pozovi ili piši studentskoj službi za aktuelne rokove i spisak potrebnih dokumenata.</span></li>
+          <li><b>Pripremi dokumente</b><span>Spremi dokumente koje traži studentska služba za upis na izabrani program.</span></li>
+          <li><b>Upiši se</b><span>Predaj dokumente i postani student IPI Akademije.</span></li>
+        </ol>
+        <p class="note"><i data-i="info"></i> Tačne rokove, cijene i spisak dokumenata uvijek provjeri u studentskoj službi – podaci se mijenjaju svake akademske godine.</p>
+
+        <div class="block-head">
+          <div>
+            <span class="eyebrow">Česta pitanja</span>
+            <h2>Prije upisa</h2>
+          </div>
+        </div>
+        <div class="faq" id="faq">
+          <details>
+            <summary>Šta znači ECTS?</summary>
+            <p>ECTS (Evropski sistem prenosa bodova) mjeri opterećenje studenta. Jedna akademska godina nosi 60 ECTS bodova, pa trogodišnji studij ima 180, a četverogodišnji 240 ECTS.</p>
+          </details>
+          <details>
+            <summary>Koja je razlika između trogodišnjeg i četverogodišnjeg studija?</summary>
+            <p>Trogodišnji programi (Informacione tehnologije, Tržišne komunikacije, Savremeno poslovanje i informatički menadžment) nose 180 ECTS. Četverogodišnji program Informatika i računarstvo nosi 240 ECTS i ide dublje u informatiku.</p>
+          </details>
+          <details>
+            <summary>Da li je stručna praksa obavezna?</summary>
+            <p>Da. Obavezna stručna praksa je dio studija, kako bi studenti stekli iskustvo u stvarnom radnom okruženju.</p>
+          </details>
+        </div>
+        <div class="center-cta">
+          <a href="#/kontakt" class="btn">Kontaktiraj studentsku službu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== NOVOSTI ====================== -->
+    <section class="page" data-page="novosti" data-title="Novosti">
+      <div class="page-head">
+        <div class="container">
+          <span class="crumbs"><a href="#/pocetna">Početna</a> / Novosti</span>
+          <h1>Novosti</h1>
+          <p>Obavještenja, odbrane završnih radova i dešavanja na akademiji.</p>
+        </div>
+      </div>
+      <div class="container block">
+        <div class="search">
+          <i data-i="search" class="search-ico"></i>
+          <input type="search" id="newsSearch" placeholder="Pretraži novosti (ime, tema…)">
+        </div>
+        <div class="grid grid-2" id="newsList"></div>
+        <p class="empty" id="newsEmpty" hidden>Nema novosti za traženi pojam.</p>
+      </div>
+    </section>
+
+    <!-- ====================== KONTAKT ====================== -->
+    <section class="page" data-page="kontakt" data-title="Kontakt">
+      <div class="page-head">
+        <div class="container">
+          <span class="crumbs"><a href="#/pocetna">Početna</a> / Kontakt</span>
+          <h1>Kontakt</h1>
+          <p>Tu smo za sva pitanja o studiju i upisu.</p>
+        </div>
+      </div>
+      <div class="container block">
+        <div class="contact">
+          <div class="contact-info">
+            <div class="card">
+              <div class="card-icon"><i data-i="map-pin"></i></div>
+              <h3>Adresa</h3>
+              <p>Kulina bana br. 2<br>75000 Tuzla, Bosna i Hercegovina</p>
+              <a class="link-more" href="https://www.google.com/maps/search/?api=1&query=Kulina+bana+2+Tuzla" target="_blank" rel="noopener">Otvori na mapi <i data-i="arrow-right"></i></a>
+            </div>
+            <div class="card">
+              <div class="card-icon"><i data-i="phone"></i></div>
+              <h3>Telefon</h3>
+              <p><a href="tel:+38735258454">+387 35 258 454</a></p>
+            </div>
+            <div class="card">
+              <div class="card-icon"><i data-i="mail"></i></div>
+              <h3>Email</h3>
+              <p><a href="mailto:info@ipi-akademija.ba">info@ipi-akademija.ba</a></p>
+            </div>
+          </div>
+
+          <form class="card form" id="contactForm" novalidate>
+            <h3>Pošalji poruku</h3>
+            <label>Ime i prezime
+              <input type="text" id="cName" placeholder="npr. Amra Hodžić">
+            </label>
+            <label>Email
+              <input type="email" id="cEmail" placeholder="tvoj@email.com">
+            </label>
+            <label>Tema
+              <select id="cTopic">
+                <option>Upis</option>
+                <option>Studijski programi</option>
+                <option>Stručna praksa</option>
+                <option>Drugo</option>
+              </select>
+            </label>
+            <label>Poruka
+              <textarea id="cMsg" rows="5" placeholder="Napiši svoje pitanje…"></textarea>
+            </label>
+            <p class="form-error" id="cError"></p>
+            <button type="submit" class="btn">Pošalji poruku</button>
+            <small class="muted">Poruka se otvara u tvom email programu (mailto).</small>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== STUDENT FUN ZONE (pregled) ====================== -->
+    <section class="page" data-page="fun-zone" data-title="Student Fun Zone">
+      <div class="page-head fun-head">
+        <div class="container">
+          <span class="crumbs"><a href="#/pocetna">Početna</a> / Student Fun Zone</span>
+          <h1>Student Fun Zone</h1>
+          <p>Igre i interaktivne vježbe iz web programiranja – sve se otvara direktno unutar stranice.</p>
+        </div>
+      </div>
+      <div class="container block">
+        <div class="grid grid-3" id="funGrid"></div>
+      </div>
+    </section>
+
+    <!-- ====================== FUN ZONE APLIKACIJA (unutar okvira) ====================== -->
+    <section class="page" data-page="fun-app" data-title="Student Fun Zone">
+      <div class="app-bar">
+        <div class="container-wide app-bar-inner">
+          <div>
+            <span class="crumbs"><a href="#/pocetna">Početna</a> / <a href="#/fun-zone">Student Fun Zone</a> / <b id="appCrumb"></b></span>
+          </div>
+          <div class="app-actions">
+            <a id="appPrev" class="icon-btn" title="Prethodna"><i data-i="chevron-left"></i></a>
+            <select id="appSelect" aria-label="Izaberi aplikaciju"></select>
+            <a id="appNext" class="icon-btn" title="Sljedeća"><i data-i="chevron-right"></i></a>
+            <button id="appReload" class="icon-btn" title="Ponovo učitaj"><i data-i="refresh"></i></button>
+            <button id="appFull" class="icon-btn" title="Cijeli ekran"><i data-i="maximize"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="container-wide">
+        <div class="frame-wrap" id="frameWrap">
+          <iframe id="funFrame" title="Student Fun Zone"></iframe>
+          <div class="frame-loader" id="frameLoader"><span class="spinner"></span>Učitavam…</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================== PODNOŽJE ====================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#/pocetna" class="brand brand-footer">
+          <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="12" fill="#ffffff"/>
+            <rect x="8" y="34" width="32" height="4" rx="2" fill="#3498db"/>
+            <text x="24" y="29" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" fill="#0f2740">IPI</text>
+          </svg>
+          <span class="brand-text"><b>IPI Akademija</b><small>Tuzla</small></span>
+        </a>
+        <p>Odluči se za kvalitet – biraj studij po mjeri poslodavca.</p>
+      </div>
+      <div>
+        <h4>Studij</h4>
+        <a href="#/studij/it">Informacione tehnologije</a>
+        <a href="#/studij/tk">Tržišne komunikacije</a>
+        <a href="#/studij/spim">Savremeno poslovanje i IM</a>
+        <a href="#/studij/ir">Informatika i računarstvo</a>
+        <a href="#/upis">Upis</a>
+      </div>
+      <div>
+        <h4>Student Fun Zone</h4>
+        <a href="#/fun-zone/bingo">IT Bingo</a>
+        <a href="#/fun-zone/kviz">Web kviz</a>
+        <a href="#/fun-zone/whiteboard">Whiteboard</a>
+        <a href="#/fun-zone/visionboard">Vision Board</a>
+        <a href="#/fun-zone/kanban">Kanban ploča</a>
+        <a href="#/fun-zone/akvarijum">3D Akvarijum</a>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <p>Kulina bana br. 2<br>75000 Tuzla</p>
+        <a href="tel:+38735258454">+387 35 258 454</a>
+        <a href="mailto:info@ipi-akademija.ba">info@ipi-akademija.ba</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        © 2026 IPI Akademija Tuzla · Web programiranje 2026 – studentski projekat
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Na vrh"><i data-i="arrow-up"></i></button>
+  <div id="toast" class="toast"></div>
+
+  <script src="js/ikone.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
