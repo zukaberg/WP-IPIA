@@ -1807,7 +1807,7 @@ html[data-theme="dark"] ::selection {
     margin-left: auto;
 }
 
-/* ====== Simetričan raspored Fun Zone: bonus preko cijelog reda ====== */
+/* ====== Fun Zone: bonus kartica preko cijelog reda ====== */
 .app-card.wide {
     grid-column: 1 / -1;
     display: grid;
@@ -1885,7 +1885,7 @@ body.app-mode .topbar {
 }
 
 /* ======================================================================
-   POČETNA – dodatni odjeljci
+   POČETNA – put do diplome, vještine, studentski život, poziv na upis
    ====================================================================== */
 .lead {
     max-width: 620px;

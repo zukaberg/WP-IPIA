@@ -12,7 +12,7 @@
   <title>Interaktivni Akvarijum</title>
   <link rel="stylesheet" href="akvarijum.css">
   <link rel="stylesheet" href="../zajednicko/kontrole.css">
-  <!-- Mala biblioteka za PDF (dozvoljeno). PNG crtamo sami na <canvas>. -->
+  <!-- jsPDF za PDF; PNG se crta na <canvas> u akvarijum.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
@@ -195,7 +195,7 @@
     </aside>
   </main>
 
-  <!-- ====== Modal: Pošalji mailom (preuzeto sa Kanban stranice) ====== -->
+  <!-- ====== Modal: Pošalji mailom ====== -->
   <div id="mailModal" class="modal">
     <div class="modal-content">
       <h3>Pošalji mailom</h3>
@@ -233,7 +233,7 @@
         <li><b>Hranjenje:</b> dugme Nahrani ili dupli klik na vodu. Ribe jedu hranu koja prolazi kroz njihovu zonu, a somovi čiste ostatke s dna.</li>
         <li><b>Briga:</b> biljke i aerator daju kiseonik, a ostaci hrane i previše riba prljaju vodu. Gladne ribe, ribe bez kiseonika ili u prljavoj vodi slabe i uginu.</li>
         <li><b>Borbe:</b> dva borca se tuku, borac grize peraje gupija, plavi hirurzi brane teritoriju, skalara lovi neonke, a hobotnica rakove.</li>
-        <li><b>Morska stvorenja:</b> meduza, morski konjic, hobotnica i rak. Hobotnica lovi rakove, a morski sunđer filtrira vodu pa se ona sporije prlja.</li>
+        <li><b>Morska stvorenja:</b> meduza, morski konjic, hobotnica i rak. Hobotnica lovi rakove, a morska spužva filtrira vodu pa se ona sporije prlja.</li>
         <li><b>Tasteri:</b> <kbd>Delete</kbd> briše, <kbd>Esc</kbd> poništava odabir, <kbd>F</kbd> okreće odabrani element.</li>
       </ul>
       <div class="modal-buttons">

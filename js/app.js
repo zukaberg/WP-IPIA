@@ -108,7 +108,7 @@ function newsCard(n) {
 }
 
 function appCard(a) {
-  // bonus (3D akvarijum) je široka kartica preko cijelog reda, pa je raspored simetričan (3 + 3 + 1 široka)
+  // bonus (3D akvarijum) je široka kartica preko cijelog reda
   return '<a class="card app-card' + (a.group === "Bonus" ? " wide" : "") + '" href="#/fun-zone/' + a.id + '">' +
     '<div class="app-top" style="background:' + a.color + '">' + ikona(a.icon) + "</div>" +
     '<div class="app-body"><span class="tag' + (a.group === "Bonus" ? " bonus" : "") + '">' + a.group + "</span><h3>" + a.name + "</h3><p>" + a.desc +

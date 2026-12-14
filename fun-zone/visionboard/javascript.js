@@ -25,7 +25,7 @@ const sampleQuotes = [
   "“Ne osnivate zajednice. Zajednice već postoje. Pitanje koje treba postaviti je kako im možete pomoći da budu bolje.”– Mark Zuckerberg"
 ];
 
-// ======= Usluzni program za stvaranje stavki koje se mogu povlaciti i brisati =======
+// ====== Elementi koji se mogu povlačiti i brisati ======
 function makeDraggable(el) {
   let offsetX, offsetY;
 
@@ -213,7 +213,7 @@ function canvasToPDF(imgCanvas, title, filename) {
   pdf.save(filename);
 }
 
-// ====== Posalji mailom (modal preuzet sa Kanban stranice) ======
+// ====== Pošalji mailom ======
 const mailModal = document.getElementById("mailModal");
 const mailInput = document.getElementById("mailInput");
 const mailError = document.getElementById("mailError");

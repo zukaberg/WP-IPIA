@@ -1,10 +1,9 @@
 /* ======================================================================
    INTERAKTIVNI WHITEBOARD – stil
-   Isti HTML i JavaScript kao prije; promijenjen je samo izgled (CSS).
-   Boje, dugmad, navigacija i modal su isti kao na Kanban ploči.
+   Boje, dugmad, navigacija i modal su usklađeni sa ostalim vježbama.
    ====================================================================== */
 
-/* ====== Boje i osnovne vrijednosti (iste kao na Kanban ploči) ====== */
+/* ====== Boje i osnovne vrijednosti ====== */
 :root {
     --bg: #eef2f7;
     --surface: #ffffff;
@@ -245,7 +244,7 @@ canvas:hover {
     color: #fff;
 }
 
-/* ====== Modal (isti kao na Kanban ploči) ====== */
+/* ====== Modal ====== */
 .modal {
     display: none;
     position: fixed;

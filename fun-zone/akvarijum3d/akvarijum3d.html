@@ -12,7 +12,7 @@
   <title>3D Akvarijum</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../zajednicko/kontrole.css">
-  <!-- Mala biblioteka za PDF (dozvoljeno). 3D prikaz i PNG su vlastiti kod na <canvas>. -->
+  <!-- jsPDF za PDF; 3D prikaz i PNG se crtaju na <canvas> -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
@@ -202,7 +202,7 @@
     </aside>
   </main>
 
-  <!-- ====== Modal: Pošalji mailom (preuzeto sa Kanban stranice) ====== -->
+  <!-- ====== Modal: Pošalji mailom ====== -->
   <div id="mailModal" class="modal">
     <div class="modal-content">
       <h3><i data-i="mail"></i> Pošalji mailom</h3>
@@ -244,7 +244,7 @@
         <li><b>Uginuće:</b> gladna riba, riba bez kiseonika ili u prljavoj vodi slabi i ugine (X na očima, pluta naopako).</li>
         <li><b>Borbe:</b> dva borca se tuku, borac grize peraje gupija, plavi hirurzi brane teritoriju, skalara lovi neonke, a hobotnica rakove.</li>
         <li><b>Hobotnica i tinta:</b> kad se uplaši (agresivna riba u blizini) ili kad je uhvatiš mišem, hobotnica pusti oblak tinte i pobjegne. Tintu možeš pustiti i dugmetom kapljice kod odabrane hobotnice.</li>
-        <li><b>Morska stvorenja:</b> meduza, morski konjic, hobotnica i rak. Hobotnica lovi rakove, a morski sunđer filtrira vodu.</li>
+        <li><b>Morska stvorenja:</b> meduza, morski konjic, hobotnica i rak. Hobotnica lovi rakove, a morska spužva filtrira vodu.</li>
         <li><b>Tasteri:</b> <kbd>Delete</kbd> briše, <kbd>Esc</kbd> poništava, <kbd>F</kbd> okreće, strelice okreću kameru.</li>
       </ul>
       <div class="modal-buttons">

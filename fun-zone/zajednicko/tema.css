@@ -91,8 +91,8 @@ html[data-theme="dark"] .modal {
     min-height: 0 !important;
 }
 
-/* Pozadina ide na <html> i prati visinu prozora, pa se ne ponavlja
-   na pola stranice kad je sadržaj kratak (ranije se vidio "šav"). */
+/* Pozadina je na <html> i prati visinu prozora, pa se ne ponavlja
+   kad je sadržaj kratak. */
 html.embedded {
     min-height: 100%;
     background-color: var(--bg);

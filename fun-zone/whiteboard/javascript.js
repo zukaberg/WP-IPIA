@@ -136,7 +136,7 @@ function canvasToPDF(imgCanvas, title, filename) {
   pdf.save(filename);
 }
 
-// ====== Posalji mailom (modal preuzet sa Kanban stranice) ======
+// ====== Pošalji mailom ======
 const mailModal = document.getElementById("mailModal");
 const mailInput = document.getElementById("mailInput");
 const mailError = document.getElementById("mailError");

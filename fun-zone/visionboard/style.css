@@ -1,10 +1,9 @@
 /* ======================================================================
    VISION BOARD – stil
-   Isti HTML i JavaScript kao prije; promijenjen je samo izgled (CSS).
-   Boje, dugmad, navigacija i modal su isti kao na Kanban ploči i Whiteboardu.
+   Boje, dugmad, navigacija i modal su usklađeni sa ostalim vježbama.
    ====================================================================== */
 
-/* ====== Boje i osnovne vrijednosti (iste kao na ostalim stranicama) ====== */
+/* ====== Boje i osnovne vrijednosti ====== */
 :root {
     --bg: #eef2f7;
     --surface: #ffffff;
@@ -386,7 +385,7 @@ footer p {
     color: #fff;
 }
 
-/* ====== Modal (isti kao na Kanban ploči) ====== */
+/* ====== Modal ====== */
 .modal {
     display: none;
     position: fixed;

@@ -341,7 +341,7 @@ const NET_TOOL = svg("0 0 60 80",
   '<ellipse cx="30" cy="24" rx="22" ry="20" fill="#eaf6ff" fill-opacity=".35" stroke="#2c3e50" stroke-width="3"/>' +
   '<g stroke="#2c3e50" stroke-width="1" stroke-opacity=".6"><path d="M12 14 L48 34 M10 24 L46 42 M16 8 L50 26 M12 34 L44 12 M10 26 L40 6 M18 40 L50 20"/></g>');
 
-// ======================= NOVA MORSKA STVORENJA =======================
+// ======================= OSTALA MORSKA STVORENJA =======================
 
 // Hobotnica – glava gore, osam krakova se uvija ispod (gleda udesno)
 const SVG_HOBOTNICA = svg("0 0 120 110",
@@ -470,7 +470,7 @@ const DECOR = {
   dvorac:   { name: "Dvorac",            cat: "dekor",  w: 130, oxygen: 0,  sway: false, svg: SVG_DVORAC },
   skrinja:  { name: "Sanduk s blagom",  cat: "dekor",  w: 96,  oxygen: 2,  sway: false, svg: skrinjaSvg(false), svgOpen: skrinjaSvg(true) },
   aerator:  { name: "Aerator (mjehurići)", cat: "dekor", w: 60, oxygen: 18, sway: false, svg: SVG_AERATOR },
-  sundjer:  { name: "Morski sunđer",     cat: "dekor",  w: 84,  oxygen: 0,  sway: false, svg: SVG_SUNDJER, filter: true },
+  sundjer:  { name: "Morska spužva",     cat: "dekor",  w: 84,  oxygen: 0,  sway: false, svg: SVG_SUNDJER, filter: true },
   brod:     { name: "Potopljeni brod",   cat: "dekor",  w: 170, oxygen: 0,  sway: false, svg: SVG_BROD, back: true }
 };
 

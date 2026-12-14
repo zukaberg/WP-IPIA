@@ -173,7 +173,7 @@ function clampDecor(item) {
 }
 
 // ======================================================================
-//  PALETA (lijevo) – HTML5 drag & drop kao na Kanban ploci
+//  PALETA (lijevo) – HTML5 drag & drop
 // ======================================================================
 function buildPalette() {
   const fishTab = document.getElementById("fishTab");
@@ -446,7 +446,7 @@ function selectItem(id) {
   if (!isFish) {
     if (item.type === "aerator") fact = "Upuhuje zrak i stvara mlaz mjehurića (+" + def.oxygen + " kiseonika).";
     else if (item.type === "skrinja") fact = "Povremeno se otvori i pusti oblak mjehurića. Unutra je blago!";
-    else if (item.type === "sundjer") fact = "Sunđer je životinja koja filtrira vodu – voda se sporije prlja.";
+    else if (item.type === "sundjer") fact = "Spužva je životinja koja filtrira vodu – voda se sporije prlja.";
     else if (item.type === "brod") fact = "Stara olupina na dnu – ribe se rado skrivaju oko nje.";
     else if (def.cat === "biljka") fact = "Biljke proizvode kiseonik (+" + def.oxygen + "). Više kiseonika daju uz jako svjetlo, a najviše uz ljubičastu lampu.";
     else fact = "Ukrasni element na pijesku. Dupli klik ga okreće.";
@@ -1639,7 +1639,7 @@ document.getElementById("pngBtn").addEventListener("click", savePNG);
 document.getElementById("pdfBtn").addEventListener("click", savePDF);
 
 // ======================================================================
-//  MODALI (preuzeto i prosireno sa Kanban stranice)
+//  MODALI
 // ======================================================================
 const mailModal = document.getElementById("mailModal");
 const mailInput = document.getElementById("mailInput");

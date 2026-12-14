@@ -87,7 +87,7 @@ function show(name) {
   Object.keys(screens).forEach((k) => (screens[k].hidden = k !== name));
 }
 
-// Oznaka oblasti u kružiću: tipični znakovi jezika umjesto prva tri slova
+// Oznaka oblasti u kružiću (znak jezika)
 function catBadge(key) {
   const badges = { html: "&lt;/&gt;", css: "{ }", js: "JS" };
   return badges[key] || ikona("dice");

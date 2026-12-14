@@ -87,7 +87,7 @@ document.getElementById("saveBoardBtn").addEventListener("click", () => {
     });
 });
 
-// html2canvas i jsPDF se sada ucitavaju u <head> dijelu index1.html
+// html2canvas i jsPDF se učitavaju u <head> dijelu kanban.html
 
 window.addEventListener("click", e => {
     if (e.target === modal) {
@@ -140,7 +140,7 @@ function canvasToPDF(imgCanvas, title, filename) {
   pdf.save(filename);
 }
 
-// ====== Posalji mailom (modal preuzet sa Kanban stranice) ======
+// ====== Pošalji mailom ======
 const mailModal = document.getElementById("mailModal");
 const mailInput = document.getElementById("mailInput");
 const mailError = document.getElementById("mailError");

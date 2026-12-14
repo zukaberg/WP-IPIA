@@ -292,7 +292,7 @@ function setupView(W, H) {
   view.F = H * 1.3;
   const span = Math.max(geo.width, geo.depthZ * 0.9);
   const tall = geo.topY + 52;
-  // akvarijum popuni veći dio scene (ranije je bio sitan u sredini sobe)
+  // akvarijum zauzima oko 80% širine scene
   const baseDist = Math.max((span * view.F) / (0.8 * W), (tall * view.F) / (0.9 * H));
   let tx = 0, ty = geo.topY * 0.42 - 9, tz = 0, d = baseDist / cam.zoom;
 

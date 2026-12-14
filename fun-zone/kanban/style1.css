@@ -1,6 +1,5 @@
 /* ======================================================================
    KANBAN PLOČA – stil
-   Isti HTML i JavaScript kao prije; promijenjen je samo izgled (CSS).
    ====================================================================== */
 
 /* ====== Boje i osnovne vrijednosti (CSS varijable) ====== */
@@ -220,7 +219,7 @@ button:active {
     text-align: center;
 }
 
-/* Prazna kolona uvijek pokazuje 0 (Chrome ponekad zadrži stari broj nakon brisanja) */
+/* Prazna kolona pokazuje 0 */
 .taskList:empty::after {
     content: "0";
 }

@@ -419,7 +419,7 @@ button.secondary.on {
     color: var(--danger);
 }
 
-/* ====== Modal (isti kao na ostalim stranicama) ====== */
+/* ====== Modal ====== */
 .modal {
     display: none;
     position: fixed;

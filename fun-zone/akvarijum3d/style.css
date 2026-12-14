@@ -265,7 +265,7 @@ button.small { padding: 6px 10px; font-size: 13px; margin-top: 6px; width: 100%;
 .sel-buttons button.danger { background: var(--tint-red); }
 .sel-buttons button.danger:hover { background: var(--tint-red-2); }
 
-/* ====== Modal (preuzeto sa Kanban stranice) ====== */
+/* ====== Modal ====== */
 .modal {
   display: none;
   position: fixed; z-index: 1000;
@@ -383,7 +383,7 @@ footer { margin: 18px 0 14px; font-size: 13px; color: var(--muted); }
   margin-right: 2px;
 }
 
-/* Oznaka da je 3D akvarijum dodatak projektu */
+/* Oznaka "bonus" pored naslova */
 .bonus-badge {
     display: inline-block;
     margin-left: 8px;
@@ -405,8 +405,7 @@ html[data-theme="dark"] .sel-buttons button.danger { color: #ff8a80; }
 /* ======================================================================
    PRIKAZ PREKO CIJELOG EKRANA (unutar okvira stranice)
    Stranica tačno popuni okvir: naslov i kontrolna ploča gore, a 3D scena
-   zauzme sav preostali prostor. Paleta i desni paneli se skrolaju sami,
-   pa se okvir ne mora umanjivati i sve ostaje u punoj veličini.
+   zauzme sav preostali prostor. Paleta i desni paneli se skrolaju sami.
    ====================================================================== */
 @media (min-width: 1000px) {
   html.embedded,
