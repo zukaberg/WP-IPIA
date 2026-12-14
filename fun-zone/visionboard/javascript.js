@@ -200,6 +200,7 @@ function canvasToPDF(imgCanvas, title, filename) {
   const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
   const pw = pdf.internal.pageSize.getWidth();
   const ph = pdf.internal.pageSize.getHeight();
+  if (typeof IPI_LOGO !== "undefined") pdf.addImage(IPI_LOGO, "PNG", pw - 30, 6, 18, 18);   // logo akademije
   pdf.setFontSize(18);
   pdf.text(pdfSafe(title), 14, 16);
   pdf.setFontSize(10);
@@ -272,3 +273,12 @@ function mailBody() {
   lines.push("Broj slika na ploči: " + images);
   return lines.join("\r\n");
 }
+
+// Brojač elemenata na kontrolnoj ploči
+function countBoard() {
+  document.getElementById("cntNotes").textContent = board.querySelectorAll(".note").length;
+  document.getElementById("cntImages").textContent = board.querySelectorAll(".pinned-img").length;
+  document.getElementById("cntQuotes").textContent = board.querySelectorAll(".quote").length;
+}
+new MutationObserver(countBoard).observe(board, { childList: true });
+countBoard();

@@ -32,8 +32,8 @@ body {
     padding: 20px 24px 0;
     font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background: var(--bg);
-    background-image: radial-gradient(circle at 0% 0%, #dfe9f5 0, transparent 40%),
-                      radial-gradient(circle at 100% 100%, #e6eef0 0, transparent 40%);
+    background-image: radial-gradient(circle at 0% 0%, var(--glow-1) 0, transparent 40%),
+                      radial-gradient(circle at 100% 100%, var(--glow-2) 0, transparent 40%);
     color: var(--text);
     display: flex;
     flex-direction: column;
@@ -104,34 +104,34 @@ button:active {
 }
 
 /* Dugmad za dodavanje – glavna, zelena (kao "Dodaj zadatak" na Kanbanu) */
-#addNoteBtn,
-#addImageBtn,
-#addQuoteBtn {
+.toolbar #addNoteBtn,
+.toolbar #addImageBtn,
+.toolbar #addQuoteBtn {
     background: var(--success);
 }
 
-#addNoteBtn:hover,
-#addImageBtn:hover,
-#addQuoteBtn:hover {
+.toolbar #addNoteBtn:hover,
+.toolbar #addImageBtn:hover,
+.toolbar #addQuoteBtn:hover {
     background: #1f8f4f;
     box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
 }
 
 /* Sporedna dugmad: snimanje i slanje – odvojena crtom od dodavanja */
-#saveBtn,
-#pdfBtn,
-#mailBtn {
+.toolbar #saveBtn,
+.toolbar #pdfBtn,
+.toolbar #mailBtn {
     background: var(--surface);
     color: var(--text);
     border-color: var(--border);
 }
 
-#saveBtn {
+.toolbar #saveBtn {
     position: relative;
     margin-left: 10px;
 }
 
-#saveBtn::before {
+.toolbar #saveBtn::before {
     content: "";
     position: absolute;
     left: -10px;
@@ -141,23 +141,23 @@ button:active {
     background: var(--border);
 }
 
-#saveBtn:hover,
-#pdfBtn:hover,
-#mailBtn:hover {
-    background: #f4f7fb;
+.toolbar #saveBtn:hover,
+.toolbar #pdfBtn:hover,
+.toolbar #mailBtn:hover {
+    background: var(--surface-2);
     border-color: var(--primary);
     color: var(--primary-dark);
     box-shadow: none;
 }
 
 /* Opasno dugme: očisti ploču */
-#clearBtn {
+.toolbar #clearBtn {
     background: var(--surface);
     color: var(--danger);
-    border-color: #f5c6c0;
+    border-color: var(--danger-border);
 }
 
-#clearBtn:hover {
+.toolbar #clearBtn:hover {
     background: var(--danger);
     color: white;
     border-color: var(--danger);
@@ -377,7 +377,7 @@ footer p {
 }
 
 .nav a:hover {
-    background: #f0f4f9;
+    background: var(--surface-2);
     color: var(--text);
 }
 
@@ -426,7 +426,7 @@ footer p {
     padding: 11px 12px;
     margin-top: 12px;
     border-radius: 8px;
-    border: 1px solid #ccd5e0;
+    border: 1px solid var(--border-strong);
     font-family: inherit;
     font-size: 14px;
     transition: border-color 0.2s, box-shadow 0.2s;
@@ -481,7 +481,7 @@ footer p {
 }
 
 .modal-buttons button:last-child:hover {
-    background: #f4f7fb;
+    background: var(--surface-2);
     color: var(--text);
     box-shadow: none;
 }
@@ -496,11 +496,11 @@ footer p {
         font-size: 24px;
     }
 
-    #saveBtn {
+    .toolbar #saveBtn {
         margin-left: 0;
     }
 
-    #saveBtn::before {
+    .toolbar #saveBtn::before {
         display: none;
     }
 

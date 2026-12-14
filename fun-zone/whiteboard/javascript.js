@@ -63,14 +63,21 @@ canvas.addEventListener("touchmove", (e) => {
 canvas.addEventListener("touchend", endDraw);
 
 // ====== Toolbar Logic ======
+// Kad brišemo, kursor postaje spužva (klasa .eraser na platnu)
+function setErasing(on) {
+  isErasing = on;
+  eraserBtn.classList.toggle("on", isErasing);
+  document.getElementById("penBtn").classList.toggle("on", !isErasing);
+  canvas.classList.toggle("eraser", isErasing);
+}
+
 colorPicker.addEventListener("input", () => {
   currentColor = colorPicker.value;
-  isErasing = false;
+  setErasing(false);
 });
 
 eraserBtn.addEventListener("click", () => {
-  isErasing = !isErasing;
-  eraserBtn.textContent = isErasing ? "Piši" : "Briši";
+  setErasing(!isErasing);
 });
 
 clearBtn.addEventListener("click", () => {
@@ -116,6 +123,7 @@ function canvasToPDF(imgCanvas, title, filename) {
   const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
   const pw = pdf.internal.pageSize.getWidth();
   const ph = pdf.internal.pageSize.getHeight();
+  if (typeof IPI_LOGO !== "undefined") pdf.addImage(IPI_LOGO, "PNG", pw - 30, 6, 18, 18);   // logo akademije
   pdf.setFontSize(18);
   pdf.text(pdfSafe(title), 14, 16);
   pdf.setFontSize(10);
@@ -179,3 +187,39 @@ document.getElementById("mailSend").addEventListener("click", () => {
 function mailBody() {
   return "Pozdrav!\r\n\r\nŠaljem ti crtež koji sam napravio/la na interaktivnom Whiteboardu.";
 }
+
+// ====== Kontrolna ploča: marker, prikaz debljine četke ======
+document.getElementById("penBtn").addEventListener("click", () => setErasing(false));
+
+const brushDot = document.getElementById("brushDot");
+const brushVal = document.getElementById("brushVal");
+function showBrush() {
+  const v = +brushSize.value;
+  brushDot.style.width = brushDot.style.height = Math.max(4, v * 1.3) + "px";
+  brushDot.style.background = isErasing ? "#ffffff" : colorPicker.value;
+  brushVal.textContent = v + " px";
+}
+brushSize.addEventListener("input", showBrush);
+colorPicker.addEventListener("input", showBrush);
+eraserBtn.addEventListener("click", showBrush);
+document.getElementById("penBtn").addEventListener("click", showBrush);
+showBrush();
+
+// ====== Tabla popuni sav slobodan prostor ======
+// Rezolucija platna prati njegovu stvarnu veličinu na ekranu (oštre linije).
+// Kad se veličina promijeni, postojeći crtež se prenese na novo platno.
+function fitCanvas() {
+  const w = Math.round(canvas.clientWidth);
+  const h = Math.round(canvas.clientHeight);
+  if (w < 50 || h < 50 || (w === canvas.width && h === canvas.height)) return;
+  const old = document.createElement("canvas");
+  old.width = canvas.width;
+  old.height = canvas.height;
+  old.getContext("2d").drawImage(canvas, 0, 0);
+  canvas.width = w;
+  canvas.height = h;
+  ctx.drawImage(old, 0, 0);
+}
+if (window.ResizeObserver) new ResizeObserver(fitCanvas).observe(canvas);
+window.addEventListener("resize", fitCanvas);
+fitCanvas();

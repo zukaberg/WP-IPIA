@@ -31,8 +31,8 @@ body {
     padding: 20px 24px 10px;
     font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background: var(--bg);
-    background-image: radial-gradient(circle at 0% 0%, #dfe9f5 0, transparent 40%),
-                      radial-gradient(circle at 100% 100%, #e6eef0 0, transparent 40%);
+    background-image: radial-gradient(circle at 0% 0%, var(--glow-1) 0, transparent 40%),
+                      radial-gradient(circle at 100% 100%, var(--glow-2) 0, transparent 40%);
     color: var(--text);
     display: flex;
     flex-direction: column;
@@ -140,12 +140,12 @@ button:active {
 }
 
 /* Gumica (Briši / Piši) – alat za crtanje, odvojen crtom od ostalih */
-#eraserBtn {
+.toolbar #eraserBtn {
     position: relative;
     margin-left: 10px;
 }
 
-#eraserBtn::before {
+.toolbar #eraserBtn::before {
     content: "";
     position: absolute;
     left: -10px;
@@ -156,31 +156,31 @@ button:active {
 }
 
 /* Sporedna dugmad: snimanje i slanje */
-#saveBtn,
-#pdfBtn,
-#mailBtn {
+.toolbar #saveBtn,
+.toolbar #pdfBtn,
+.toolbar #mailBtn {
     background: var(--surface);
     color: var(--text);
     border-color: var(--border);
 }
 
-#saveBtn:hover,
-#pdfBtn:hover,
-#mailBtn:hover {
-    background: #f4f7fb;
+.toolbar #saveBtn:hover,
+.toolbar #pdfBtn:hover,
+.toolbar #mailBtn:hover {
+    background: var(--surface-2);
     border-color: var(--primary);
     color: var(--primary-dark);
     box-shadow: none;
 }
 
 /* Opasno dugme: čista ploča */
-#clearBtn {
+.toolbar #clearBtn {
     background: var(--surface);
     color: var(--danger);
-    border-color: #f5c6c0;
+    border-color: var(--danger-border);
 }
 
-#clearBtn:hover {
+.toolbar #clearBtn:hover {
     background: var(--danger);
     color: white;
     border-color: var(--danger);
@@ -189,7 +189,7 @@ button:active {
 
 /* ====== Ploča za crtanje ====== */
 canvas {
-    background: white;
+    background: #ffffff; /* tabla ostaje bijela i u tamnoj temi */
     border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow-md);
@@ -199,6 +199,11 @@ canvas {
     /* Koristite elegantni kursor markera */
     cursor: url('marker.png') 0 30, auto;
     transition: box-shadow 0.2s;
+}
+
+/* Brisanje: kursor je spužva (centar spužve briše) */
+canvas.eraser {
+    cursor: url('spuzva.png') 20 20, auto;
 }
 
 canvas:hover {
@@ -231,7 +236,7 @@ canvas:hover {
 }
 
 .nav a:hover {
-    background: #f0f4f9;
+    background: var(--surface-2);
     color: var(--text);
 }
 
@@ -280,7 +285,7 @@ canvas:hover {
     padding: 11px 12px;
     margin-top: 12px;
     border-radius: 8px;
-    border: 1px solid #ccd5e0;
+    border: 1px solid var(--border-strong);
     font-family: inherit;
     font-size: 14px;
     transition: border-color 0.2s, box-shadow 0.2s;
@@ -335,7 +340,7 @@ canvas:hover {
 }
 
 .modal-buttons button:last-child:hover {
-    background: #f4f7fb;
+    background: var(--surface-2);
     color: var(--text);
     box-shadow: none;
 }
@@ -361,11 +366,52 @@ footer {
         width: 90px;
     }
 
-    #eraserBtn {
+    .toolbar #eraserBtn {
         margin-left: 0;
     }
 
-    #eraserBtn::before {
+    .toolbar #eraserBtn::before {
         display: none;
+    }
+}
+
+/* ======================================================================
+   VEĆA TABLA: popuni širinu kontrolne ploče i sav prostor ispod nje
+   ====================================================================== */
+.deck.wb {
+    margin-bottom: 18px;      /* razmak između ploče i table */
+}
+
+canvas#board {
+    width: min(1180px, 96vw);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    max-width: none;
+    max-height: none;
+}
+
+@media (min-width: 900px) {
+    html.embedded,
+    html.embedded body {
+        height: 100%;
+    }
+
+    html.embedded body {
+        min-height: 520px !important;
+        overflow: hidden;
+        padding-bottom: 16px;
+    }
+
+    html.embedded .deck.wb {
+        width: 100%;
+        max-width: 1500px;
+    }
+
+    html.embedded canvas#board {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        max-width: 1500px;
+        aspect-ratio: auto;
     }
 }

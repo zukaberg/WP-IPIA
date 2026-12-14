@@ -30,8 +30,8 @@
 body {
     font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background: var(--bg);
-    background-image: radial-gradient(circle at 0% 0%, #dfe9f5 0, transparent 40%),
-                      radial-gradient(circle at 100% 100%, #e6eef0 0, transparent 40%);
+    background-image: radial-gradient(circle at 0% 0%, var(--glow-1) 0, transparent 40%),
+                      radial-gradient(circle at 100% 100%, var(--glow-2) 0, transparent 40%);
     color: var(--text);
     margin: 0;
     padding: 20px 24px 10px;
@@ -96,46 +96,46 @@ button:active {
 }
 
 /* Glavno dugme: dodaj zadatak */
-#addTaskBtn {
+.buttons #addTaskBtn {
     background: var(--done);
 }
 
-#addTaskBtn::before {
+.buttons #addTaskBtn::before {
     content: "+ ";
     font-weight: 700;
 }
 
-#addTaskBtn:hover {
+.buttons #addTaskBtn:hover {
     background: #1f8f4f;
     box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
 }
 
 /* Sporedna dugmad: snimanje i slanje */
-#saveBoardBtn,
-#pdfBoardBtn,
-#mailBoardBtn {
+.buttons #saveBoardBtn,
+.buttons #pdfBoardBtn,
+.buttons #mailBoardBtn {
     background: var(--surface);
     color: var(--text);
     border-color: var(--border);
 }
 
-#saveBoardBtn:hover,
-#pdfBoardBtn:hover,
-#mailBoardBtn:hover {
-    background: #f4f7fb;
+.buttons #saveBoardBtn:hover,
+.buttons #pdfBoardBtn:hover,
+.buttons #mailBoardBtn:hover {
+    background: var(--surface-2);
     border-color: var(--primary);
     color: var(--primary-dark);
     box-shadow: none;
 }
 
 /* Opasno dugme: očisti ploču */
-#clearBoardBtn {
+.buttons #clearBoardBtn {
     background: var(--surface);
     color: var(--danger);
-    border-color: #f5c6c0;
+    border-color: var(--danger-border);
 }
 
-#clearBoardBtn:hover {
+.buttons #clearBoardBtn:hover {
     background: var(--danger);
     color: white;
     border-color: var(--danger);
@@ -154,7 +154,7 @@ button:active {
 
 .column {
     position: relative;
-    background: #f7f9fc;
+    background: var(--surface-2);
     width: auto;
     padding: 0 14px 14px;
     border: 1px solid var(--border);
@@ -213,7 +213,7 @@ button:active {
     min-width: 26px;
     padding: 2px 8px;
     border-radius: 12px;
-    background: #e8edf3;
+    background: var(--surface-3);
     color: var(--muted);
     font-size: 13px;
     font-weight: 700;
@@ -231,9 +231,9 @@ button:active {
     display: block;
     margin-top: 10px;
     padding: 28px 12px;
-    border: 2px dashed #d5dde8;
+    border: 2px dashed var(--border-strong);
     border-radius: 10px;
-    color: #9aa8ba;
+    color: var(--muted);
     font-size: 13px;
     text-align: center;
 }
@@ -352,7 +352,7 @@ button:active {
     padding: 11px 12px;
     margin-top: 12px;
     border-radius: 8px;
-    border: 1px solid #ccd5e0;
+    border: 1px solid var(--border-strong);
     font-family: inherit;
     font-size: 14px;
     transition: border-color 0.2s, box-shadow 0.2s;
@@ -394,7 +394,7 @@ button:active {
 }
 
 .modal-buttons button:last-child:hover {
-    background: #f4f7fb;
+    background: var(--surface-2);
     color: var(--text);
     box-shadow: none;
 }
@@ -439,7 +439,7 @@ button:active {
 }
 
 .nav a:hover {
-    background: #f0f4f9;
+    background: var(--surface-2);
     color: var(--text);
 }
 
@@ -485,10 +485,228 @@ footer p {
     margin: 0;
 }
 
+/* ======================================================================
+   DRUGI IZGLED: "RUČNO NACRTANA" TABELA NA PAPIRU IZ SVESKE
+   Uključuje se dugmetom (klasa .sketch na <body>)
+   ====================================================================== */
+.buttons #styleBtn {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.buttons #styleBtn:hover {
+    background: var(--surface-2);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+    box-shadow: none;
+}
+
+body.sketch {
+    --ink: #2c3e50;
+    --hand: "Patrick Hand", "Segoe Print", "Comic Sans MS", cursive;
+    /* papir iz sveske: plave linije i crvena margina */
+    background-color: #fdfbf4;
+    background-image:
+        linear-gradient(90deg, transparent 58px, rgba(231, 76, 60, 0.35) 58px, rgba(231, 76, 60, 0.35) 60px, transparent 60px),
+        linear-gradient(#dfe8f3 1px, transparent 1px);
+    background-size: 100% 100%, 100% 30px;
+    font-family: var(--hand);
+    color: var(--ink);
+}
+
+body.sketch h1 {
+    font-family: var(--hand);
+    font-size: 40px;
+    font-weight: 400;
+    color: var(--ink);
+}
+
+body.sketch h1::after {
+    font-family: var(--hand);
+    font-size: 18px;
+}
+
+body.sketch h1 .ico {
+    color: var(--ink);
+}
+
+/* dugmad kao nacrtana flomasterom */
+body.sketch .buttons {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+body.sketch .buttons button {
+    background: #fff;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    font-family: var(--hand);
+    font-size: 18px;
+    font-weight: 400;
+    padding: 6px 16px;
+    box-shadow: 2px 3px 0 rgba(44, 62, 80, 0.25);
+}
+
+body.sketch .buttons button:hover {
+    background: #fff8c4;
+    color: var(--ink);
+    transform: rotate(-1deg);
+}
+
+body.sketch .buttons #styleBtn {
+    background: #fff8c4;
+    color: var(--ink);
+    border-color: var(--ink);
+}
+
+body.sketch .buttons #clearBoardBtn {
+    color: var(--danger-dark);
+    border-color: var(--danger-dark);
+}
+
+/* ploča je jedna tabela sa ručno povučenim linijama */
+body.sketch .board {
+    gap: 0;
+    padding: 0;
+    border: 3px solid var(--ink);
+    border-radius: 15px 255px 15px 225px / 225px 15px 255px 15px;
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow: 4px 5px 0 rgba(44, 62, 80, 0.15);
+}
+
+body.sketch .column {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0 18px 18px;
+}
+
+/* vertikalne linije između kolona (malo nakrivljene) */
+body.sketch .column + .column {
+    border-left: 2.5px solid var(--ink);
+    border-image: linear-gradient(var(--ink), var(--ink)) 1;
+}
+
+body.sketch .column h2 {
+    margin: 0 -18px 6px;
+    padding: 14px 18px 8px;
+    font-family: var(--hand);
+    font-size: 28px;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    border-bottom: 3px solid var(--ink);
+}
+
+body.sketch .column h2::before {
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: none !important;
+    content: "";
+}
+
+body.sketch .column[data-status="todo"] h2     { color: #c0392b; }
+body.sketch .column[data-status="progress"] h2 { color: #1f6fa8; }
+body.sketch .column[data-status="done"] h2     { color: #1e8449; }
+
+/* broj zadataka zaokružen olovkom */
+body.sketch .taskList::after {
+    top: 14px;
+    background: transparent;
+    border: 2px solid var(--ink);
+    border-radius: 50% 45% 55% 40%;
+    color: var(--ink);
+    font-family: var(--hand);
+    font-size: 18px;
+    font-weight: 400;
+    padding: 0 8px;
+}
+
+/* zadatak = red u tabeli sa kvadratićem */
+body.sketch .task,
+body.sketch .column[data-status="done"] .task {
+    margin: 0;
+    padding: 10px 6px 8px 38px;
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px dashed rgba(44, 62, 80, 0.45);
+    border-radius: 0;
+    box-shadow: none;
+    font-family: var(--hand);
+    font-size: 21px;
+    font-weight: 400;
+    color: var(--ink);
+}
+
+body.sketch .task:hover {
+    transform: none;
+    background: rgba(255, 241, 118, 0.35);
+}
+
+body.sketch .task::before,
+body.sketch .column[data-status="done"] .task::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    margin-top: -9px;
+    background: transparent;
+    border: 2px solid var(--ink);
+    border-radius: 3px 6px 2px 5px;
+}
+
+/* gotov zadatak: kvačica u kvadratiću i precrtan tekst */
+body.sketch .column[data-status="done"] .task {
+    color: rgba(44, 62, 80, 0.6);
+    text-decoration: line-through;
+    text-decoration-color: rgba(192, 57, 43, 0.75);
+    text-decoration-thickness: 2px;
+}
+
+body.sketch .column[data-status="done"] .task::after {
+    left: 12px;
+    margin-top: -9px;
+    width: 7px;
+    height: 13px;
+    border-color: #1e8449;
+    border-width: 0 3px 3px 0;
+}
+
+body.sketch .taskList:empty::before {
+    border: none;
+    padding: 30px 6px;
+    font-family: var(--hand);
+    font-size: 19px;
+    color: rgba(44, 62, 80, 0.45);
+}
+
+body.sketch .dragging {
+    transform: rotate(-2deg);
+    background: #fff8c4 !important;
+    box-shadow: 3px 4px 0 rgba(44, 62, 80, 0.2);
+}
+
+body.sketch .nav,
+body.sketch footer {
+    font-family: var(--hand);
+}
+
 /* ====== Manji ekrani: kolone jedna ispod druge ====== */
 @media (max-width: 900px) {
     .board {
         grid-template-columns: 1fr;
+    }
+
+    body.sketch .column + .column {
+        border-left: none;
+        border-top: 2.5px solid var(--ink);
     }
 
     .taskList {
@@ -498,4 +716,10 @@ footer p {
     .buttons {
         display: flex;
     }
+}
+
+/* papir iz sveske popuni cijeli prozor i unutar okvira stranice */
+html.embedded body.sketch {
+    min-height: 100vh !important;
+    box-sizing: border-box;
 }

@@ -127,6 +127,7 @@ function canvasToPDF(imgCanvas, title, filename) {
   const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
   const pw = pdf.internal.pageSize.getWidth();
   const ph = pdf.internal.pageSize.getHeight();
+  if (typeof IPI_LOGO !== "undefined") pdf.addImage(IPI_LOGO, "PNG", pw - 30, 6, 18, 18);   // logo akademije
   pdf.setFontSize(18);
   pdf.text(pdfSafe(title), 14, 16);
   pdf.setFontSize(10);
@@ -200,3 +201,34 @@ function mailBody() {
   });
   return lines.join("\r\n");
 }
+
+// ====== Dva izgleda ploče: moderni i ručno nacrtana tabela ======
+const styleBtn = document.getElementById("styleBtn");
+const STYLE_KEY = "ipi_kanban_izgled";
+
+function applyBoardStyle(sketch) {
+  document.body.classList.toggle("sketch", sketch);
+  document.querySelectorAll("#styleSeg button").forEach((b) => b.classList.toggle("active", (b.dataset.style === "sketch") === sketch));
+  try { localStorage.setItem(STYLE_KEY, sketch ? "sketch" : "modern"); } catch (e) { /* bez localStorage */ }
+}
+
+styleBtn.addEventListener("click", () => applyBoardStyle(!document.body.classList.contains("sketch")));
+
+let savedStyle = null;
+try { savedStyle = localStorage.getItem(STYLE_KEY); } catch (e) { savedStyle = null; }
+applyBoardStyle(savedStyle === "sketch");
+
+// Segmentirani izbor izgleda na kontrolnoj ploči
+document.querySelectorAll("#styleSeg button").forEach((b) => {
+  b.addEventListener("click", () => applyBoardStyle(b.dataset.style === "sketch"));
+});
+
+// Brojač zadataka po kolonama na kontrolnoj ploči
+function countTasks() {
+  const n = (st) => document.querySelectorAll('[data-status="' + st + '"] .task').length;
+  document.getElementById("cntTodo").textContent = n("todo");
+  document.getElementById("cntProg").textContent = n("progress");
+  document.getElementById("cntDone").textContent = n("done");
+}
+new MutationObserver(countTasks).observe(document.querySelector(".board"), { childList: true, subtree: true });
+countTasks();

@@ -4,11 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Zajednička tema IPI Akademije i uključivanje u okvir stranice -->
+  <link rel="icon" type="image/png" href="../../img/favicon.png">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
   <link rel="stylesheet" href="../zajednicko/tema.css">
   <script src="../zajednicko/embed.js" data-route="kanban" data-home="../../index.html"></script>
   <script src="../../js/ikone.js"></script>
     <title>Kanban ploča</title>
+    <!-- Rukopisni font za "ručno nacrtan" izgled (ako nema interneta, koristi se sistemski) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap">
     <link rel="stylesheet" href="style1.css">
+  <link rel="stylesheet" href="../zajednicko/kontrole.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
@@ -16,12 +21,40 @@
 
     <h1><i data-i="columns"></i>Kanban ploča</h1>
 
-    <div class="buttons">
-        <button id="addTaskBtn">Dodaj zadatak</button>
-        <button id="saveBoardBtn">Snimi kao PNG</button>
-        <button id="pdfBoardBtn">Snimi kao PDF</button>
-        <button id="mailBoardBtn">Pošalji mailom</button>
-        <button id="clearBoardBtn">Očisti ploču</button>
+    <!-- ====== Kontrolna ploča (isti stil kao u akvarijumu) ====== -->
+    <div class="deck kb">
+      <div class="deck-line">
+        <section class="deck-sec">
+          <span class="deck-label"><i data-i="list"></i> Zadaci</span>
+          <div class="deck-row">
+            <button id="addTaskBtn" class="tile add" title="Dodaj novi zadatak"><i data-i="plus"></i>Dodaj zadatak</button>
+            <span class="deck-stat todo"><b id="cntTodo">0</b> To Do</span>
+            <span class="deck-stat prog"><b id="cntProg">0</b> In Progress</span>
+            <span class="deck-stat done"><b id="cntDone">0</b> Done</span>
+          </div>
+        </section>
+
+        <section class="deck-sec">
+          <span class="deck-label"><i data-i="columns"></i> Izgled ploče</span>
+          <div class="deck-row">
+            <div class="seg" id="styleSeg">
+              <button data-style="modern"><i data-i="columns"></i> Moderni</button>
+              <button data-style="sketch"><i data-i="pen"></i> Ručno nacrtano</button>
+            </div>
+            <button id="styleBtn" hidden></button>
+          </div>
+        </section>
+
+      <section class="deck-sec">
+        <span class="deck-label"><i data-i="save"></i> Snimi i podijeli</span>
+        <div class="deck-row">
+          <button id="saveBoardBtn" class="icon-btn" data-tip="Snimi kao PNG"><i data-i="image"></i></button>
+          <button id="pdfBoardBtn" class="icon-btn" data-tip="Snimi kao PDF"><i data-i="file"></i></button>
+          <button id="mailBoardBtn" class="icon-btn" data-tip="Pošalji mailom"><i data-i="mail"></i></button>
+          <button id="clearBoardBtn" class="icon-btn danger" data-tip="Očisti ploču"><i data-i="trash"></i></button>
+        </div>
+      </section>
+      </div>
     </div>
 
     <div id="taskModal" class="modal">
@@ -79,9 +112,12 @@
     </div>
 
     <footer>
-        <p>Web programiranje 2025 © Internacionalna poslovno-informaciona akademija Tuzla</p>
+        <img class="foot-logo" src="../../img/logo-192.png" alt="Logo IPI Akademije">
+    <p>Web programiranje 2025 © Internacionalna poslovno-informaciona akademija Tuzla</p>
     </footer>
 
-    <script src="javascript1.js"></script>
+    <script src="../zajednicko/logo-data.js"></script>
+  <script src="javascript1.js"></script>
+  <script src="../zajednicko/kontrole.js"></script>
 </body>
 </html>
