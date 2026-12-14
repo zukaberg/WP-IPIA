@@ -1,9 +1,3 @@
-// ======================================================================
-//  INTERAKTIVNI AKVARIJUM (2D) – glavna logika
-//  Cisti JavaScript (bez frameworka). Grafike i katalog su u grafike.js,
-//  SVG ikone u ../../js/ikone.js
-// ======================================================================
-
 // ====== Prikupi DOM elemente ======
 const tank = document.getElementById("tank");
 const itemsEl = document.getElementById("items");

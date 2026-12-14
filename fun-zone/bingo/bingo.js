@@ -1,7 +1,3 @@
-// ======================================================================
-//  IT BINGO – logika igre
-// ======================================================================
-
 // Pojmovi iz svijeta informatike (40)
 const TERMS = [
   "HTML", "CSS", "JavaScript", "API", "Bug", "Git", "Commit", "Server",

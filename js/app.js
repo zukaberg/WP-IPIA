@@ -1,10 +1,4 @@
-// ======================================================================
-//  IPI AKADEMIJA – glavni JavaScript (okvir stranice)
-//  - podaci o programima, novostima i Fun Zone aplikacijama
-//  - ruter: adrese oblika #/novosti, #/studij/it, #/fun-zone/kanban
-//  - sve Fun Zone stranice se otvaraju UNUTAR ovog okvira (iframe)
-// ======================================================================
-
+//main js mi je ovo
 // ====== PODACI ======
 const PROGRAMS = [
   {
@@ -38,7 +32,7 @@ const FEATURES = [
   { icon: "gamepad", title: "Student Fun Zone", text: "Igre i interaktivne vježbe iz web programiranja, direktno na stranici akademije." }
 ];
 
-// Novosti (obavještenja o odbranama završnih radova)
+// Njuz
 const NEWS = [
   { date: "2026-12-11", time: "10:00", name: "Ibrić Nermina", topic: "Sigurnost informacionih sistema u elektronskom poslovanju" },
   { date: "2026-12-07", time: "15:30", name: "Midarić Danijel", topic: "Prioritizacija mrežnog saobraćaja u SDN mrežama" },
@@ -46,7 +40,7 @@ const NEWS = [
   { date: "2026-12-02", time: "09:00", name: "Kapetanović Dženita", topic: "Digitalna transformacija javnih usluga" }
 ];
 
-// Fun Zone aplikacije – sve se otvaraju unutar okvira
+// Fun Zone appss
 const FUN = [
   { id: "bingo", name: "IT Bingo", icon: "grid", src: "fun-zone/bingo/bingo.html", color: "#fdebd0", group: "Igra",
     desc: "Izvlači pojmove iz informatike i prvi popuni red, kolonu ili dijagonalu." },
@@ -71,7 +65,7 @@ function formatDate(iso) {
   return d + ". " + MONTHS[m - 1] + " " + y + ".";
 }
 
-// ====== POMOĆNE FUNKCIJE ======
+// ====== funkcije trebaju ======
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => document.querySelectorAll(sel);
 
@@ -87,7 +81,7 @@ function escapeHtml(s) {
   return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
 
-// ====== ISCRTAVANJE SADRŽAJA IZ PODATAKA ======
+// ====== iscrtavanje sadržaja ======
 function programCard(p) {
   return '<a class="card program-card ' + (p.years === 4 ? "four" : "") + '" href="#/studij/' + p.id + '">' +
     '<span class="tag ' + (p.years === 4 ? "four" : "") + '">' + p.years + " godine · " + p.ects + " ECTS</span>" +
@@ -108,7 +102,6 @@ function newsCard(n) {
 }
 
 function appCard(a) {
-  // bonus (3D akvarijum) je široka kartica preko cijelog reda
   return '<a class="card app-card' + (a.group === "Bonus" ? " wide" : "") + '" href="#/fun-zone/' + a.id + '">' +
     '<div class="app-top" style="background:' + a.color + '">' + ikona(a.icon) + "</div>" +
     '<div class="app-body"><span class="tag' + (a.group === "Bonus" ? " bonus" : "") + '">' + a.group + "</span><h3>" + a.name + "</h3><p>" + a.desc +
@@ -149,7 +142,7 @@ $("#programFilters").addEventListener("click", (e) => {
   renderPrograms(chip.dataset.filter);
 });
 
-// Novosti sa pretragom
+// pretraga i vijesti
 function renderNews(query) {
   const q = query.trim().toLowerCase();
   const list = NEWS.filter((n) => !q || (n.name + " " + n.topic + " " + formatDate(n.date)).toLowerCase().includes(q));
@@ -159,7 +152,7 @@ function renderNews(query) {
 
 $("#newsSearch").addEventListener("input", (e) => renderNews(e.target.value));
 
-// ====== RUTER ======
+// ====== ROUTER ======
 // #/pocetna, #/o-nama/vizija, #/studij/it, #/fun-zone, #/fun-zone/kanban …
 const PAGES = ["pocetna", "o-nama", "studij", "upis", "novosti", "kontakt", "fun-zone"];
 const frame = $("#funFrame");
@@ -183,7 +176,6 @@ function route() {
   let title = "";
 
   if (page === "fun-zone" && sub && FUN.some((a) => a.id === sub)) {
-    // Fun Zone aplikacija unutar okvira
     showPage("fun-app");
     openApp(sub);
     title = FUN.find((a) => a.id === sub).name;
@@ -207,7 +199,7 @@ function route() {
   document.title = title + " – IPI Akademija Tuzla";
   closeMenu();
 
-  // skrolaj do odjeljka (npr. #/studij/it) ili na vrh
+  // skrolaj navigacija
   if (sub && page !== "fun-zone") {
     const target = document.getElementById(page === "studij" ? "program-" + sub : page + "-" + sub);
     if (target) {
@@ -224,7 +216,7 @@ function route() {
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
-// ====== FUN ZONE UNUTAR OKVIRA ======
+// ====== FUN ZONE iframe ======
 function openApp(id) {
   const app = FUN.find((a) => a.id === id);
   const i = FUN.indexOf(app);
@@ -239,7 +231,6 @@ function openApp(id) {
     frame.src = app.src;
     frame.title = app.name;
   } else {
-    // vraćamo se na već otvorenu aplikaciju – okvir je možda promijenio veličinu
     requestAnimationFrame(() => { resetFit(true); askMeasure(); });
   }
 }
@@ -280,7 +271,6 @@ function askMeasure() {
   if (frame.contentWindow) frame.contentWindow.postMessage({ type: "ipi-measure" }, "*");
 }
 
-// Traži najveće umanjenje pri kojem sve stane (polovljenje intervala, kao binarna pretraga):
 // kad se iframe umanji, stranica dobije širi prostor, pa joj se i visina malo promijeni.
 function onAppSize(h) {
   const { W, H } = wrapSize();
@@ -332,7 +322,7 @@ $("#appFull").addEventListener("click", () => {
   else toast("Tvoj pretraživač ne podržava prikaz preko cijelog ekrana.");
 });
 
-// ====== MENI (mobitel i tastatura) ======
+// ====== MENI ======
 const burger = $("#burger");
 const menu = $("#menu");
 
@@ -342,7 +332,6 @@ function closeMenu() {
   burger.setAttribute("aria-expanded", "false");
   $$(".has-sub").forEach((li) => {
     li.classList.remove("open");
-    // nakon klika podmeni se odmah zatvori, iako je mis jos iznad njega
     if (li.matches(":hover")) li.classList.add("suppress");
   });
   if (document.activeElement && menu.contains(document.activeElement)) document.activeElement.blur();
@@ -352,14 +341,12 @@ $$(".has-sub").forEach((li) => li.addEventListener("mouseleave", () => li.classL
 
 burger.addEventListener("click", () => {
   const open = !menu.classList.contains("open");
-  // meni pocinje tacno ispod zaglavlja (gornja traka moze biti vidljiva ili odskrolana)
   menu.style.top = $("#header").getBoundingClientRect().bottom + "px";
   menu.classList.toggle("open", open);
   burger.classList.toggle("open", open);
   burger.setAttribute("aria-expanded", String(open));
 });
 
-// Na mobitelu prvi dodir na stavku sa podmenijem otvara podmeni
 $$(".has-sub > a").forEach((a) => {
   a.addEventListener("click", (e) => {
     if (window.innerWidth > 960) return;
@@ -372,7 +359,6 @@ $$(".has-sub > a").forEach((a) => {
   });
 });
 
-// Esc zatvara meni
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     closeMenu();
@@ -380,14 +366,13 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// ====== SKROLANJE: senka zaglavlja i dugme "na vrh" ======
 window.addEventListener("scroll", () => {
   $("#header").classList.toggle("scrolled", window.scrollY > 10);
   $("#toTop").classList.toggle("show", window.scrollY > 500);
 });
 $("#toTop").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-// ====== BROJAČI NA POČETNOJ (animirani) ======
+// ====== animirani brojaci na pocetnjo ======
 function animateCounters() {
   $$("[data-count]").forEach((el) => {
     const target = Number(el.dataset.count);
@@ -413,7 +398,7 @@ if ("IntersectionObserver" in window) {
   animateCounters();
 }
 
-// ====== KONTAKT FORMA (mailto) ======
+// ====== kontakt forma ======
 $("#contactForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const name = $("#cName").value.trim();
@@ -435,7 +420,7 @@ $("#contactForm").addEventListener("submit", (e) => {
   e.target.reset();
 });
 
-// ====== POKRETANJE ======
+// ====== startup ======
 renderContent();
 window.addEventListener("hashchange", route);
 if (!location.hash) history.replaceState(null, "", "#/pocetna");

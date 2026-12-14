@@ -1,23 +1,14 @@
 // ======================================================================
-//  IKONE – vlastiti set SVG ikonica (linijski stil, 24 x 24)
-//  Koriste ih stranica IPI Akademije i sve stranice Student Fun Zone.
-//
-//  Upotreba:
-//   - u HTML-u:        <i data-i="mail"></i>   (zamijeni se SVG-om pri učitavanju)
-//   - u JavaScriptu:   element.innerHTML = ikona("mail") + " Pošalji";
-//   - na <canvas>-u:   crtajIkonu(ctx, "heart", x, y, velicina, boja);
-//  Svaka ikona je jedna SVG putanja (atribut d), pa se ista putanja
-//  koristi i u HTML-u i za crtanje na canvas (Path2D).
-// ======================================================================
+//  IKONE – moj set SVG ikonica (linijski stil, 24 x 24)
 
 (function () {
-  // krug kao dio putanje
+  // round path
   function C(x, y, r) {
     return "M" + (x - r) + " " + y + "a" + r + " " + r + " 0 1 0 " + 2 * r + " 0a" + r + " " + r + " 0 1 0 " + -2 * r + " 0";
   }
 
   const IKONE = {
-    // ---- kontakt i navigacija ----
+    // ---- kontakt i nav ----
     "map-pin": "M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" + C(12, 9.5, 2.5),
     phone: "M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z",
     mail: "M3 6h18v12H3zM3 7l9 6 9-6",
@@ -111,20 +102,20 @@
     cube: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"
   };
 
-  // SVG kao tekst (za innerHTML)
+  // SVG tekst inner html
   function ikona(ime, klasa) {
     const d = IKONE[ime] || IKONE.help;
     return '<svg class="ico' + (klasa ? " " + klasa : "") + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
   }
 
-  // Zamijeni sve <i data-i="ime"></i> unutar elementa sa SVG ikonom
+  // Zamijeni sve <i data-i="ime"></i> unutar SVG elementa
   function ubaciIkone(root) {
     (root || document).querySelectorAll("i[data-i]").forEach(function (el) {
       el.outerHTML = ikona(el.getAttribute("data-i"), el.className);
     });
   }
 
-  // Crtanje ikone na canvas (x, y = sredina ikone)
+  // Crtanje ikone na canvas
   const cache = {};
   function crtajIkonu(ctx, ime, x, y, velicina, boja, debljina) {
     if (!cache[ime]) cache[ime] = new Path2D(IKONE[ime] || IKONE.help);

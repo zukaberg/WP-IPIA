@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/stil.css">
-  <!-- Tema se postavi prije prikaza stranice (da nema bljeskanja bijelog) -->
+  <!-- Ucitavanje preference za temu -->
   <script>
     (function () {
       var t = null;
@@ -20,7 +20,7 @@
 </head>
 <body>
 
-  <!-- ====================== GORNJA TRAKA ====================== -->
+  <!-- ====================== info/kontakt traka ====================== -->
   <div class="topbar">
     <div class="container topbar-inner">
       <span><i data-i="map-pin"></i> Kulina bana br. 2, 75000 Tuzla</span>
@@ -31,7 +31,7 @@
     </div>
   </div>
 
-  <!-- ====================== ZAGLAVLJE I MENI ====================== -->
+  <!-- ====================== meni ====================== -->
   <header class="header" id="header">
     <div class="container header-inner">
       <a href="#/pocetna" class="brand" aria-label="IPI Akademija – početna">
@@ -90,7 +90,7 @@
       </nav>
 
       <div class="header-tools">
-        <!-- Svijetla / tamna tema – važi za cijelu stranicu i sve Fun Zone aplikacije -->
+        <!-- Svijetla / tamna tema dugme za promejnu -->
         <button class="theme-btn" id="themeBtn" type="button" aria-label="Promijeni temu" title="Tamna tema">
           <i data-i="moon" class="t-moon"></i><i data-i="sun" class="t-sun"></i>
         </button>
@@ -103,7 +103,7 @@
 
   <main id="main">
 
-    <!-- ====================== POČETNA ====================== -->
+    <!-- ====================== pocetra stnarica ====================== -->
     <section class="page" data-page="pocetna" data-title="Početna">
       <div class="hero">
         <div class="container hero-inner">
@@ -117,7 +117,7 @@
             </div>
           </div>
 
-          <!-- Ilustracija: prozor sa kodom (samo HTML i CSS) -->
+          <!-- ilustracija prozorccic sa code-om u hero -->
           <div class="hero-art" aria-hidden="true">
             <div class="window">
               <div class="window-bar"><i></i><i></i><i></i><span>student.js</span></div>
@@ -137,7 +137,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
         </div>
       </div>
 
-      <!-- Brojke -->
+      <!-- container sa brojevima -->
       <div class="container">
         <div class="stats">
           <div class="stat"><b data-count="4">0</b><span>studijska programa</span></div>
@@ -147,7 +147,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
         </div>
       </div>
 
-      <!-- Programi -->
+      <!-- studijski programi sekcija -->
       <div class="container block">
         <div class="block-head">
           <div>
@@ -159,7 +159,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
         <div class="grid grid-4" id="homePrograms"></div>
       </div>
 
-      <!-- Zašto IPI -->
+      <!-- zasto IPI container -->
       <div class="band">
         <div class="container block">
           <div class="block-head center">
@@ -173,7 +173,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
       </div>
 
 
-      <!-- Put do diplome -->
+      <!-- diplome path xD -->
       <div class="container block">
         <div class="block-head center">
           <div>
@@ -191,7 +191,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
         </ol>
       </div>
 
-      <!-- Šta ćeš naučiti -->
+      <!-- sta ces naucit sekcija -->
       <div class="band skills-band">
         <div class="container block skills">
           <div class="skills-text">
@@ -211,7 +211,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
         </div>
       </div>
 
-      <!-- Novosti -->
+      <!-- njuz -->
       <div class="container block">
         <div class="block-head">
           <div>
@@ -224,7 +224,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
       </div>
 
 
-      <!-- Studentski život -->
+      <!-- student lajf -->
       <div class="container block">
         <div class="block-head">
           <div>
@@ -247,7 +247,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
         </div>
       </div>
 
-      <!-- Poziv na upis -->
+      <!-- Poziv na upis IPIA -->
       <div class="container">
         <div class="cta">
           <div class="cta-text">
@@ -266,7 +266,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
         </div>
       </div>
 
-      <!-- Fun Zone traka -->
+      <!-- Fun Zone dio -->
       <div class="container block">
         <div class="fun-banner">
           <div>
@@ -280,7 +280,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
       </div>
     </section>
 
-    <!-- ====================== O NAMA ====================== -->
+    <!-- ====================== about us ====================== -->
     <section class="page" data-page="o-nama" data-title="O nama">
       <div class="page-head">
         <div class="container">
@@ -354,7 +354,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
       </div>
     </section>
 
-    <!-- ====================== STUDIJSKI PROGRAMI ====================== -->
+    <!-- ====================== programi studijski ====================== -->
     <section class="page" data-page="studij" data-title="Studijski programi">
       <div class="page-head">
         <div class="container">
@@ -373,7 +373,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
       </div>
     </section>
 
-    <!-- ====================== UPIS ====================== -->
+    <!-- ====================== upis ====================== -->
     <section class="page" data-page="upis" data-title="Upis">
       <div class="page-head">
         <div class="container">
@@ -417,7 +417,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
       </div>
     </section>
 
-    <!-- ====================== NOVOSTI ====================== -->
+    <!-- ====================== njuz ====================== -->
     <section class="page" data-page="novosti" data-title="Novosti">
       <div class="page-head">
         <div class="container">
@@ -436,7 +436,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
       </div>
     </section>
 
-    <!-- ====================== KONTAKT ====================== -->
+    <!-- ====================== contact forma ====================== -->
     <section class="page" data-page="kontakt" data-title="Kontakt">
       <div class="page-head">
         <div class="container">
@@ -491,7 +491,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
           </form>
         </div>
 
-        <!-- Mapa: lokacija akademije -->
+        <!-- gmap -->
         <div class="map-block">
           <div class="block-head">
             <div>
@@ -516,7 +516,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
       </div>
     </section>
 
-    <!-- ====================== STUDENT FUN ZONE (pregled) ====================== -->
+    <!-- ====================== fun zone pregled ====================== -->
     <section class="page" data-page="fun-zone" data-title="Student Fun Zone">
       <div class="page-head fun-head">
         <div class="container">
@@ -530,7 +530,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
       </div>
     </section>
 
-    <!-- ====================== FUN ZONE APLIKACIJA (unutar okvira) ====================== -->
+    <!-- ====================== fun zone iframe app ====================== -->
     <section class="page" data-page="fun-app" data-title="Student Fun Zone">
       <div class="app-bar">
         <div class="container-wide app-bar-inner">
@@ -556,7 +556,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
 
   </main>
 
-  <!-- ====================== PODNOŽJE ====================== -->
+  <!-- ====================== footer ====================== -->
   <footer class="footer">
     <div class="container footer-grid">
       <div>
@@ -593,7 +593,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
     </div>
     <div class="footer-bottom">
       <div class="container">
-        © 2026 IPI Akademija Tuzla · Web programiranje 2025 – studentski projekat
+        © 2026 IPI Akademija Tuzla · Web programiranje 2026 – studentski projekat
       </div>
     </div>
   </footer>

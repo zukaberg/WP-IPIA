@@ -1,5 +1,3 @@
-// ======= Vision Board Logic =======
-
 // Odaberi glavni element
 const board = document.getElementById("board");
 const addNoteBtn = document.getElementById("addNoteBtn");

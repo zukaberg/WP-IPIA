@@ -1,11 +1,3 @@
-// ======================================================================
-//  GRAFIKE AKVARIJUMA – vlastiti SVG crteži riba, biljaka i dekoracija
-//  Zajednički fajl za 2D akvarijum (ovaj folder) i 3D akvarijum (../akvarijum3d)
-//  Svi crteži su nacrtani rukom u SVG-u (bez vanjskih slika), pa rade
-//  i offline i bez problema se izvoze u PNG/PDF.
-//  Sve ribe su nacrtane okrenute udesno (glava desno).
-// ======================================================================
-
 // Pretvori SVG tekst u data URL koji se moze staviti u <img src="...">
 function svgUrl(svg) {
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);

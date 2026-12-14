@@ -1,10 +1,7 @@
 /* ======================================================================
    IPI AKADEMIJA – glavni stil stranice
-   Iste boje, font i dugmad koriste i sve stranice "Student Fun Zone"
-   (vidi fun-zone/zajednicko/tema.css).
-   ====================================================================== */
 
-/* ====== Boje i osnovne vrijednosti ====== */
+/* ====== Boje i osnove ====== */
 :root {
     --bg: #eef2f7;
     --surface: #ffffff;
@@ -23,7 +20,7 @@
     --shadow-md: 0 6px 18px rgba(16, 24, 40, 0.10);
     --shadow-lg: 0 18px 40px rgba(16, 24, 40, 0.22);
     --header-h: 72px;
-    /* dodatne nijanse (mijenjaju se u tamnoj temi) */
+    /* dodatne nijanse za dark mode */
     --surface-2: #f0f5fa;
     --surface-3: #dfe7ef;
     --header-bg: rgba(255, 255, 255, 0.96);
@@ -38,7 +35,7 @@
     --link: #217dbb;
 }
 
-/* ====== TAMNA TEMA – iste varijable, tamne vrijednosti ====== */
+/* ====== darkic modic ====== */
 html[data-theme="dark"] {
     color-scheme: dark;
     --bg: #0c1622;
@@ -67,7 +64,7 @@ html[data-theme="dark"] {
     --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.55);
 }
 
-/* glatki prelaz kad korisnik promijeni temu */
+/* smooth promjena teme */
 html.theme-anim,
 html.theme-anim * {
     transition: background-color 0.35s, border-color 0.35s, color 0.35s !important;
@@ -186,7 +183,7 @@ h1, h2, h3, h4 {
     height: 15px;
 }
 
-/* ====== Dugmad ====== */
+/* ====== bttns ====== */
 .btn {
     display: inline-block;
     padding: 12px 22px;
@@ -236,7 +233,7 @@ h1, h2, h3, h4 {
     color: var(--navy);
 }
 
-/* ====== Gornja traka ====== */
+/* ====== kontakt traka ====== */
 .topbar {
     background: var(--navy);
     color: #b8c8da;
@@ -373,7 +370,7 @@ h1, h2, h3, h4 {
     transform: rotate(225deg) translateY(-2px);
 }
 
-/* Padajući podmeni */
+/* dropdown meni */
 .sub {
     position: absolute;
     top: calc(100% + 6px);
@@ -392,7 +389,6 @@ h1, h2, h3, h4 {
     transition: opacity 0.18s, transform 0.18s, visibility 0.18s;
 }
 
-/* "Most" da podmeni ne nestane dok mis prelazi preko razmaka */
 .sub::before {
     content: "";
     position: absolute;
@@ -453,7 +449,7 @@ h1, h2, h3, h4 {
     color: #fff;
 }
 
-/* Dugme za meni na mobitelu */
+/* hamburger */
 .burger {
     display: none;
     flex-direction: column;
@@ -476,7 +472,7 @@ h1, h2, h3, h4 {
 .burger.open span:nth-child(2) { opacity: 0; }
 .burger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
-/* ====== Stranice (prikazuje se samo jedna) ====== */
+/* ====== Stranice ====== */
 .page {
     display: none;
     animation: pageIn 0.3s ease-out;
@@ -549,7 +545,7 @@ h1, h2, h3, h4 {
     margin-top: 26px;
 }
 
-/* Ilustracija sa kodom */
+/* Ilustracija kod begi */
 .hero-art {
     position: relative;
     height: 330px;
@@ -626,7 +622,7 @@ h1, h2, h3, h4 {
     50% { transform: translateY(-10px); }
 }
 
-/* ====== Brojke ====== */
+/* ====== brojevi sekcija ====== */
 .stats {
     position: relative;
     display: grid;
@@ -659,7 +655,7 @@ h1, h2, h3, h4 {
     color: var(--muted);
 }
 
-/* ====== Blokovi i mreže ====== */
+/* ====== blokovi ====== */
 .block {
     padding: 56px 0;
 }
@@ -792,7 +788,7 @@ a.card:hover,
     color: var(--link);
 }
 
-/* Novosti */
+/* Njuz */
 .news-card .date {
     display: flex;
     align-items: center;
@@ -814,7 +810,7 @@ a.card:hover,
     color: var(--text);
 }
 
-/* ====== Fun Zone traka na početnoj ====== */
+/* ====== Fun Zone pocetna sekcija gradientna ====== */
 .fun-banner {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1213,7 +1209,7 @@ a.card:hover,
     font-size: 14px;
 }
 
-/* ====== Mapa (Kontakt) ====== */
+/* ====== Mapa ====== */
 .map-block {
     margin-top: 50px;
 }
@@ -1264,7 +1260,7 @@ a.card:hover,
     color: var(--muted);
 }
 
-/* Oznaka "bonus" u meniju */
+/* === bonus pill ========= */
 .pill {
     display: inline-block;
     margin-left: 6px;
@@ -1279,7 +1275,7 @@ a.card:hover,
     vertical-align: 1px;
 }
 
-/* ====== Fun Zone: aplikacija unutar okvira ====== */
+/* ====== Fun Zone app====== */
 .app-bar {
     position: sticky;
     top: var(--header-h);
@@ -1350,7 +1346,6 @@ a.card:hover,
 .frame-wrap {
     position: relative;
     margin: 12px 0 12px;
-    /* okvir tačno popuni ekran ispod zaglavlja i trake – stranica se ne skrola */
     height: calc(100vh - var(--header-h) - var(--appbar-h, 53px) - 24px);
     min-height: 420px;
     border: 1px solid var(--border);
@@ -1440,7 +1435,7 @@ a.card:hover,
     color: var(--link);
 }
 
-/* ====== Podnožje ====== */
+/* ====== footer ====== */
 .footer {
     margin-top: 20px;
     background: var(--navy);
@@ -1495,12 +1490,12 @@ a.card:hover,
     color: #8aa3bd;
 }
 
-/* Na stranici aplikacije podnožje je skriveno – aplikacija zauzima ekran */
+/* skrivanje futer ada ne smeta */
 body.app-mode .footer {
     display: none;
 }
 
-/* ====== Dugme "na vrh" i obavještenje ====== */
+/* ====== back to top ====== */
 .to-top {
     position: fixed;
     right: 20px;
@@ -1556,7 +1551,7 @@ body.app-mode .footer {
     transform: translate(-50%, 0);
 }
 
-/* ====== Responzivno ====== */
+/* ====== risponziv ====== */
 @media (max-width: 1100px) {
     .grid-4 { grid-template-columns: repeat(2, 1fr); }
     .steps { grid-template-columns: repeat(2, 1fr); }
@@ -1711,7 +1706,7 @@ body.app-mode .footer {
     }
 }
 
-/* ====== Tema: dugme u zaglavlju ====== */
+/* ====== Tema btn ====== */
 .header-tools {
     display: flex;
     align-items: center;
@@ -1763,7 +1758,7 @@ html[data-theme="dark"] .theme-btn .t-sun {
     transform: none;
 }
 
-/* ====== Tamna tema: dijelovi koji nemaju varijable ====== */
+/* ====== darkic modic ====== */
 html[data-theme="dark"] .burger span {
     background: var(--text);
 }
@@ -1807,7 +1802,7 @@ html[data-theme="dark"] ::selection {
     margin-left: auto;
 }
 
-/* ====== Fun Zone: bonus kartica preko cijelog reda ====== */
+/* ====== Fun Zone ====== */
 .app-card.wide {
     grid-column: 1 / -1;
     display: grid;
@@ -1873,7 +1868,7 @@ html[data-theme="dark"] .app-card .app-top {
     }
 }
 
-/* U aplikaciji nema gornje trake ni podnožja – sve stane na jedan ekran */
+/* sakrij traku i footer da stane sve */
 body.app-mode .topbar {
     display: none;
 }
@@ -1893,7 +1888,7 @@ body.app-mode .topbar {
     color: var(--muted);
 }
 
-/* ---- Put do diplome (vremenska linija) ---- */
+/* ---- Put do diplome timeline ---- */
 .journey {
     position: relative;
     display: grid;
@@ -2236,7 +2231,7 @@ html[data-theme="dark"] .program-side .ects {
     align-self: flex-start;
 }
 
-/* ====== Logo akademije ====== */
+/* ====== Logo  ====== */
 img.logo {
     object-fit: contain;
     border-radius: 50%;
@@ -2248,7 +2243,7 @@ img.logo {
     box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
 }
 
-/* pečat akademije u naslovnom dijelu */
+/* pečat akademije na kodu */
 .hero-seal {
     position: absolute;
     left: -44px;
@@ -2267,7 +2262,7 @@ img.logo {
     50%      { transform: rotate(4deg) translateY(-8px); }
 }
 
-/* učitavanje aplikacije: logo sa prstenom koji se vrti */
+/* loading screen */
 .loader-logo {
     position: relative;
     width: 58px;
