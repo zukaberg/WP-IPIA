@@ -87,6 +87,12 @@ function show(name) {
   Object.keys(screens).forEach((k) => (screens[k].hidden = k !== name));
 }
 
+// Oznaka oblasti u kružiću: tipični znakovi jezika umjesto prva tri slova
+function catBadge(key) {
+  const badges = { html: "&lt;/&gt;", css: "{ }", js: "JS" };
+  return badges[key] || ikona("dice");
+}
+
 // ====== Ekran sa kategorijama ======
 function renderCategories() {
   const best = bestScores();
@@ -97,7 +103,7 @@ function renderCategories() {
     const div = document.createElement("div");
     div.className = "category";
     div.innerHTML =
-      '<div class="icon" style="background:' + cat.color + '">' + cat.name.slice(0, 3).toUpperCase() + "</div>" +
+      '<div class="icon" style="background:' + cat.color + '">' + catBadge(cat.key) + "</div>" +
       "<div><b>" + cat.name + "</b><small>" + cat.desc + " · " + count + " pitanja" +
       (best[cat.key] != null ? " · rekord " + best[cat.key] + "/" + count : "") + "</small></div>";
     div.addEventListener("click", () => startQuiz(cat.key));

@@ -13,6 +13,17 @@ const TERMS = [
 
 const RECORD_KEY = "ipi_bingo_rekord";
 
+// Boje kugli po slovima B-I-N-G-O (kao na pravom bingu)
+const BALLS = {
+  B: { base: "#2e86de", light: "#d6eaff", dark: "#1b4f8a" },
+  I: { base: "#e74c3c", light: "#ffd9d4", dark: "#922b21" },
+  N: { base: "#8e44ad", light: "#ecd9f5", dark: "#5b2c6f" },
+  G: { base: "#27ae60", light: "#d4f5e1", dark: "#1a6e3d" },
+  O: { base: "#f39c12", light: "#ffeccc", dark: "#a65f00" }
+};
+const LETTERS = ["B", "I", "N", "G", "O"];
+const termLetter = {};       // pojam -> slovo (kolona na kartici ili nasumicno)
+
 // ====== DOM ======
 const cardEl = document.getElementById("card");
 const ballEl = document.getElementById("ball");
@@ -52,9 +63,13 @@ function newGame() {
   }
   pool = shuffle(TERMS);
   drawn = [];
+  // slovo pojma = kolona u kojoj je na kartici; ostali pojmovi dobiju nasumicno slovo
+  TERMS.forEach((t) => (termLetter[t] = LETTERS[Math.floor(Math.random() * 5)]));
+  card.forEach((c, i) => { if (!c.free) termLetter[c.term] = LETTERS[i % 5]; });
+  setBall("?", null);
+  buildDrum();
   finished = false;
   drawBtn.disabled = false;
-  ballEl.querySelector("span").textContent = "?";
   setMessage("Sretno! Treba ti pun red, kolona ili dijagonala.");
   renderCard();
   renderHistory();
@@ -79,7 +94,10 @@ function renderHistory() {
   historyEl.innerHTML = "";
   drawn.slice().reverse().forEach((t) => {
     const s = document.createElement("span");
-    s.textContent = t;
+    const L = termLetter[t];
+    s.style.setProperty("--c", BALLS[L].base);
+    s.innerHTML = "<i>" + L + "</i>";
+    s.appendChild(document.createTextNode(t));
     historyEl.appendChild(s);
   });
 }
@@ -89,9 +107,37 @@ function setMessage(text, isError) {
   messageEl.classList.toggle("error", !!isError);
 }
 
+// ====== Kugla i bubanj ======
+function setBall(text, letter) {
+  const col = letter ? BALLS[letter] : { base: "#3498db", light: "#d6ecfa", dark: "#217dbb" };
+  ballEl.style.setProperty("--ball", col.base);
+  ballEl.style.setProperty("--ball-light", col.light);
+  ballEl.style.setProperty("--ball-dark", col.dark);
+  ballEl.innerHTML = (letter ? '<b class="letter">' + letter + "</b>" : "") + "<span></span>";
+  ballEl.querySelector("span").textContent = text;
+}
+
+function buildDrum() {
+  const drum = document.getElementById("drum");
+  drum.innerHTML = "";
+  for (let i = 0; i < 16; i++) {
+    const m = document.createElement("div");
+    m.className = "mini";
+    m.style.setProperty("--c", BALLS[LETTERS[i % 5]].base);
+    m.style.left = 8 + Math.random() * 160 + "px";
+    m.style.top = 40 + Math.random() * 40 + "px";
+    m.style.setProperty("--dx", (Math.random() * 60 - 30).toFixed(0) + "px");
+    m.style.setProperty("--dy", (10 + Math.random() * 30).toFixed(0) + "px");
+    m.style.animationDelay = -Math.random() * 2.4 + "s";
+    drum.appendChild(m);
+  }
+}
+
 // ====== Izvlacenje ======
+let shuffling = false;
+
 function draw() {
-  if (finished) return;
+  if (finished || shuffling) return;
   if (!pool.length) {
     setMessage("Svi pojmovi su izvučeni. Klikni 'Nova kartica' za novu igru.");
     stopAuto();
@@ -99,16 +145,34 @@ function draw() {
     return;
   }
   const term = pool.pop();
-  drawn.push(term);
-  const span = ballEl.querySelector("span");
-  span.textContent = term;
+  const drum = document.getElementById("drum");
+
+  // kratko "mijesanje": kugla mijenja boje i pojmove, bubanj se vrti brze
+  shuffling = true;
+  drum.classList.add("spinning");
   ballEl.classList.remove("roll");
-  void ballEl.offsetWidth;            // ponovo pokreni animaciju
-  ballEl.classList.add("roll");
-  const onCard = card.some((c) => c.term === term);
-  setMessage(onCard ? "Imaš „" + term + "“ na kartici – označi ga!" : "„" + term + "“ nije na tvojoj kartici.");
-  renderCard();
-  renderHistory();
+  ballEl.classList.add("shuffling");
+  let steps = 0;
+  const timer = setInterval(() => {
+    const L = LETTERS[steps % 5];
+    setBall(TERMS[Math.floor(Math.random() * TERMS.length)], L);
+    steps++;
+    if (steps < 9) return;
+    clearInterval(timer);
+
+    // konacna kugla
+    shuffling = false;
+    drum.classList.remove("spinning");
+    ballEl.classList.remove("shuffling");
+    drawn.push(term);
+    setBall(term, termLetter[term]);
+    void ballEl.offsetWidth;            // ponovo pokreni animaciju
+    ballEl.classList.add("roll");
+    const onCard = card.some((c) => c.term === term);
+    setMessage(onCard ? "Imaš „" + term + "“ na kartici – označi ga!" : "„" + term + "“ nije na tvojoj kartici.");
+    renderCard();
+    renderHistory();
+  }, 70);
 }
 
 // ====== Oznacavanje polja ======
