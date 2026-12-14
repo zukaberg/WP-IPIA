@@ -1,0 +1,20 @@
+[33m94eed12[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m README: setup, opis funkcija, način korištenja i izvori
+[33mb3773df[m Stranica IPI Akademije: logo, tamna tema, bogatija početna, mapa
+[33mad273cf[m Akvarijum 2D kao glavna stranica, 3D akvarijum premješten u poseban bonus folder
+[33mfa2f102[m IT Bingo i Web kviz: kugle u bojama, centriran kviz
+[33m349c991[m Vježbe: nova kontrolna ploča, PDF i slanje mailom, spužva na Whiteboardu
+[33m3f315c5[m Zajednička tema i kontrolna ploča za sve Fun Zone stranice
+[33m8820e58[m Ignorisanje postavki editora (.idea)
+[33m29ac4f7[m Update README.md
+[33m015301c[m Stranica IPI Akademije – prva verzija
+[33m3185974[m Merge pull request #1 from zukaberg/VJEZBE
+[33m6dd4adc[m Add files via upload
+[33m4780f20[m Add files via upload
+[33m0da73d0[m Delete workspace.xml
+[33m1bf00f0[m Delete style.css
+[33m65f977e[m Delete modules.xml
+[33mf20089e[m Delete .gitignore
+[33m3e9b5bc[m Delete VJ3.iml
+[33mdd8a1ae[m Delete index.html
+[33me088158[m Add files via upload
+[33m0c86423[m Delete whiteboard directory
