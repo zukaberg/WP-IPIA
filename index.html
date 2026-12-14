@@ -5,7 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="IPI Akademija Tuzla – Internacionalna poslovno-informaciona akademija. Studijski programi, upis, novosti i Student Fun Zone.">
   <title>IPI Akademija Tuzla</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/stil.css">
+  <!-- Tema se postavi prije prikaza stranice (da nema bljeskanja bijelog) -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("ipi_tema"); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
 </head>
 <body>
 
@@ -24,17 +35,9 @@
   <header class="header" id="header">
     <div class="container header-inner">
       <a href="#/pocetna" class="brand" aria-label="IPI Akademija – početna">
-        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
-          <rect width="48" height="48" rx="12" fill="#0f2740"/>
-          <rect x="8" y="34" width="32" height="4" rx="2" fill="#3498db"/>
-          <text x="24" y="29" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" fill="#fff">IPI</text>
-        </svg>
+        <img class="logo" src="img/logo-192.png" alt="Logo IPI Akademije">
         <span class="brand-text"><b>IPI Akademija</b><small>Internacionalna poslovno-informaciona akademija Tuzla</small></span>
       </a>
-
-      <button class="burger" id="burger" aria-label="Otvori meni" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
 
       <nav class="menu" id="menu" aria-label="Glavni meni">
         <ul>
@@ -75,7 +78,9 @@
               <li><a href="#/fun-zone/whiteboard"><i data-i="pen"></i> Whiteboard</a></li>
               <li><a href="#/fun-zone/visionboard"><i data-i="pin"></i> Vision Board</a></li>
               <li><a href="#/fun-zone/kanban"><i data-i="columns"></i> Kanban ploča</a></li>
-              <li><a href="#/fun-zone/akvarijum"><i data-i="fish"></i> 3D Akvarijum</a></li>
+              <li><a href="#/fun-zone/akvarijum"><i data-i="fish"></i> Akvarijum</a></li>
+              <li class="sub-title">Dodatno</li>
+              <li><a href="#/fun-zone/akvarijum3d"><i data-i="cube"></i> 3D Akvarijum <span class="pill">bonus</span></a></li>
             </ul>
           </li>
 
@@ -83,6 +88,16 @@
           <li class="menu-cta"><a href="#/upis" class="btn btn-small">Upiši se</a></li>
         </ul>
       </nav>
+
+      <div class="header-tools">
+        <!-- Svijetla / tamna tema – važi za cijelu stranicu i sve Fun Zone aplikacije -->
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Promijeni temu" title="Tamna tema">
+          <i data-i="moon" class="t-moon"></i><i data-i="sun" class="t-sun"></i>
+        </button>
+        <button class="burger" id="burger" aria-label="Otvori meni" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -114,6 +129,7 @@
 };
 student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</span></code></pre>
             </div>
+            <img class="hero-seal" src="img/logo.png" alt="">
             <div class="float-badge b1"><i data-i="cap"></i> Bolonjski sistem</div>
             <div class="float-badge b2"><i data-i="briefcase"></i> Stručna praksa</div>
             <div class="float-badge b3"><i data-i="monitor"></i> Praktična nastava</div>
@@ -127,7 +143,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
           <div class="stat"><b data-count="4">0</b><span>studijska programa</span></div>
           <div class="stat"><b data-count="180">0</b><span>ECTS – trogodišnji studij</span></div>
           <div class="stat"><b data-count="240">0</b><span>ECTS – četverogodišnji studij</span></div>
-          <div class="stat"><b data-count="6">0</b><span>aplikacija u Student Fun Zone</span></div>
+          <div class="stat"><b data-count="7">0</b><span>aplikacija u Student Fun Zone</span></div>
         </div>
       </div>
 
@@ -156,6 +172,45 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
         </div>
       </div>
 
+
+      <!-- Put do diplome -->
+      <div class="container block">
+        <div class="block-head center">
+          <div>
+            <span class="eyebrow">Put do diplome</span>
+            <h2>Od upisa do prvog posla</h2>
+            <p class="lead">Studij je složen tako da svake godine dobiješ nešto što odmah možeš primijeniti.</p>
+          </div>
+        </div>
+        <ol class="journey">
+          <li><span class="j-dot"><i data-i="edit"></i></span><b>Upis</b><p>Prijava, dokumenti i izbor programa – uz pomoć studentske službe.</p></li>
+          <li><span class="j-dot"><i data-i="book-open"></i></span><b>Osnove</b><p>Prva godina: temelji informatike, ekonomije i komunikacija.</p></li>
+          <li><span class="j-dot"><i data-i="layers"></i></span><b>Usmjerenje</b><p>Predmeti tvog programa i rad na konkretnim projektima.</p></li>
+          <li><span class="j-dot"><i data-i="briefcase"></i></span><b>Stručna praksa</b><p>Iskustvo u firmi i prvi kontakti sa poslodavcima.</p></li>
+          <li><span class="j-dot"><i data-i="award"></i></span><b>Završni rad</b><p>Samostalan rad i odbrana pred komisijom.</p></li>
+        </ol>
+      </div>
+
+      <!-- Šta ćeš naučiti -->
+      <div class="band skills-band">
+        <div class="container block skills">
+          <div class="skills-text">
+            <span class="eyebrow">Vještine</span>
+            <h2>Šta ćeš naučiti</h2>
+            <p>Kombinacija tehničkih i poslovnih znanja – upravo ono što poslodavci danas traže. Svaki program ima jak informatički dio, pa se digitalne vještine uče bez obzira na smjer.</p>
+            <a href="#/studij" class="btn">Uporedi programe</a>
+          </div>
+          <div class="skill-cloud" aria-label="Primjeri vještina">
+            <span class="sk it">HTML i CSS</span><span class="sk it">JavaScript</span><span class="sk it">Baze podataka</span>
+            <span class="sk it">Mreže</span><span class="sk biz">Marketing</span><span class="sk it">Programiranje</span>
+            <span class="sk biz">Menadžment</span><span class="sk com">Odnosi s javnošću</span><span class="sk it">Web dizajn</span>
+            <span class="sk biz">Računovodstvo</span><span class="sk com">Digitalni mediji</span><span class="sk biz">Preduzetništvo</span>
+            <span class="sk it">Informacioni sistemi</span><span class="sk com">Prezentacijske vještine</span><span class="sk biz">E-poslovanje</span>
+            <span class="sk com">Engleski jezik</span><span class="sk it">Sigurnost podataka</span>
+          </div>
+        </div>
+      </div>
+
       <!-- Novosti -->
       <div class="container block">
         <div class="block-head">
@@ -168,13 +223,56 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
         <div class="grid grid-3" id="homeNews"></div>
       </div>
 
+
+      <!-- Studentski život -->
+      <div class="container block">
+        <div class="block-head">
+          <div>
+            <span class="eyebrow">Studentski život</span>
+            <h2>Više od predavanja</h2>
+          </div>
+        </div>
+        <div class="life">
+          <article class="life-card big">
+            <div class="life-art"><i data-i="monitor"></i><i data-i="cpu"></i><i data-i="globe"></i></div>
+            <div>
+              <h3>Računarske učionice</h3>
+              <p>Vježbe se rade za računarom – od prve linije koda do gotove web stranice, baze podataka ili prezentacije.</p>
+            </div>
+          </article>
+          <article class="life-card"><span class="life-ico"><i data-i="heart"></i></span><h3>Male grupe</h3><p>Profesor zna tvoje ime, a pitanja su uvijek dobrodošla.</p></article>
+          <article class="life-card"><span class="life-ico"><i data-i="target"></i></span><h3>Projekti</h3><p>Zadaci po uzoru na stvarne poslove: kampanje, aplikacije, analize.</p></article>
+          <article class="life-card"><span class="life-ico"><i data-i="gamepad"></i></span><h3>Učenje kroz igru</h3><p>Student Fun Zone: bingo, kviz i interaktivne vježbe na stranici.</p></article>
+          <article class="life-card"><span class="life-ico"><i data-i="map-pin"></i></span><h3>Centar Tuzle</h3><p>Akademija je u ulici Kulina bana – lako dostupna iz cijelog grada.</p></article>
+        </div>
+      </div>
+
+      <!-- Poziv na upis -->
+      <div class="container">
+        <div class="cta">
+          <div class="cta-text">
+            <h2>Spreman za sljedeći korak?</h2>
+            <p>Pogledaj korake upisa ili nam se javi – rado ćemo odgovoriti na sva pitanja.</p>
+          </div>
+          <div class="cta-steps">
+            <span><b>1</b> Izaberi program</span>
+            <span><b>2</b> Pripremi dokumente</span>
+            <span><b>3</b> Prijavi se</span>
+          </div>
+          <div class="cta-buttons">
+            <a href="#/upis" class="btn btn-light">Kako se upisati</a>
+            <a href="#/kontakt" class="btn btn-ghost"><i data-i="phone"></i> Kontakt</a>
+          </div>
+        </div>
+      </div>
+
       <!-- Fun Zone traka -->
       <div class="container block">
         <div class="fun-banner">
           <div>
             <span class="eyebrow light">Student Fun Zone</span>
             <h2>Uči kroz igru</h2>
-            <p>Bingo, kviz, whiteboard, vision board, kanban ploča i 3D akvarijum – sve na jednom mjestu, direktno u stranici.</p>
+            <p>Bingo, kviz, whiteboard, vision board, kanban ploča i akvarijum – a kao dodatak i akvarijum u 3D. Sve na jednom mjestu, direktno u stranici.</p>
             <a href="#/fun-zone" class="btn btn-light">Otvori Fun Zone</a>
           </div>
           <div class="fun-icons" id="funIcons"></div>
@@ -392,6 +490,29 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
             <small class="muted">Poruka se otvara u tvom email programu (mailto).</small>
           </form>
         </div>
+
+        <!-- Mapa: lokacija akademije -->
+        <div class="map-block">
+          <div class="block-head">
+            <div>
+              <span class="eyebrow">Naša lokacija</span>
+              <h2>Kako do nas</h2>
+            </div>
+            <a class="link-more" href="https://www.google.com/maps/search/?api=1&query=Kulina+bana+2+75000+Tuzla" target="_blank" rel="noopener">Otvori u Google Maps <i data-i="arrow-right"></i></a>
+          </div>
+          <div class="map-card">
+            <iframe class="map" title="Mapa – IPI Akademija, Kulina bana br. 2, Tuzla"
+              src="https://maps.google.com/maps?q=Kulina%20bana%202%2C%2075000%20Tuzla&z=16&output=embed"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <div class="map-info">
+              <i data-i="map-pin"></i>
+              <div>
+                <b>IPI Akademija Tuzla</b>
+                <span>Kulina bana br. 2, 75000 Tuzla</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -428,7 +549,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
       <div class="container-wide">
         <div class="frame-wrap" id="frameWrap">
           <iframe id="funFrame" title="Student Fun Zone"></iframe>
-          <div class="frame-loader" id="frameLoader"><span class="spinner"></span>Učitavam…</div>
+          <div class="frame-loader" id="frameLoader"><span class="loader-logo"><img src="img/logo-192.png" alt=""><span class="spinner"></span></span>Učitavam…</div>
         </div>
       </div>
     </section>
@@ -440,11 +561,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
     <div class="container footer-grid">
       <div>
         <a href="#/pocetna" class="brand brand-footer">
-          <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
-            <rect width="48" height="48" rx="12" fill="#ffffff"/>
-            <rect x="8" y="34" width="32" height="4" rx="2" fill="#3498db"/>
-            <text x="24" y="29" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" fill="#0f2740">IPI</text>
-          </svg>
+          <img class="logo" src="img/logo-192.png" alt="Logo IPI Akademije">
           <span class="brand-text"><b>IPI Akademija</b><small>Tuzla</small></span>
         </a>
         <p>Odluči se za kvalitet – biraj studij po mjeri poslodavca.</p>
@@ -464,7 +581,8 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
         <a href="#/fun-zone/whiteboard">Whiteboard</a>
         <a href="#/fun-zone/visionboard">Vision Board</a>
         <a href="#/fun-zone/kanban">Kanban ploča</a>
-        <a href="#/fun-zone/akvarijum">3D Akvarijum</a>
+        <a href="#/fun-zone/akvarijum">Akvarijum</a>
+        <a href="#/fun-zone/akvarijum3d">3D Akvarijum (bonus)</a>
       </div>
       <div>
         <h4>Kontakt</h4>
@@ -475,7 +593,7 @@ student.<span class="f">postaniStrucnjak</span>(); <span class="c">// sretno!</s
     </div>
     <div class="footer-bottom">
       <div class="container">
-        © 2026 IPI Akademija Tuzla · Web programiranje 2026 – studentski projekat
+        © 2026 IPI Akademija Tuzla · Web programiranje 2025 – studentski projekat
       </div>
     </div>
   </footer>

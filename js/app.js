@@ -58,8 +58,10 @@ const FUN = [
     desc: "Plutena ploča za bilješke, slike i citate koje možeš razmjestiti." },
   { id: "kanban", name: "Kanban ploča", icon: "columns", src: "fun-zone/kanban/kanban.html", color: "#d5f5e3", group: "Vježba",
     desc: "Organizuj zadatke kroz kolone To Do, In Progress i Done." },
-  { id: "akvarijum", name: "3D Akvarijum", icon: "fish", src: "fun-zone/akvarijum/akvarijum.html", color: "#d1f2eb", group: "Vježba",
-    desc: "Napravi svoj akvarijum u 3D: oblik, LED lampa, ribe, biljke i hrana." }
+  { id: "akvarijum", name: "Akvarijum", icon: "fish", src: "fun-zone/akvarijum/akvarijum.html", color: "#d1f2eb", group: "Vježba",
+    desc: "Ribe po zonama staništa, biljke, dekor i pijesak – hrani ih i brini o njima." },
+  { id: "akvarijum3d", name: "3D Akvarijum", icon: "cube", src: "fun-zone/akvarijum3d/akvarijum3d.html", color: "#dfe6fd", group: "Bonus",
+    desc: "Dodatak: isti akvarijum u 3D – šest oblika, LED lampa, polica sa hranom i kamera." }
 ];
 
 const MONTHS = ["januar", "februar", "mart", "april", "maj", "juni", "juli", "august", "septembar", "oktobar", "novembar", "decembar"];
@@ -106,9 +108,10 @@ function newsCard(n) {
 }
 
 function appCard(a) {
-  return '<a class="card app-card" href="#/fun-zone/' + a.id + '">' +
+  // bonus (3D akvarijum) je široka kartica preko cijelog reda, pa je raspored simetričan (3 + 3 + 1 široka)
+  return '<a class="card app-card' + (a.group === "Bonus" ? " wide" : "") + '" href="#/fun-zone/' + a.id + '">' +
     '<div class="app-top" style="background:' + a.color + '">' + ikona(a.icon) + "</div>" +
-    '<div class="app-body"><span class="tag">' + a.group + "</span><h3>" + a.name + "</h3><p>" + a.desc +
+    '<div class="app-body"><span class="tag' + (a.group === "Bonus" ? " bonus" : "") + '">' + a.group + "</span><h3>" + a.name + "</h3><p>" + a.desc +
     '</p><span class="open">Otvori ' + ikona("arrow-right") + "</span></div></a>";
 }
 
@@ -118,7 +121,9 @@ function renderContent() {
   $("#aboutFeatures").innerHTML = FEATURES.map(featureCard).join("");
   $("#homeNews").innerHTML = NEWS.slice(0, 3).map(newsCard).join("");
   $("#funGrid").innerHTML = FUN.map(appCard).join("");
-  $("#funIcons").innerHTML = FUN.map((a) => '<a href="#/fun-zone/' + a.id + '">' + ikona(a.icon) + a.name + "</a>").join("");
+  $("#funIcons").innerHTML = FUN.map((a) => a.group === "Bonus"
+    ? '<a class="wide" href="#/fun-zone/' + a.id + '">' + ikona(a.icon) + "<span><b>" + a.name + "</b><small>Dodatak projektu – akvarijum u 3D</small></span><em>bonus</em></a>"
+    : '<a href="#/fun-zone/' + a.id + '">' + ikona(a.icon) + a.name + "</a>").join("");
   $("#appSelect").innerHTML = FUN.map((a) => '<option value="' + a.id + '">' + a.name + "</option>").join("");
   renderPrograms("sve");
   renderNews("");
@@ -230,16 +235,82 @@ function openApp(id) {
   if (currentApp !== id) {
     currentApp = id;
     loader.classList.remove("hidden");
+    resetFit();
     frame.src = app.src;
     frame.title = app.name;
+  } else {
+    // vraćamo se na već otvorenu aplikaciju – okvir je možda promijenio veličinu
+    requestAnimationFrame(() => { resetFit(true); askMeasure(); });
   }
 }
 
-frame.addEventListener("load", () => loader.classList.add("hidden"));
+frame.addEventListener("load", () => {
+  loader.classList.add("hidden");
+  sendTheme();
+});
 
-// Fun Zone stranica javi kad se ucita (embed.js)
+// ====== UMANJIVANJE APLIKACIJE DA STANE U OKVIR (bez skrolanja) ======
+// Aplikacija javi visinu svog sadržaja (embed.js). Ako je viša od okvira,
+// iframe dobije veću "virtuelnu" veličinu i umanji se sa transform: scale(),
+// pa se sve vidi odjednom. Klikovi i povlačenje i dalje rade normalno.
+const FIT_MIN = 0.55;
+const fit = { s: 1, lo: FIT_MIN, hi: 1, tries: 0 };
+
+function wrapSize() {
+  const w = $("#frameWrap");
+  return { W: w.clientWidth, H: w.clientHeight };
+}
+
+function applyScale(s) {
+  const { W, H } = wrapSize();
+  fit.s = s;
+  frame.style.width = W / s + "px";
+  frame.style.height = H / s + "px";
+  frame.style.transform = s < 0.999 ? "scale(" + s + ")" : "none";
+}
+
+function resetFit(keepScale) {
+  fit.tries = 0;
+  fit.lo = FIT_MIN;
+  fit.hi = 1;
+  applyScale(keepScale ? fit.s : 1);
+}
+
+function askMeasure() {
+  if (frame.contentWindow) frame.contentWindow.postMessage({ type: "ipi-measure" }, "*");
+}
+
+// Traži najveće umanjenje pri kojem sve stane (polovljenje intervala, kao binarna pretraga):
+// kad se iframe umanji, stranica dobije širi prostor, pa joj se i visina malo promijeni.
+function onAppSize(h) {
+  const { W, H } = wrapSize();
+  if (!W || !H || !h) return;
+  if (W < 720) { applyScale(1); return; }          // na mobitelu je skrolanje prirodnije
+  const fits = h * fit.s <= H + 4;
+  if (fits) fit.lo = Math.max(fit.lo, fit.s); else fit.hi = Math.min(fit.hi, fit.s);
+  if (fits && (fit.s >= 0.999 || h * fit.s >= H * 0.94)) return;   // stane i dobro popunjava okvir
+  if (fit.tries++ > 14 || fit.hi - fit.lo < 0.01) {
+    if (!fits) applyScale(fit.lo);
+    return;
+  }
+  let s = Math.min(fit.hi, Math.max(fit.lo, H / h - 0.004));
+  if (Math.abs(s - fit.s) < 0.004) s = (fit.lo + fit.hi) / 2;
+  applyScale(s);
+}
+
+let fitResizeTimer = null;
+window.addEventListener("resize", () => {
+  if (!currentApp) return;
+  clearTimeout(fitResizeTimer);
+  fitResizeTimer = setTimeout(() => { resetFit(); askMeasure(); }, 120);
+});
+document.addEventListener("fullscreenchange", () => setTimeout(() => { resetFit(); askMeasure(); }, 150));
+
+// Poruke od Fun Zone stranica (embed.js)
 window.addEventListener("message", (e) => {
-  if (e.data && e.data.type === "ipi-loaded") loader.classList.add("hidden");
+  const d = e.data || {};
+  if (d.type === "ipi-loaded") { loader.classList.add("hidden"); sendTheme(); }
+  if (d.type === "ipi-size" && e.source === frame.contentWindow) onAppSize(d.h);
 });
 
 $("#appSelect").addEventListener("change", (e) => {
@@ -369,3 +440,27 @@ renderContent();
 window.addEventListener("hashchange", route);
 if (!location.hash) history.replaceState(null, "", "#/pocetna");
 route();
+
+// ====== SVIJETLA / TAMNA TEMA ======
+// Tema se pamti u localStorage i šalje se otvorenoj Fun Zone aplikaciji.
+function currentTheme() {
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+}
+
+function sendTheme() {
+  if (frame.contentWindow) frame.contentWindow.postMessage({ type: "ipi-theme", theme: currentTheme() }, "*");
+}
+
+function setTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  try { localStorage.setItem("ipi_tema", t); } catch (e) { /* bez localStorage */ }
+  $("#themeBtn").title = t === "dark" ? "Svijetla tema" : "Tamna tema";
+  sendTheme();
+}
+
+$("#themeBtn").addEventListener("click", () => {
+  document.documentElement.classList.add("theme-anim");
+  setTheme(currentTheme() === "dark" ? "light" : "dark");
+  setTimeout(() => document.documentElement.classList.remove("theme-anim"), 450);
+});
+$("#themeBtn").title = currentTheme() === "dark" ? "Svijetla tema" : "Tamna tema";
