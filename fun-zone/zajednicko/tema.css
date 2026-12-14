@@ -20,6 +20,65 @@
     --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08);
     --shadow-md: 0 6px 18px rgba(16, 24, 40, 0.10);
     --shadow-lg: 0 18px 40px rgba(16, 24, 40, 0.22);
+    /* dodatne nijanse (mijenjaju se u tamnoj temi) */
+    --surface-2: #f4f7fb;
+    --surface-3: #e3eef6;
+    --hover-tint: #e2f0fa;
+    --border-strong: #ccd5e0;
+    --border-blue: #9fd0ef;
+    --danger-border: #f5c6c0;
+    --tint-blue: #eaf4fc;
+    --tint-green: #e8f8ef;
+    --tint-red: #fdecea;
+    --tint-red-2: #f5bdb7;
+    --tint-yellow: #fff8e1;
+    --tint-indigo: #e8ecfd;
+    --indigo-text: #3949ab;
+    --glow-1: #dfe9f5;
+    --glow-2: #e6eef0;
+}
+
+/* ====== TAMNA TEMA (preuzima se od stranice IPI Akademije) ====== */
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0c1622;
+    --surface: #142131;
+    --surface-2: #1a2a3d;
+    --surface-3: #22354b;
+    --hover-tint: #23405c;
+    --text: #e2eaf3;
+    --muted: #93a5ba;
+    --border: #243649;
+    --border-strong: #31475f;
+    --border-blue: #2f6a96;
+    --danger-border: #6b2f2a;
+    --primary: #3d9be0;
+    --primary-dark: #2a86cc;
+    --navy: #08111c;
+    --tint-blue: #16324b;
+    --tint-green: #15362a;
+    --tint-red: #3d1c1c;
+    --tint-red-2: #5a2626;
+    --tint-yellow: #3a3017;
+    --tint-indigo: #1f2550;
+    --indigo-text: #aab4ff;
+    --glow-1: #13253a;
+    --glow-2: #10202c;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+    background-color: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border-strong);
+}
+
+html[data-theme="dark"] .modal {
+    background: rgba(0, 0, 0, 0.6);
 }
 
 /* Unutar okvira: bez vlastitog podnožja, manje praznog prostora na vrhu */
@@ -30,6 +89,21 @@
 .embedded body {
     padding-top: 6px !important;
     min-height: 0 !important;
+}
+
+/* Pozadina ide na <html> i prati visinu prozora, pa se ne ponavlja
+   na pola stranice kad je sadržaj kratak (ranije se vidio "šav"). */
+html.embedded {
+    min-height: 100%;
+    background-color: var(--bg);
+    background-image: radial-gradient(circle at 0% 0%, var(--glow-1) 0, transparent 40%),
+                      radial-gradient(circle at 100% 100%, var(--glow-2) 0, transparent 40%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+html.embedded body:not(.sketch) {
+    background: transparent !important;
 }
 
 .embedded h1 {
@@ -76,4 +150,12 @@ h1 .ico {
     vertical-align: -0.12em;
     color: var(--primary);
     stroke-width: 2.2;
+}
+
+/* Logo akademije u podnožju (vidi se kad se stranica otvori van okvira, npr. pri štampi) */
+footer .foot-logo {
+    display: block;
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 6px;
 }

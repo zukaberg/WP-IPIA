@@ -1,0 +1,527 @@
+/* ======================================================================
+   KONTROLNA PLOČA AKVARIJUMA (2D i 3D)
+   Sekcije sa naslovima: boje vode kao kružići, prekidači za prikaz,
+   velika dugmad za akcije i okrugle ikone za snimanje i dijeljenje.
+   ====================================================================== */
+
+.deck {
+    width: min(1500px, 96vw);
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+/* ploča ima dva reda: gore podešavanja, dolje akcije – svaki red popuni cijelu širinu */
+.deck-line {
+    display: grid;
+    /* iste tri kolone u oba reda = sekcije su poravnate jedna ispod druge */
+    grid-template-columns: var(--deck-cols, minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr));
+    align-items: stretch;
+}
+
+.deck-line + .deck-line {
+    border-top: 1px solid var(--border);
+}
+
+.deck-sec {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 18px 12px;
+    border-right: 1px solid var(--border);
+    min-width: 0;
+}
+
+.deck-sec:last-child {
+    border-right: none;
+}
+
+.deck-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.deck-label .ico {
+    width: 13px;
+    height: 13px;
+}
+
+.deck-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ---- Boje vode: kružići ---- */
+.swatches {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.deck .sw {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid var(--surface);
+    background: var(--c);
+    box-shadow: 0 0 0 1px var(--border-strong), inset 0 -6px 10px rgba(0, 0, 0, 0.25), inset 0 4px 6px rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.deck .sw:hover {
+    background: var(--c);
+    transform: scale(1.12);
+}
+
+.deck .sw.active {
+    box-shadow: 0 0 0 2px var(--primary), inset 0 -6px 10px rgba(0, 0, 0, 0.25), inset 0 4px 6px rgba(255, 255, 255, 0.35);
+}
+
+/* vlastita boja: kružić u duginim bojama sa skrivenim <input type="color"> */
+.sw-custom {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: conic-gradient(#e74c3c, #f1c40f, #2ecc71, #1abc9c, #3498db, #9b59b6, #e74c3c);
+    box-shadow: 0 0 0 1px var(--border-strong);
+    border: 2px solid var(--surface);
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.sw-custom:hover {
+    transform: scale(1.12);
+}
+
+.sw-custom.active {
+    box-shadow: 0 0 0 2px var(--primary);
+}
+
+.sw-custom input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+}
+
+.water-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    min-width: 92px;
+}
+
+/* ---- Segmentirani izbor (pozadina, veličina...) ---- */
+.seg {
+    display: inline-flex;
+    padding: 3px;
+    gap: 2px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+}
+
+.deck .seg button {
+    padding: 5px 11px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+.deck .seg button:hover {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.deck .seg button.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+}
+
+/* izbornici u ploči */
+.deck select {
+    height: 32px;
+    padding: 0 28px 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    background-color: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.deck select:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+.deck input[type="range"] {
+    width: 110px;
+    accent-color: #f1c40f;
+}
+
+.deck .small-val {
+    min-width: 34px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+/* ---- Prekidači (uklj./isklj.) ---- */
+.deck button.toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+.deck button.toggle:hover {
+    background: var(--surface-3);
+}
+
+.deck button.toggle .ico {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    color: var(--muted);
+}
+
+/* staza i kružić prekidača */
+.deck button.toggle::after {
+    content: "";
+    width: 30px;
+    height: 17px;
+    margin-left: 2px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 8.5px 50%, #fff 0 6px, transparent 6.5px), var(--border-strong);
+    transition: background 0.2s;
+}
+
+.deck button.toggle.on {
+    border-color: rgba(22, 160, 133, 0.45);
+    background: rgba(22, 160, 133, 0.1);
+}
+
+.deck button.toggle.on .ico {
+    color: #16a085;
+}
+
+.deck button.toggle.on::after {
+    background: radial-gradient(circle at 21.5px 50%, #fff 0 6px, transparent 6.5px), #16a085;
+}
+
+/* ---- Akcije: pločice sa ikonom ---- */
+.deck .tile {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 74px;
+    padding: 8px 10px 7px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: var(--tile-bg, var(--tint-blue));
+    color: var(--tile-fg, var(--primary-dark));
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: none;
+    transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+html[data-theme="dark"] .deck .tile {
+    color: var(--tile-fg-dark, #8cc8f4);
+}
+
+.deck .tile .ico {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+}
+
+.deck .tile:hover {
+    background: var(--tile-bg, var(--tint-blue));
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    border-color: currentColor;
+}
+
+.deck .tile.feed  { --tile-bg: #fff1e0; --tile-fg: #c0651a; --tile-fg-dark: #ffb877; }
+.deck .tile.clean { --tile-bg: #e3f4fc; --tile-fg: #1a7fb0; --tile-fg-dark: #86cdf2; }
+.deck .tile.dice  { --tile-bg: #f1e8fb; --tile-fg: #7d3c98; --tile-fg-dark: #d2a8ec; }
+.deck .tile.pause { --tile-bg: #eceff3; --tile-fg: #4a5d70; --tile-fg-dark: #c3cfdb; }
+
+html[data-theme="dark"] .deck .tile.feed  { --tile-bg: #3a2814; }
+html[data-theme="dark"] .deck .tile.clean { --tile-bg: #123349; }
+html[data-theme="dark"] .deck .tile.dice  { --tile-bg: #2c1f3d; }
+html[data-theme="dark"] .deck .tile.pause { --tile-bg: #22303e; }
+
+.deck .tile.pause.on {
+    --tile-bg: #fdecc8;
+    --tile-fg: #a66300;
+}
+
+/* ---- Snimanje i dijeljenje: okrugle ikone ---- */
+.deck .icon-btn {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--text);
+    box-shadow: none;
+}
+
+.deck .icon-btn .ico {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+
+.deck .icon-btn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.deck .icon-btn.danger {
+    color: var(--danger);
+}
+
+.deck .icon-btn.danger:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+}
+
+/* oblačić sa nazivom dugmeta */
+.deck .icon-btn::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-4px);
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s, transform 0.15s;
+    z-index: 50;
+}
+
+.deck .icon-btn:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.deck { overflow: visible; }
+
+/* skriveni izvorni izbornici (logika ih i dalje koristi) */
+.deck .src {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .deck-line {
+        grid-template-columns: 1fr;
+    }
+
+    .deck-sec {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        flex-basis: 100%;
+    }
+}
+
+/* izbornici u ploči ne smiju biti preširoki, da sve stane u jedan red */
+.deck .deck-row select {
+    max-width: 150px;
+}
+
+/* širina kolona po stranici: šira kolona tamo gdje ima više kontrola */
+.deck.d3 { --deck-cols: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); }
+.deck.d2 { --deck-cols: minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 1.45fr); }
+
+.deck .deck-row {
+    flex-wrap: nowrap;
+}
+
+.deck .swatches {
+    flex-wrap: nowrap;
+}
+
+@media (max-width: 900px) {
+    .deck .deck-row,
+    .deck .swatches {
+        flex-wrap: wrap;
+    }
+}
+
+/* ======================================================================
+   DODACI ZA WHITEBOARD, VISION BOARD I KANBAN
+   ====================================================================== */
+.deck.wb { --deck-cols: minmax(0, 1.25fr) minmax(0, 0.9fr) minmax(0, 1.35fr) minmax(0, 0.8fr); }
+.deck.vb { --deck-cols: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); }
+.deck.kb { --deck-cols: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); }
+
+/* alat (marker / spužva): odabrani je istaknut */
+.deck .tile.tool       { --tile-bg: var(--surface-2); --tile-fg: var(--muted); --tile-fg-dark: #a9b8c8; border-color: var(--border); }
+.deck .tile.tool.on    { --tile-bg: #e3f4fc; --tile-fg: #1a7fb0; --tile-fg-dark: #86cdf2; border-color: currentColor; }
+html[data-theme="dark"] .deck .tile.tool.on { --tile-bg: #123349; }
+.deck .tile.t-note     { --tile-bg: #fff6c7; --tile-fg: #a07800; --tile-fg-dark: #ffd966; }
+html[data-theme="dark"] .deck .tile.t-note { --tile-bg: #3a3214; }
+.deck .tile.t-img      { --tile-bg: #e3f4fc; --tile-fg: #1a7fb0; --tile-fg-dark: #86cdf2; }
+html[data-theme="dark"] .deck .tile.t-img { --tile-bg: #123349; }
+.deck .tile.t-quote    { --tile-bg: #f1e8fb; --tile-fg: #7d3c98; --tile-fg-dark: #d2a8ec; }
+html[data-theme="dark"] .deck .tile.t-quote { --tile-bg: #2c1f3d; }
+.deck .tile.add        { --tile-bg: #e6f7ee; --tile-fg: #1e8449; --tile-fg-dark: #7fdca4; }
+html[data-theme="dark"] .deck .tile.add { --tile-bg: #15362a; }
+
+/* debljina četke: kružić koji pokazuje veličinu i boju */
+.brush-dot {
+    flex: 0 0 auto;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #000;
+    box-shadow: 0 0 0 1px var(--border-strong);
+    transition: width 0.1s, height 0.1s;
+}
+
+.deck input#brushSize {
+    accent-color: var(--primary);
+}
+
+/* brojači (zadaci, elementi na ploči) */
+.deck-stat {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.deck-stat b {
+    font-size: 16px;
+    color: var(--text);
+}
+
+.deck-stat.todo b { color: #e74c3c; }
+.deck-stat.prog b { color: var(--primary); }
+.deck-stat.done b { color: var(--success); }
+
+.deck .seg button .ico {
+    width: 14px;
+    height: 14px;
+    margin: 0 4px 0 0;
+}
+
+/* širina ploče prati sadržaj stranice */
+.deck.wb { width: min(1180px, 96vw); }
+.deck.vb { width: min(1300px, 96vw); }
+.deck.kb { width: min(1300px, 96vw); margin-left: auto; margin-right: auto; }
+
+/* Kanban "ručno nacrtano": ploča izgleda kao papir i u tamnoj temi */
+body.sketch .deck {
+    --surface: #fffef8;
+    --surface-2: #ffffff;
+    --surface-3: #fff8c4;
+    --text: #2c3e50;
+    --muted: #5d6d7e;
+    --border: rgba(44, 62, 80, 0.35);
+    --border-strong: #2c3e50;
+    background: #fffef8;
+    border: 2px solid #2c3e50;
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    box-shadow: 3px 4px 0 rgba(44, 62, 80, 0.2);
+    font-family: var(--hand);
+    color-scheme: light;
+}
+
+body.sketch .deck .deck-label {
+    font-family: var(--hand);
+    font-size: 15px;
+    letter-spacing: 0.3px;
+    text-transform: none;
+}
+
+body.sketch .deck button,
+body.sketch .deck .deck-stat {
+    font-family: var(--hand);
+    font-size: 15px;
+}
+
+body.sketch .deck .tile,
+body.sketch .deck .icon-btn,
+body.sketch .deck .deck-stat,
+body.sketch .deck .seg {
+    border: 1.5px solid #2c3e50;
+    border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+}
+
+body.sketch .deck .tile {
+    --tile-fg-dark: #1e8449;
+}
+
+body.sketch .deck .tile.add {
+    background: #e6f7ee !important;
+    color: #1e8449 !important;
+}
+
+/* razmak između kontrolne ploče i sadržaja ispod nje */
+.deck.vb,
+.deck.kb {
+    margin-bottom: 16px;
+}
