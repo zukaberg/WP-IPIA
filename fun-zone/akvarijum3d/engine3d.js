@@ -292,7 +292,8 @@ function setupView(W, H) {
   view.F = H * 1.3;
   const span = Math.max(geo.width, geo.depthZ * 0.9);
   const tall = geo.topY + 52;
-  const baseDist = Math.max((span * view.F) / (0.62 * W), (tall * view.F) / (0.78 * H));
+  // akvarijum popuni veći dio scene (ranije je bio sitan u sredini sobe)
+  const baseDist = Math.max((span * view.F) / (0.8 * W), (tall * view.F) / (0.9 * H));
   let tx = 0, ty = geo.topY * 0.42 - 9, tz = 0, d = baseDist / cam.zoom;
 
   // kamera prati odabranu ribu
@@ -302,6 +303,11 @@ function setupView(W, H) {
   } else cam.follow = null;
 
   // glatko pomjeranje kamere
+  // zastita: ako je kamera ikad dobila neispravnu vrijednost, postavi je ispocetka
+  if (![camTarget.x, camTarget.y, camTarget.z, camTarget.d].every(Number.isFinite) || !Number.isFinite(d)) {
+    camTarget.snap = true;
+    if (!Number.isFinite(d)) d = 300;
+  }
   const k = camTarget.snap ? 1 : 0.12;
   camTarget.snap = false;
   camTarget.x += (tx - camTarget.x) * k;
@@ -373,6 +379,19 @@ function drawRoom(ctx, light) {
     ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
   }
+
+  // atmosfera: topao snop svjetla iza akvarijuma i tamniji rubovi slike (vinjeta)
+  const cc = project(0, geo.topY * 0.5, geo.bounds.minZ - 40);
+  const spot = ctx.createRadialGradient(cc.x, cc.y, 0, cc.x, cc.y, Math.max(view.W, view.H) * 0.7);
+  spot.addColorStop(0, "rgba(255,244,214,0.20)");
+  spot.addColorStop(1, "rgba(255,244,214,0)");
+  ctx.fillStyle = spot;
+  ctx.fillRect(0, 0, view.W, view.H);
+  const vg = ctx.createRadialGradient(view.W / 2, view.H * 0.5, Math.min(view.W, view.H) * 0.35, view.W / 2, view.H * 0.5, Math.max(view.W, view.H) * 0.75);
+  vg.addColorStop(0, "rgba(10,14,24,0)");
+  vg.addColorStop(1, "rgba(10,14,24,0.38)");
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, view.W, view.H);
 }
 
 const CABINET_Y = -44;
@@ -739,10 +758,29 @@ function renderScene(ctx, W, H, opts) {
     const q = project(f.x, f.y, f.z);
     list.push({ d: q.depth, food: f, q });
   });
+  inks.forEach((k) => {
+    const q = project(k.x, k.y, k.z);
+    list.push({ d: q.depth, ink: k, q });
+  });
   list.sort((a, b) => b.d - a.d);
 
   const glowing = [];
   list.forEach((e) => {
+    if (e.ink) {
+      // oblak tinte: tamna mrlja koja se siri i blijedi
+      const k = e.ink;
+      const rr = Math.max(2, k.r * e.q.s);
+      const a = 0.85 * Math.min(1, k.t * 4) * Math.max(0, 1 - k.t / k.life);
+      const g = ctx.createRadialGradient(e.q.x, e.q.y, 0, e.q.x, e.q.y, rr);
+      g.addColorStop(0, "rgba(28,18,40," + a.toFixed(3) + ")");
+      g.addColorStop(0.6, "rgba(40,26,58," + (a * 0.6).toFixed(3) + ")");
+      g.addColorStop(1, "rgba(40,26,58,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(e.q.x, e.q.y, rr, 0, Math.PI * 2);
+      ctx.fill();
+      return;
+    }
     if (e.bubble) {
       const r = Math.max(0.8, e.bubble.r * e.q.s);
       ctx.beginPath();

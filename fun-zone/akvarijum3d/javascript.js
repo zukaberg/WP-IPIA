@@ -71,6 +71,7 @@ let simTime = 0;
 let foods = [];
 let bubbles = [];
 let effects = [];
+let inks = [];            // oblaci tinte hobotnice
 let lastHits = [];
 let netMode = false;
 const rt = new Map();
@@ -407,6 +408,7 @@ function removeItem(id, silent) {
 function clearAll() {
   state.items.slice().forEach((i) => removeItem(i.id, true));
   foods = [];
+  inks = [];
   state.cleanliness = 100;
 }
 
@@ -436,12 +438,16 @@ function selectItem(id) {
   ["selNameRow"].forEach((i) => (document.getElementById(i).style.display = isFish ? "flex" : "none"));
   ["selHungerRow", "selHealthRow"].forEach((i) => (document.getElementById(i).style.display = isFish ? "grid" : "none"));
   document.getElementById("followBtn").style.display = isFish ? "" : "none";
+  document.getElementById("inkBtn").style.display = INK_CREATURES.includes(item.type) && !item.dead ? "" : "none";
   selName.value = isFish ? item.name : "";
   let fact = def.fact;
   if (isFish && AGGRESSION[item.type]) fact += " Napada: " + AGGRESSION[item.type].map(speciesLower).join(", ") + ".";
+  if (INK_CREATURES.includes(item.type)) fact += " Kad se uplaši, pusti oblak tinte i pobjegne.";
   if (!isFish) {
     if (item.type === "aerator") fact = "Upuhuje zrak i stvara mlaz mjehurića (+" + def.oxygen + " kiseonika).";
     else if (item.type === "skrinja") fact = "Povremeno se otvori i pusti oblak mjehurića. Unutra je blago!";
+    else if (item.type === "sundjer") fact = "Sunđer je životinja koja filtrira vodu – voda se sporije prlja.";
+    else if (item.type === "brod") fact = "Stara olupina na dnu – ribe se rado skrivaju oko nje.";
     else if (def.cat === "biljka") fact = "Biljke proizvode kiseonik (+" + def.oxygen + "). Više kiseonika daju uz jako svjetlo, a najviše uz ljubičastu lampu.";
     else fact = "Ukrasni element na pijesku. Dupli klik ga okreće.";
   }
@@ -502,6 +508,7 @@ document.querySelectorAll(".sel-buttons button").forEach((btn) => {
     const act = btn.dataset.act;
     if (act === "delete") return removeItem(item.id);
     if (act === "flip") return flipItem(item);
+    if (act === "ink") return releaseInk(item, "button");
     if (act === "follow") {
       cam.follow = cam.follow === item.id ? null : item.id;
       toast(cam.follow ? "Kamera prati ribu " + item.name : "Kamera više ne prati ribu", 1600);
@@ -587,6 +594,8 @@ canvas.addEventListener("pointermove", (e) => {
     if (drag.id) {
       trash.classList.add("active");
       rt.get(drag.id).dragging = true;
+      const grabbed = findItem(drag.id);
+      if (grabbed && INK_CREATURES.includes(grabbed.type)) releaseInk(grabbed, "grab");
     }
   }
   if (drag.id) {
@@ -744,6 +753,8 @@ function die(item) {
     fight: by
       ? (by.type === "skalara" && item.type === "neonka"
           ? "ulovila ju je skalara " + by.name
+          : by.type === "hobotnica"
+          ? "ulovila ga je hobotnica " + by.name
           : "stradala je u borbi, napala ju je riba " + by.name + " (" + speciesLower(by.type) + ")")
       : "stradala je u borbi"
   };
@@ -781,12 +792,13 @@ function startFight(att, tgt) {
   if (att.type === tgt.type) msg = "" + att.name + " i " + tgt.name + " (" + speciesLower(att.type) + ") se tuku!";
   else if (att.type === "skalara") msg = "Skalara " + att.name + " lovi neonku " + tgt.name + "!";
   else if (att.type === "borac") msg = "Borac " + att.name + " grize peraje gupiju " + tgt.name + "!";
+  else if (att.type === "hobotnica") msg = "Hobotnica " + att.name + " lovi raka " + tgt.name + "!";
   else msg = "" + att.name + " napada " + tgt.name + "!";
   toast(msg, 2600);
 }
 
 function hit(att, tgt) {
-  const predator = att.type === "skalara" && tgt.type === "neonka";
+  const predator = (att.type === "skalara" && tgt.type === "neonka") || att.type === "hobotnica";
   damage(tgt, predator ? rand(18, 28) : rand(10, 17), "fight", att);
   popEffect((att.x + tgt.x) / 2, (att.y + tgt.y) / 2 + 2, (att.z + tgt.z) / 2, "zap", predator ? "#c0392b" : "#e67e22");
   for (let i = 0; i < 3; i++) spawnBubble(tgt.x, tgt.y, tgt.z, rand(0.3, 0.6));
@@ -866,6 +878,13 @@ function updateFish(dt) {
       if (best) startFight(item, best);
     }
 
+    // ---- hobotnica: tinta kad se uplaši ----
+    r.inkCd = Math.max(0, (r.inkCd || 0) - dt);
+    if (INK_CREATURES.includes(item.type) && r.inkCd <= 0) {
+      const scary = aliveFish().some((o) => o !== item && AGGRESSION[o.type] && !(AGGRESSION[item.type] || []).includes(o.type) && dist3(o, item) < 14);
+      if ((scary && Math.random() < dt * 0.8) || Math.random() < dt * 0.012) releaseInk(item, scary ? "scared" : "random");
+    }
+
     // ---- kuda plivati ----
     let tx = r.tx, ty = r.ty, tz = r.tz, mul = 1, food = null;
     if (r.attack) {
@@ -907,6 +926,13 @@ function updateFish(dt) {
       } else if (oxygen < 25) {
         ty = Math.max(ty, geo.waterY - span * 0.1);   // gusi se – trazi zrak na povrsini
       }
+    }
+
+    if (r.dash > 0) {                     // bijeg poslije tinte
+      r.dash -= dt;
+      tx = r.tx; ty = r.ty; tz = r.tz;
+      mul = 2.8;
+      r.wait = 0;
     }
 
     const ox = item.x, oy = item.y, oz = item.z;
@@ -1022,6 +1048,58 @@ function spawnBubble(x, y, z, r) {
   bubbles.push({ x, y, z, r, vy: 5 + r * 8 + rand(0, 3), ph: Math.random() * 6.28 });
 }
 
+// ======================================================================
+//  TINTA HOBOTNICE (samo u 3D)
+// ======================================================================
+function releaseInk(item, reason) {
+  if (!item || item.dead || !INK_CREATURES.includes(item.type)) return;
+  const r = rt.get(item.id);
+  if (!r || (r.inkCd > 0 && reason !== "button")) return;
+  r.inkCd = 8;
+  const sz = fishSize(item);
+  for (let i = 0; i < 16; i++) {
+    inks.push({
+      x: item.x + rand(-2, 2), y: item.y + rand(-1, sz.h * 0.2), z: item.z + rand(-2, 2),
+      r: rand(2.5, 4), grow: rand(5, 9),
+      vx: rand(-2.5, 2.5), vy: rand(-0.5, 1.8), vz: rand(-2.5, 2.5),
+      t: 0, life: rand(4, 6.5)
+    });
+  }
+  // pobjegne na suprotnu stranu akvarijuma
+  const zr = fishZoneY(item);
+  let best = null, bestD = -1;
+  for (let k = 0; k < 6; k++) {
+    const y = rand(zr[0], zr[1]);
+    const p = randomPointInside(geo, y, sz.w * 0.6);
+    const d = Math.hypot(p.x - item.x, p.z - item.z);
+    if (d > bestD) { bestD = d; best = { x: p.x, y: y, z: p.z }; }
+  }
+  r.tx = best.x; r.ty = best.y; r.tz = best.z;
+  r.dash = 1.6;
+  r.fleeFrom = null;
+  state.cleanliness = clamp(state.cleanliness - 1.5, 0, 100);
+  popEffect(item.x, item.y + sz.h * 0.5, item.z, "droplet", "#2c1f3a");
+  const msgs = {
+    button: item.name + " je pustila oblak tinte!",
+    scared: item.name + " se uplašila – pustila je tintu i pobjegla!",
+    grab: "Uhvatio si hobotnicu " + item.name + " – poprskala te tintom!",
+    random: item.name + " se igra i pušta tintu."
+  };
+  toast(msgs[reason] || msgs.button, 2400);
+}
+
+function updateInks(dt) {
+  for (let i = inks.length - 1; i >= 0; i--) {
+    const k = inks[i];
+    k.t += dt;
+    k.r += k.grow * dt * Math.max(0.15, 1 - k.t / k.life);
+    k.x += k.vx * dt; k.y += k.vy * dt; k.z += k.vz * dt;
+    k.vx *= 0.97; k.vz *= 0.97;
+    k.y = Math.min(k.y, geo.waterY - 1);
+    if (k.t > k.life) inks.splice(i, 1);
+  }
+}
+
 function updateBubbles(dt) {
   for (let i = bubbles.length - 1; i >= 0; i--) {
     const b = bubbles[i];
@@ -1122,7 +1200,8 @@ function simulate(dt) {
   const fish = fishList();
   const alive = fish.filter((f) => !f.dead).length, dead = fish.length - alive;
   const plants = state.items.filter((i) => i.kind === "decor" && DECOR[i.type].cat === "biljka").length;
-  const plantFactor = Math.max(0.35, 1 - plants * 0.08);
+  const sponges = state.items.filter((i) => i.kind === "decor" && DECOR[i.type].filter).length;
+  const plantFactor = Math.max(0.3, 1 - plants * 0.08 - sponges * 0.15);
   const volFactor = 170 / Math.max(40, geo.liters);
   state.cleanliness = clamp(state.cleanliness - dt * (alive * 0.012 * plantFactor * volFactor + dead * 0.15), 0, 100);
 }
@@ -1204,6 +1283,7 @@ function resizeCanvas() {
 }
 
 function loop(time) {
+  requestAnimationFrame(loop);          // sljedeci okvir je zakazan odmah – greska ne moze zaustaviti animaciju
   const dt = Math.min(0.05, (time - lastTime) / 1000);
   lastTime = time;
   if (!paused) {
@@ -1211,6 +1291,7 @@ function loop(time) {
     updateFish(dt);
     updateFood(dt);
     updateBubbles(dt);
+    updateInks(dt);
     updateDecorFall(dt);
     spawners(dt);
     simulate(dt);
@@ -1219,11 +1300,19 @@ function loop(time) {
   }
   if (cam.auto && !drag) cam.yaw += dt * 0.25;
   resizeCanvas();
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  lastHits = renderScene(ctx, cssW, cssH, { ui: true });
+  // Kad je stranica skrivena (npr. korisnik je otisao na drugu stranicu IPI Akademije),
+  // scena ima sirinu 0 – tada ne crtamo nista, inace bi kamera dobila neispravnu udaljenost.
+  if (cssW > 20 && cssH > 20) {
+    try {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      lastHits = renderScene(ctx, cssW, cssH, { ui: true });
+    } catch (err) {
+      console.error("Greška pri crtanju scene:", err);
+      snapCamera();
+    }
+  }
   statsTimer += dt;
   if (statsTimer > 0.5) { statsTimer = 0; updateStatsPanel(); }
-  requestAnimationFrame(loop);
 }
 
 // ======================================================================
@@ -1292,10 +1381,10 @@ const pauseBtn = document.getElementById("pauseBtn");
 
 function applyToggles() {
   zonesBtn.classList.toggle("on", state.zones);
-  zonesBtn.innerHTML = ikona("compass") + (state.zones ? " Zone: uklj." : " Zone: isklj.");
+  zonesBtn.innerHTML = ikona("compass") + " Zone";
   namesBtn.classList.toggle("on", state.names);
   fightBtn.classList.toggle("on", state.fights);
-  fightBtn.innerHTML = state.fights ? ikona("swords") + " Borbe: uklj." : ikona("shield") + " Borbe: isklj.";
+  fightBtn.innerHTML = ikona("swords") + " Borbe";
 }
 zonesBtn.addEventListener("click", () => {
   state.zones = !state.zones;
@@ -1315,7 +1404,7 @@ fightBtn.addEventListener("click", () => {
 pauseBtn.addEventListener("click", () => {
   paused = !paused;
   pauseBtn.classList.toggle("on", paused);
-  pauseBtn.innerHTML = paused ? ikona("play") + " Nastavi" : ikona("pause") + " Pauza";
+  pauseBtn.innerHTML = paused ? ikona("play") + "Nastavi" : ikona("pause") + "Pauza";
 });
 
 document.getElementById("feedBtn").addEventListener("click", feedAll);
@@ -1406,10 +1495,17 @@ function loadState() {
   state.fights = data.fights !== false;
   state.cleanliness = typeof data.cleanliness === "number" ? data.cleanliness : 100;
   if (data.shelf) SHELF.forEach((s) => typeof data.shelf[s.key] === "number" && (state.shelf[s.key] = data.shelf[s.key]));
-  if (data.camera) { cam.yaw = data.camera.yaw; cam.pitch = data.camera.pitch; cam.zoom = data.camera.zoom; state.camera = data.camera; }
+  if (data.camera && [data.camera.yaw, data.camera.pitch, data.camera.zoom].every(Number.isFinite)) {
+    cam.yaw = data.camera.yaw;
+    cam.pitch = clamp(data.camera.pitch, 0.02, 0.95);
+    cam.zoom = clamp(data.camera.zoom, 0.6, 2.4);
+    state.camera = data.camera;
+  }
   geo = buildGeometry(state.shape, state.size);
   data.items.forEach((it) => {
     if (!(it.kind === "fish" ? FISH[it.type] : DECOR[it.type])) return;
+    if (![it.x, it.z].every(Number.isFinite)) { it.x = 0; it.z = 0; }
+    if (it.kind === "fish" && !Number.isFinite(it.y)) it.y = null;
     createItem(it.kind, it.type, it);
   });
   return true;
@@ -1456,7 +1552,7 @@ function summary() {
   const s = computeStats();
   const counts = {};
   aliveFish().forEach((f) => (counts[f.type] = (counts[f.type] || 0) + 1));
-  const fishLines = Object.keys(counts).map((t) => FISH[t].name + " × " + counts[t] + "  (" + ZONE_NAMES[FISH[t].zone].slice(2) + ")");
+  const fishLines = Object.keys(counts).map((t) => FISH[t].name + " × " + counts[t] + "  (" + ZONE_NAMES[FISH[t].zone] + ")");
   const named = aliveFish().map((f) => f.name + " – " + speciesLower(f.type));
   const deadLines = fishList().filter((f) => f.dead).map((f) => f.name + " – " + speciesLower(f.type) + " (" + f.cause + ")");
   const dcounts = {};
@@ -1467,6 +1563,10 @@ function summary() {
 }
 
 // Izvjestaj kao slika (tekst crtamo sami da bi č, ć, đ, š, ž bila ispravna)
+// Logo akademije za izvještaje (učita se jednom iz data URL-a)
+const reportLogo = new Image();
+if (typeof IPI_LOGO !== "undefined") reportLogo.src = IPI_LOGO;
+
 function buildReport(shot) {
   const sum = summary();
   const pad = 60, W = shot.width + pad * 2, headerH = 190;
@@ -1485,6 +1585,15 @@ function buildReport(shot) {
   g.fillStyle = "#ffffff";
   g.font = "bold 56px Segoe UI, Arial, sans-serif";
   g.fillText("Moj 3D akvarijum", pad, 78);
+  if (reportLogo.complete && reportLogo.naturalWidth) {
+    // bijeli krug iza logoa, u desnom uglu zaglavlja
+    const L = 110, lx = W - pad - L, ly = 15;
+    g.fillStyle = "#ffffff";
+    g.beginPath();
+    g.arc(lx + L / 2, ly + L / 2, L / 2 + 4, 0, Math.PI * 2);
+    g.fill();
+    g.drawImage(reportLogo, lx, ly, L, L);
+  }
   g.font = "28px Segoe UI, Arial, sans-serif";
   g.fillText(sum.tank, pad, 118);
   g.fillText("Snimljeno: " + new Date().toLocaleString("bs-BA"), pad, 152);

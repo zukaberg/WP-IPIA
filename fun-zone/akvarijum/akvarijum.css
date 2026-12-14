@@ -1,0 +1,491 @@
+/* ======================================================================
+   INTERAKTIVNI AKVARIJUM (2D) – stil
+   Boje, font i dugmad su iz zajedničke teme (../zajednicko/tema.css)
+   ====================================================================== */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px 24px 10px;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  background-image: radial-gradient(circle at 0% 0%, var(--glow-1) 0, transparent 40%),
+                    radial-gradient(circle at 100% 100%, var(--glow-2) 0, transparent 40%);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  margin: 18px 0 6px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+
+h1::after {
+  content: "Napuni akvarijum ribama, biljkama i dekoracijama – i brini o njima";
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+/* ====== Alatna traka ====== */
+.toolbar {
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px 14px;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  justify-content: center;
+  align-items: center;
+  width: min(1500px, 96vw);
+}
+
+.tool-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tool-group + .tool-group { border-left: 1px solid var(--border); padding-left: 14px; }
+.toolbar label { font-size: 14px; font-weight: 600; color: var(--muted); }
+.toolbar select {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  font-family: inherit;
+  font-size: 13px;
+  background: var(--surface);
+}
+
+input[type="color"] { width: 38px; height: 30px; border: none; background: none; cursor: pointer; padding: 0; }
+
+button {
+  background: var(--primary);
+  color: #fff;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+button:hover { background: var(--primary-dark); }
+button:active { transform: scale(0.96); }
+button.danger { background: var(--danger); }
+button.danger:hover { background: var(--danger-dark); }
+button.toggle { background: #6b8396; }
+button.toggle:hover { background: #55697a; }
+button.toggle.on { background: #16a085; }
+button.toggle.on:hover { background: #12866f; }
+button.small { padding: 6px 10px; font-size: 13px; margin-top: 6px; width: 100%; }
+#helpBtn .ico { margin: 0; }
+
+/* ====== Raspored ====== */
+.layout {
+  display: grid;
+  grid-template-columns: 220px 1fr 260px;
+  gap: 14px;
+  width: min(1500px, 96vw);
+  margin-top: 14px;
+  align-items: start;
+}
+
+.palette, .card {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+}
+
+/* ====== Paleta ====== */
+.palette { padding: 10px; max-height: 640px; display: flex; flex-direction: column; }
+.tabs { display: flex; gap: 4px; }
+.tab { flex: 1; background: var(--surface-3); color: var(--text); font-size: 13px; padding: 8px 4px; }
+.tab:hover { background: var(--hover-tint); }
+.tab.active { background: var(--primary); color: #fff; }
+.tab .ico { margin-right: 2px; }
+.hint { font-size: 12px; color: var(--muted); margin: 8px 2px; }
+.tab-panel { overflow-y: auto; padding-right: 2px; }
+.zone-title {
+  font-size: 12px; font-weight: bold; color: var(--primary);
+  margin: 10px 2px 4px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.zone-title .ico { width: 13px; height: 13px; stroke-width: 2.6; }
+.pal-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 8px; margin-bottom: 4px;
+  border-radius: 10px; background: var(--surface-2);
+  cursor: grab; user-select: none;
+  border: 2px solid transparent;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.pal-item:hover { background: var(--hover-tint); border-color: var(--border-blue); transform: translateX(2px); }
+.pal-item img { width: 46px; height: 34px; object-fit: contain; pointer-events: none; }
+.pal-item span { font-size: 13px; }
+.pal-item small { display: block; color: var(--muted); font-size: 11px; }
+
+/* ====== Akvarijum ====== */
+.tank-wrap { display: flex; flex-direction: column; align-items: stretch; }
+
+#tank {
+  position: relative;
+  height: 600px;
+  border-radius: 10px 10px 4px 4px;
+  overflow: hidden;
+  border: 6px solid #2b3a47;
+  box-shadow: 0 0 0 2px #5c7487 inset, 0 10px 30px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(180deg, #4fc0ee 0%, #1593c9 45%, #0b5f8a 100%);
+  user-select: none;
+  touch-action: none;
+}
+#tank.drop-over { box-shadow: 0 0 0 4px #ffd54a inset, 0 10px 30px rgba(0, 0, 0, 0.3); }
+
+.tank-stand {
+  height: 22px;
+  margin: 0 -8px;
+  background: linear-gradient(180deg, #6b4428, #3b2615);
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.back-wall { position: absolute; left: 0; bottom: 0; width: 100%; height: 75%; pointer-events: none; }
+.sand { position: absolute; left: 0; bottom: 0; width: 100%; height: 16%; pointer-events: none; z-index: 50; }
+#items, #fx { position: absolute; inset: 0; }
+#fx { pointer-events: none; z-index: 900; }
+
+.light-rays {
+  position: absolute;
+  inset: -20% -10% 0 -10%;
+  background: repeating-linear-gradient(100deg,
+    rgba(255, 255, 255, 0) 0px, rgba(255, 255, 255, 0) 60px,
+    rgba(255, 255, 255, 0.10) 90px, rgba(255, 255, 255, 0) 130px);
+  animation: rays 12s ease-in-out infinite alternate;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+@keyframes rays {
+  from { transform: translateX(-40px) skewX(-4deg); opacity: 0.7; }
+  to   { transform: translateX(40px) skewX(4deg); opacity: 1; }
+}
+
+.surface {
+  position: absolute; left: 0; right: 0; top: 0; height: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  border-top: 2px solid rgba(255, 255, 255, 0.7);
+  pointer-events: none; z-index: 940;
+}
+
+/* Zone stanista */
+.zones { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s; }
+#tank.show-zones .zones { opacity: 1; }
+.zone { position: absolute; left: 0; right: 0; border-bottom: 2px dashed rgba(255, 255, 255, 0.25); }
+.zone span {
+  position: absolute; left: 8px; top: 6px;
+  font-size: 12px; color: rgba(255, 255, 255, 0.8);
+  background: rgba(0, 0, 0, 0.18);
+  padding: 2px 8px; border-radius: 10px;
+}
+.zone span .ico { width: 11px; height: 11px; stroke-width: 2.6; }
+.z-top { top: 0; height: 30%; }
+.z-mid { top: 30%; height: 34%; }
+.z-bot { top: 64%; height: 22%; border-bottom: none; }
+
+/* Mutna voda i noc */
+.murk { position: absolute; inset: 0; background: rgb(96, 112, 40); opacity: 0; pointer-events: none; z-index: 950; transition: opacity 1s; }
+.night-layer {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10, 16, 60, 0.55), rgba(2, 4, 20, 0.78));
+  opacity: 0; pointer-events: none; z-index: 960; transition: opacity 1.2s;
+}
+#tank.night .night-layer { opacity: 1; }
+#tank.night .light-rays { opacity: 0.15; }
+#tank.night .item[data-type="neonka"]:not(.dead) img { filter: drop-shadow(0 0 6px #20e4ff) drop-shadow(0 0 10px #20e4ff); }
+#tank.night .item[data-type="neonka"]:not(.dead) { z-index: 970 !important; }
+
+.glass {
+  position: absolute; inset: 0;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0.06) 100%);
+  pointer-events: none; z-index: 980;
+}
+
+/* ====== Elementi u akvarijumu ====== */
+.item { position: absolute; cursor: grab; touch-action: none; }
+.item.dragging { cursor: grabbing; z-index: 999 !important; }
+.item.dragging img { filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45)); }
+.item img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+.item .flip { transform-origin: 50% 50%; }
+.item.selected { outline: 2px dashed rgba(255, 255, 255, 0.85); outline-offset: 4px; border-radius: 6px; }
+
+.item.sway img { transform-origin: 50% 100%; animation: sway 4s ease-in-out infinite; }
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+.item.fish img { animation: wiggle 0.9s ease-in-out infinite; transform-origin: 70% 50%; }
+@keyframes wiggle {
+  0%, 100% { transform: scaleX(1) skewY(0deg); }
+  50% { transform: scaleX(0.96) skewY(1.5deg); }
+}
+.item.fish.dead img { animation: none; }
+#tank.paused .item img, #tank.paused .light-rays { animation-play-state: paused; }
+
+/* Dugme X za brisanje */
+.item .del {
+  position: absolute; top: -12px; right: -12px;
+  width: 24px; height: 24px; padding: 0;
+  border-radius: 50%;
+  background: var(--danger); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.2s; z-index: 5;
+}
+.item .del .ico { width: 13px; height: 13px; margin: 0; stroke-width: 3; }
+.item:hover .del, .item.selected .del { opacity: 1; }
+
+.name-tag {
+  position: absolute; left: 50%; top: -20px;
+  transform: translateX(-50%);
+  display: none; align-items: center; gap: 3px;
+  white-space: nowrap;
+  font-size: 11px; font-weight: bold; color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 1px 7px; border-radius: 10px;
+  pointer-events: none;
+}
+.name-tag .ico { width: 11px; height: 11px; stroke-width: 2.6; }
+#tank.show-names .fish .name-tag { display: flex; }
+.item.fish.dead .name-tag { background: rgba(80, 0, 0, 0.6); }
+
+/* Ikonica stanja iznad ribe (gladna, slaba, u borbi…) */
+.status-icon {
+  position: absolute; right: -8px; top: -10px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  animation: bob 1s ease-in-out infinite;
+}
+.status-icon:empty { display: none; }
+.status-icon .ico { width: 14px; height: 14px; stroke-width: 2.6; }
+@keyframes bob { 50% { transform: translateY(-4px); } }
+
+.item.hit img { filter: drop-shadow(0 0 6px #ff2a2a) drop-shadow(0 0 3px #ff2a2a); }
+
+/* ====== Efekti: mjehurici, hrana, ikonice ====== */
+.bubble {
+  position: absolute; border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset -2px -2px 3px rgba(255, 255, 255, 0.4);
+}
+.food {
+  position: absolute; width: 7px; height: 5px; border-radius: 2px;
+  background: #c8641e; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+.pop { position: absolute; animation: popUp 0.9s ease-out forwards; }
+.pop .ico { width: 20px; height: 20px; stroke-width: 2.6; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4)); }
+@keyframes popUp {
+  from { transform: translateY(0) scale(0.6); opacity: 1; }
+  to { transform: translateY(-30px) scale(1.2); opacity: 0; }
+}
+
+/* ====== Kanta za smece ====== */
+.trash {
+  position: absolute; right: 12px; top: 12px;
+  width: 54px; height: 54px; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+  border: 2px dashed rgba(255, 255, 255, 0.5);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; z-index: 990; opacity: 0.55;
+  transition: transform 0.2s, background 0.2s, opacity 0.2s;
+}
+.trash .ico { width: 24px; height: 24px; }
+.trash.active { opacity: 1; }
+.trash.hot { background: rgba(231, 76, 60, 0.85); transform: scale(1.25); border-color: #fff; }
+
+.empty-msg {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; font-size: 18px; color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  pointer-events: none; z-index: 990; padding: 20px;
+}
+
+/* ====== Desni panel ====== */
+.side { display: flex; flex-direction: column; gap: 14px; }
+.card { padding: 12px 14px; }
+.card h3 { margin: 0 0 10px; font-size: 16px; }
+.card h3 .ico { color: var(--primary); }
+.health { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-weight: bold; }
+.health span:first-child { display: inline-flex; }
+.health span:first-child .ico { width: 32px; height: 32px; }
+.meter { display: grid; grid-template-columns: 86px 1fr 38px; align-items: center; gap: 6px; margin: 6px 0; font-size: 13px; }
+.meter label .ico { width: 14px; height: 14px; color: var(--primary); }
+.bar { height: 10px; background: var(--surface-3); border-radius: 6px; overflow: hidden; }
+.bar div { height: 100%; width: 0; border-radius: 6px; transition: width 0.5s, background 0.5s; background: #2ecc71; }
+.meter span { text-align: right; font-size: 12px; color: var(--muted); }
+.counts { list-style: none; padding: 0; margin: 10px 0 0; font-size: 13px; line-height: 1.7; }
+.counts .ico { width: 14px; height: 14px; color: var(--muted); }
+.warning { color: var(--danger-dark); font-size: 13px; font-weight: bold; margin: 8px 0 0; min-height: 1em; }
+.muted { color: var(--muted); font-size: 13px; }
+.status { font-size: 13px; font-weight: bold; margin: 6px 0 0; }
+.status:empty { display: none; }
+
+.sel-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.sel-head img { width: 70px; height: 56px; object-fit: contain; background: var(--tint-blue); border-radius: 10px; padding: 4px; }
+.badge { display: inline-block; margin-top: 4px; font-size: 12px; background: var(--primary); color: #fff; padding: 2px 8px; border-radius: 10px; }
+#selNameRow { display: flex; gap: 6px; align-items: center; font-size: 13px; }
+#selNameRow input { flex: 1; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border-strong); }
+.fact { font-size: 13px; color: var(--muted); font-style: italic; }
+.sel-buttons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 8px; }
+.sel-buttons button { padding: 6px 0; background: var(--surface-3); color: var(--text); }
+.sel-buttons button:hover { background: var(--hover-tint); }
+.sel-buttons button.danger { background: var(--tint-red); color: var(--danger-dark); }
+.sel-buttons button.danger:hover { background: var(--tint-red-2); }
+.sel-buttons .ico { margin: 0; width: 16px; height: 16px; }
+
+/* ====== Modal (preuzeto sa Kanban stranice) ====== */
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.55); }
+.modal-content {
+  background: var(--surface); color: var(--text);
+  width: 360px; max-width: 90vw; margin: 12% auto; padding: 24px;
+  border-radius: 14px; text-align: left;
+  box-shadow: var(--shadow-lg);
+  animation: modalIn 0.2s ease-out;
+}
+.modal-content.wide { width: min(560px, 92vw); margin-top: 6%; }
+@keyframes modalIn { from { transform: translateY(-20px); opacity: 0; } }
+.modal-content h3 { margin: 0 0 4px; font-size: 18px; }
+.modal-content input[type="email"] { width: 100%; padding: 11px 12px; margin-top: 12px; border-radius: 8px; border: 1px solid var(--border-strong); font-family: inherit; }
+.modal-content .check { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.modal-buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
+.modal-buttons button:last-child { background: var(--surface); color: var(--muted); border-color: var(--border); }
+.error { color: var(--danger); font-size: 13px; min-height: 1em; margin: 8px 0 0; }
+.help-list { font-size: 14px; line-height: 1.6; padding-left: 18px; }
+kbd { background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 4px; padding: 0 5px; font-size: 12px; }
+
+/* ====== Obavjestenja ====== */
+#toasts {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  display: flex; flex-direction: column; gap: 6px; align-items: center;
+  z-index: 2000; pointer-events: none;
+}
+.toast {
+  background: rgba(15, 39, 64, 0.95); color: #fff;
+  padding: 10px 18px; border-radius: 20px; font-size: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  animation: toastIn 0.25s ease-out; transition: opacity 0.4s;
+}
+@keyframes toastIn { from { transform: translateY(14px); opacity: 0; } }
+
+footer { margin: 18px 0 14px; font-size: 13px; color: var(--muted); }
+
+/* ====== Responzivno ====== */
+@media (max-width: 1150px) {
+  .layout { grid-template-columns: 1fr; }
+  .palette { max-height: none; }
+  .tab-panel { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tab-panel[hidden] { display: none; }
+  .zone-title { width: 100%; }
+  .side { flex-direction: row; flex-wrap: wrap; }
+  .side .card { flex: 1 1 260px; }
+  #tank { height: 480px; }
+}
+@media (max-width: 600px) {
+  #tank { height: 400px; }
+  .tool-group + .tool-group { border-left: none; padding-left: 0; }
+}
+
+/* ======================================================================
+   PRIKAZ PREKO CIJELOG EKRANA (unutar okvira stranice) – isto kao 3D
+   Akvarijum zauzme sav prostor ispod kontrolne ploče, a paleta i desni
+   paneli se skrolaju sami. Ribe su pozicionirane u procentima, pa se
+   prilagode bilo kojoj veličini akvarijuma.
+   ====================================================================== */
+@media (min-width: 1000px) {
+  html.embedded,
+  html.embedded body {
+    height: 100%;
+  }
+
+  html.embedded body {
+    min-height: 580px !important;
+    padding: 8px 14px 12px;
+    overflow: hidden;
+  }
+
+  html.embedded h1 {
+    margin: 2px 0 0;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  html.embedded h1::after {
+    margin: 0 0 0 6px;
+    font-size: 13px;
+  }
+
+  html.embedded .deck,
+  html.embedded .layout {
+    width: 100%;
+  }
+
+  html.embedded .deck {
+    margin-top: 8px;
+  }
+
+  html.embedded .layout {
+    flex: 1;
+    min-height: 0;
+    margin-top: 10px;
+    grid-template-columns: 200px minmax(0, 1fr) 260px;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  html.embedded .palette {
+    max-height: none;
+    min-height: 0;
+  }
+
+  html.embedded .tab-panel {
+    flex: 1;
+    min-height: 0;
+  }
+
+  html.embedded .tank-wrap {
+    min-height: 0;
+    height: 100%;
+  }
+
+  html.embedded #tank {
+    flex: 1;
+    height: auto;
+    min-height: 300px;
+  }
+
+  html.embedded .side {
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+
+  html.embedded footer {
+    display: none;
+  }
+}

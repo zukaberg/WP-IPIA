@@ -6,8 +6,8 @@ body {
   padding: 20px 24px 10px;
   font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background: var(--bg);
-  background-image: radial-gradient(circle at 0% 0%, #dfe9f5 0, transparent 40%),
-                    radial-gradient(circle at 100% 100%, #e6eef0 0, transparent 40%);
+  background-image: radial-gradient(circle at 0% 0%, var(--glow-1) 0, transparent 40%),
+                    radial-gradient(circle at 100% 100%, var(--glow-2) 0, transparent 40%);
   color: var(--text);
   min-height: 100vh;
   display: flex;
@@ -50,17 +50,17 @@ h1::after {
   width: min(1600px, 97vw);
 }
 .tool-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.tool-group + .tool-group { border-left: 1px solid #d5e2ec; padding-left: 14px; }
+.tool-group + .tool-group { border-left: 1px solid var(--border-strong); padding-left: 14px; }
 .toolbar label { font-size: 14px; font-weight: 600; }
 .toolbar select {
   padding: 6px 8px;
   border-radius: 8px;
-  border: 1px solid #b9cfdf;
+  border: 1px solid var(--border-strong);
   font-size: 13px;
-  background: #fff;
+  background: var(--surface);
 }
 .lamp-group input[type="range"] { width: 90px; accent-color: #f1c40f; }
-.small-val { font-size: 12px; color: #5a7184; min-width: 32px; }
+.small-val { font-size: 12px; color: var(--muted); min-width: 32px; }
 
 input[type="color"] {
   width: 38px; height: 30px;
@@ -99,8 +99,8 @@ button.small { padding: 6px 10px; font-size: 13px; margin-top: 6px; width: 100%;
 }
 
 .palette, .card {
-  background: rgba(255, 255, 255, 0.96);
-  color: #1f2d3d;
+  background: var(--surface);
+  color: var(--text);
   border-radius: 14px;
   border: 1px solid var(--border);
   box-shadow: var(--shadow-md);
@@ -109,10 +109,10 @@ button.small { padding: 6px 10px; font-size: 13px; margin-top: 6px; width: 100%;
 /* ====== Paleta ====== */
 .palette { padding: 10px; max-height: 680px; display: flex; flex-direction: column; }
 .tabs { display: flex; gap: 4px; }
-.tab { flex: 1; background: #e3eef6; color: #1f2d3d; font-size: 13px; padding: 8px 4px; }
-.tab:hover { background: #cfe2f0; }
+.tab { flex: 1; background: var(--surface-3); color: var(--text); font-size: 13px; padding: 8px 4px; }
+.tab:hover { background: var(--hover-tint); }
 .tab.active { background: #3498db; color: #fff; }
-.hint { font-size: 12px; color: #5a7184; margin: 8px 2px; }
+.hint { font-size: 12px; color: var(--muted); margin: 8px 2px; }
 .tab-panel { overflow-y: auto; padding-right: 2px; }
 .zone-title {
   font-size: 12px; font-weight: bold; color: #3498db;
@@ -121,15 +121,15 @@ button.small { padding: 6px 10px; font-size: 13px; margin-top: 6px; width: 100%;
 .pal-item {
   display: flex; align-items: center; gap: 8px;
   padding: 6px 8px; margin-bottom: 4px;
-  border-radius: 10px; background: #f2f7fb;
+  border-radius: 10px; background: var(--surface-2);
   cursor: grab; user-select: none;
   border: 2px solid transparent;
   transition: background 0.15s, border-color 0.15s, transform 0.1s;
 }
-.pal-item:hover { background: #e2f0fa; border-color: #9fd0ef; transform: translateX(2px); }
+.pal-item:hover { background: var(--hover-tint); border-color: var(--border-blue); transform: translateX(2px); }
 .pal-item img { width: 46px; height: 34px; object-fit: contain; pointer-events: none; }
 .pal-item span { font-size: 13px; }
-.pal-item small { display: block; color: #7a8f9f; font-size: 11px; }
+.pal-item small { display: block; color: var(--muted); font-size: 11px; }
 
 /* ====== 3D scena ====== */
 .stage-wrap { min-width: 0; }
@@ -167,7 +167,7 @@ button.small { padding: 6px 10px; font-size: 13px; margin-top: 6px; width: 100%;
   background: rgba(255, 255, 255, 0.85); color: #1f2d3d;
   font-size: 16px;
 }
-.cam-controls button:hover { background: #fff; }
+.cam-controls button:hover { background: var(--surface); }
 .cam-controls button.on { background: #16a085; color: #fff; }
 
 .trash {
@@ -243,27 +243,27 @@ button.small { padding: 6px 10px; font-size: 13px; margin-top: 6px; width: 100%;
 .health { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-weight: bold; }
 .health span:first-child { font-size: 30px; }
 .meter { display: grid; grid-template-columns: 86px 1fr 38px; align-items: center; gap: 6px; margin: 6px 0; font-size: 13px; }
-.bar { height: 10px; background: #e2ebf2; border-radius: 6px; overflow: hidden; }
+.bar { height: 10px; background: var(--surface-3); border-radius: 6px; overflow: hidden; }
 .bar div { height: 100%; width: 0; border-radius: 6px; transition: width 0.5s, background 0.5s; background: #2ecc71; }
-.meter span { text-align: right; font-size: 12px; color: #5a7184; }
+.meter span { text-align: right; font-size: 12px; color: var(--muted); }
 .counts { list-style: none; padding: 0; margin: 10px 0 0; font-size: 13px; line-height: 1.7; }
 .warning { color: #c0392b; font-size: 13px; font-weight: bold; margin: 8px 0 0; min-height: 1em; }
-.muted { color: #7a8f9f; font-size: 13px; }
+.muted { color: var(--muted); font-size: 13px; }
 .status { font-size: 13px; font-weight: bold; margin: 6px 0 0; }
 .status:empty { display: none; }
 
 .sel-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
-.sel-head img { width: 70px; height: 56px; object-fit: contain; background: #e6f3fb; border-radius: 10px; padding: 4px; }
+.sel-head img { width: 70px; height: 56px; object-fit: contain; background: var(--tint-blue); border-radius: 10px; padding: 4px; }
 .badge { display: inline-block; margin-top: 4px; font-size: 12px; background: #3498db; color: #fff; padding: 2px 8px; border-radius: 10px; }
 #selNameRow { display: flex; gap: 6px; align-items: center; font-size: 13px; }
-#selNameRow input { flex: 1; padding: 6px 8px; border-radius: 6px; border: 1px solid #b9cfdf; }
-.fact { font-size: 13px; color: #44596a; font-style: italic; }
+#selNameRow input { flex: 1; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border-strong); }
+.fact { font-size: 13px; color: var(--muted); font-style: italic; }
 .sel-buttons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 8px; }
-.sel-buttons button { padding: 6px 0; font-size: 14px; background: #e3eef6; }
-.sel-buttons button:hover { background: #cfe2f0; }
+.sel-buttons button { padding: 6px 0; font-size: 14px; background: var(--surface-3); color: var(--text); }
+.sel-buttons button:hover { background: var(--hover-tint); }
 .sel-buttons button.on { background: #16a085; }
-.sel-buttons button.danger { background: #fbe0dd; }
-.sel-buttons button.danger:hover { background: #f5bdb7; }
+.sel-buttons button.danger { background: var(--tint-red); }
+.sel-buttons button.danger:hover { background: var(--tint-red-2); }
 
 /* ====== Modal (preuzeto sa Kanban stranice) ====== */
 .modal {
@@ -273,7 +273,7 @@ button.small { padding: 6px 10px; font-size: 13px; margin-top: 6px; width: 100%;
   background: rgba(0, 0, 0, 0.5);
 }
 .modal-content {
-  background: #ffffff; color: #1f2d3d;
+  background: var(--surface); color: var(--text);
   width: 320px; margin: 12% auto; padding: 20px;
   border-radius: 12px; text-align: center;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
@@ -284,14 +284,14 @@ button.small { padding: 6px 10px; font-size: 13px; margin-top: 6px; width: 100%;
 .modal-content h3 { margin-top: 0; }
 .modal-content input[type="email"] {
   width: 90%; padding: 10px; margin-top: 10px;
-  border-radius: 6px; border: 1px solid #ccc;
+  border-radius: 6px; border: 1px solid var(--border-strong);
 }
 .modal-content .check { display: block; margin-top: 10px; font-size: 13px; }
 .modal-buttons { margin-top: 20px; text-align: center; }
 .modal-buttons button { padding: 8px 15px; margin: 0 10px; }
 .error { color: #e74c3c; font-size: 13px; min-height: 1em; margin: 8px 0 0; }
 .help-list { font-size: 14px; line-height: 1.55; padding-left: 18px; }
-kbd { background: #eef3f7; border: 1px solid #c5d3de; border-radius: 4px; padding: 0 5px; font-size: 12px; }
+kbd { background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 4px; padding: 0 5px; font-size: 12px; }
 
 /* ====== Obavjestenja ====== */
 #toasts {
@@ -381,4 +381,121 @@ footer { margin: 18px 0 14px; font-size: 13px; color: var(--muted); }
 
 .tab .ico {
   margin-right: 2px;
+}
+
+/* Oznaka da je 3D akvarijum dodatak projektu */
+.bonus-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    background: var(--tint-indigo);
+    color: var(--indigo-text);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+}
+
+.sel-buttons button.on { color: #fff; }
+.sel-buttons button.danger { color: var(--danger-dark); }
+html[data-theme="dark"] .sel-buttons button.danger { color: #ff8a80; }
+
+/* ======================================================================
+   PRIKAZ PREKO CIJELOG EKRANA (unutar okvira stranice)
+   Stranica tačno popuni okvir: naslov i kontrolna ploča gore, a 3D scena
+   zauzme sav preostali prostor. Paleta i desni paneli se skrolaju sami,
+   pa se okvir ne mora umanjivati i sve ostaje u punoj veličini.
+   ====================================================================== */
+@media (min-width: 1000px) {
+  html.embedded,
+  html.embedded body {
+    height: 100%;
+  }
+
+  html.embedded body {
+    min-height: 580px !important;
+    padding: 8px 14px 12px;
+    overflow: hidden;
+  }
+
+  html.embedded h1 {
+    margin: 2px 0 0;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  html.embedded h1::after {
+    margin: 0 0 0 6px;
+    font-size: 13px;
+  }
+
+  html.embedded .deck,
+  html.embedded .layout {
+    width: 100%;
+  }
+
+  html.embedded .deck {
+    margin-top: 8px;
+  }
+
+  html.embedded .layout {
+    flex: 1;
+    min-height: 0;
+    margin-top: 10px;
+    grid-template-columns: 200px minmax(0, 1fr) 270px;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  html.embedded .palette {
+    max-height: none;
+    min-height: 0;
+  }
+
+  html.embedded .tab-panel {
+    flex: 1;
+    min-height: 0;
+    display: block;
+  }
+
+  html.embedded .stage-wrap {
+    min-height: 0;
+    height: 100%;
+  }
+
+  html.embedded #stage {
+    height: 100%;
+    min-height: 300px;
+  }
+
+  html.embedded .side {
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 2px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  html.embedded .side .card {
+    flex: 0 0 auto;
+  }
+
+  html.embedded footer {
+    display: none;
+  }
+}
+
+/* paleta: vidi se samo odabrana kartica (Ribe ILI Biljke i dekor), sa jednim skrolom */
+@media (min-width: 1000px) {
+  html.embedded .tab-panel {
+    overflow-y: auto;
+  }
+
+  html.embedded .tab-panel[hidden] {
+    display: none;
+  }
 }
